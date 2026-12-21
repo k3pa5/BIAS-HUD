@@ -1,0 +1,27 @@
+name: Build and verify beta candidate
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image-free candidate
+        shell: cmd
+        run: source\build-public.cmd
+      - name: Non-interactive checks
+        shell: powershell
+        run: |
+          $exe = (Resolve-Path .\BIAS-HUD-0.8.0-public.exe).Path
+          $tests = Join-Path $env:RUNNER_TEMP 'bias-tests'
+          New-Item -ItemType Directory -Force $tests | Out-Null
+          foreach ($check in @('--motion-test','--ota-test','--flight-test')) {
+            $a = @($check)
+            if ($check -eq '--flight-test') { $a += ('"' + $tests + '"') }
+            $p = Start-Process -FilePath $exe -ArgumentList $a -Wait -PassThru -WindowStyle Hidden
+            if ($p.ExitCode -ne 0) { throw "Failed: $check" }
+          }
