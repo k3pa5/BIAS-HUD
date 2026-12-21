@@ -1,0 +1,351 @@
+  •  колесо: масштаб, средняя кнопка: панорама|  •  wheel: zoom, middle button: pan|  •  колесо: масштаб, средняя кнопка: панорама|  •  滚轮缩放，中键平移|  •  Rad: Zoom, Mitteltaste: Verschieben|  •  molette : zoom, bouton central : déplacement|  •  rueda: zoom, botón central: desplazar|  •  roda: zoom, botão central: mover|  •  kółko: zoom, środkowy przycisk: przesuń
+ (основной)| (primary)| (основной)|（主显示器）| (Hauptmonitor)| (principal)| (principal)| (principal)| (główny)
+ • сохраните профиль| • save profile| • сохраните профиль| • 请保存配置| • Profil speichern| • enregistrer le profil| • guarda el perfil| • salve o perfil| • zapisz profil
+ из профиля?| from profile?| из профиля?| 从配置中？| aus dem Profil?| du profil ?| del perfil?| do perfil?| z profilu?
++ Группа|+ Group|+ Группа|+ 分组|+ Gruppe|+ Groupe|+ Grupo|+ Grupo|+ Grupa
++ Индикатор|+ Indicator|+ Индикатор|+ 指标|+ Anzeige|+ Indicateur|+ Indicador|+ Indicador|+ Wskaźnik
+○ War Thunder • нет соединения|○ War Thunder • disconnected|○ War Thunder • нет соединения|○ War Thunder • 未连接|○ War Thunder • getrennt|○ War Thunder • déconnecté|○ War Thunder • sin conexión|○ War Thunder • desconectado|○ War Thunder • brak połączenia
+● LIVE • данные самолёта|● LIVE • aircraft data|● LIVE • данные самолёта|● 实时 • 飞机数据|● LIVE • Flugdaten|● DIRECT • données avion|● EN VIVO • datos avión|● AO VIVO • dados da aeronave|● NA ŻYWO • dane samolotu
+● War Thunder • ожидаю полёт|● War Thunder • waiting for flight|● War Thunder • ожидаю полёт|● War Thunder • 等待飞行|● War Thunder • warte auf Flug|● War Thunder • en attente de vol|● War Thunder • esperando vuelo|● War Thunder • aguardando voo|● War Thunder • oczekiwanie na lot
+В отдельную группу|Separate group|В отдельную группу|移至独立分组|Eigene Gruppe|Groupe séparé|Grupo independiente|Grupo separado|Osobna grupa
+Вписать|Fit|Вписать|适应窗口|Einpassen|Ajuster|Ajustar|Ajustar|Dopasuj
+Выбрать обнаруженный монитор|Select a detected monitor|Выбрать обнаруженный монитор|选择已检测的显示器|Erkannten Monitor auswählen|Choisir un écran détecté|Elegir monitor detectado|Selecionar monitor detectado|Wybierz wykryty monitor
+Группа|Group|Группа|分组|Gruppe|Groupe|Grupo|Grupo|Grupa
+ГРУППЫ|GROUPS|ГРУППЫ|分组|GRUPPEN|GROUPES|GRUPOS|GRUPOS|GRUPY
+Данные ↗|Data ↗|Данные ↗|数据 ↗|Daten ↗|Données ↗|Datos ↗|Dados ↗|Dane ↗
+Данные War Thunder|War Thunder data|Данные War Thunder|War Thunder 数据|War Thunder-Daten|Données War Thunder|Datos de War Thunder|Dados do War Thunder|Dane War Thunder
+ДЕМО • условные значения|DEMO • sample values|ДЕМО • условные значения|演示 • 示例值|DEMO • Beispielwerte|DÉMO • valeurs fictives|DEMO • valores de ejemplo|DEMO • valores de exemplo|DEMO • dane przykładowe
+Демо|Demo|Демо|演示|Demo|Démo|Demo|Demo|Demo
+Добавить выбранный|Add selected|Добавить выбранный|添加选中项|Auswahl hinzufügen|Ajouter la sélection|Añadir selección|Adicionar seleção|Dodaj wybrane
+Единицы|Units|Единицы|单位|Einheiten|Unités|Unidades|Unidades|Jednostki
+Есть несохранённые изменения|Unsaved changes|Есть несохранённые изменения|有未保存的更改|Ungespeicherte Änderungen|Modifications non enregistrées|Cambios sin guardar|Alterações não salvas|Niezapisane zmiany
+Записывать в лог|Log indicator|Записывать в лог|记录指标|Anzeige protokollieren|Journaliser|Registrar indicador|Registrar indicador|Zapisuj wskaźnik
+Значение|Value|Значение|数值|Wert|Valeur|Valor|Valor|Wartość
+Или ввести вручную (ширина × высота)|Or enter manually (width × height)|Или ввести вручную (ширина × высота)|或手动输入（宽 × 高）|Oder manuell eingeben (Breite × Höhe)|Ou saisir manuellement (largeur × hauteur)|O introduce manualmente (ancho × alto)|Ou insira manualmente (largura × altura)|Lub wpisz ręcznie (szer. × wys.)
+Индикатор|Indicator|Индикатор|指标|Anzeige|Indicateur|Indicador|Indicador|Wskaźnik
+Каталог индикаторов|Indicator catalog|Каталог индикаторов|指标目录|Anzeigekatalog|Catalogue d’indicateurs|Catálogo de indicadores|Catálogo de indicadores|Katalog wskaźników
+Колонки|Columns|Колонки|列|Spalten|Colonnes|Columnas|Colunas|Kolumny
+Критическая перегрузка, %|Critical G, %|Критическая перегрузка, %|临界过载, %|Kritische Last, %|Charge critique, %|Carga crítica, %|Carga crítica, %|Przeciążenie krytyczne, %
+Масштаб единиц|Unit scale|Масштаб единиц|单位缩放|Einheitengröße|Taille des unités|Escala de unidades|Escala de unidades|Skala jednostek
+Масштаб текста|Text scale|Масштаб текста|文字缩放|Textgröße|Taille du texte|Escala de texto|Escala do texto|Skala tekstu
+Монитор |Monitor |Монитор |显示器 |Monitor |Écran |Monitor |Monitor |Monitor 
+Монитор|Monitor|Монитор|显示器|Monitor|Écran|Monitor|Monitor|Monitor
+Название|Name|Название|名称|Name|Nom|Nombre|Nome|Nazwa
+Недопустимый перевод строки|Invalid line break|Недопустимый перевод строки|无效的换行符|Ungültiger Zeilenumbruch|Saut de ligne invalide|Salto de línea no válido|Quebra de linha inválida|Niedozwolony podział wiersza
+Нет данных|No data|Нет данных|无数据|Keine Daten|Aucune donnée|Sin datos|Sem dados|Brak danych
+Нет изменений|No changes|Нет изменений|无更改|Keine Änderungen|Aucune modification|Sin cambios|Sem alterações|Brak zmian
+Обновить|Refresh|Обновить|刷新|Aktualisieren|Actualiser|Actualizar|Atualizar|Odśwież
+Ожидание War Thunder|Waiting for War Thunder|Ожидание War Thunder|等待 War Thunder|Warte auf War Thunder|En attente de War Thunder|Esperando War Thunder|Aguardando War Thunder|Oczekiwanie na War Thunder
+Оставьте хотя бы одну группу.|Keep at least one group.|Оставьте хотя бы одну группу.|至少保留一个分组。|Mindestens eine Gruppe behalten.|Conservez au moins un groupe.|Conserva al menos un grupo.|Mantenha pelo menos um grupo.|Zachowaj co najmniej jedną grupę.
+Отдельные цвета для индикаторов|Individual indicator colors|Отдельные цвета для индикаторов|独立指标颜色|Individuelle Anzeigefarben|Couleurs par indicateur|Colores por indicador|Cores por indicador|Kolory poszczególnych wskaźników
+Откройте профиль|Open a profile|Откройте профиль|打开配置|Profil öffnen|Ouvrir un profil|Abre un perfil|Abra um perfil|Otwórz profil
+Отменить несохранённые изменения?|Discard unsaved changes?|Отменить несохранённые изменения?|放弃未保存的更改？|Ungespeicherte Änderungen verwerfen?|Abandonner les modifications non enregistrées ?|¿Descartar cambios sin guardar?|Descartar alterações não salvas?|Odrzucić niezapisane zmiany?
+Отменить|Undo|Отменить|撤销|Rückgängig|Annuler|Deshacer|Desfazer|Cofnij
+Отображать в HUD|Show in HUD|Отображать в HUD|在 HUD 中显示|Im HUD anzeigen|Afficher dans le HUD|Mostrar en HUD|Exibir no HUD|Pokaż w HUD
+Отступ значений|Value spacing|Отступ значений|数值间距|Werteabstand|Espacement|Espaciado|Espaçamento|Odstęp wartości
+Палитра профиля|Profile palette|Палитра профиля|配置调色板|Profilpalette|Palette du profil|Paleta del perfil|Paleta do perfil|Paleta profilu
+Повторить|Redo|Повторить|重做|Wiederholen|Rétablir|Rehacer|Refazer|Ponów
+Позиция X|X position|Позиция X|X 位置|X-Position|Position X|Posición X|Posição X|Pozycja X
+Позиция Y|Y position|Позиция Y|Y 位置|Y-Position|Position Y|Posición Y|Posição Y|Pozycja Y
+Поиск по названию (из существующих профилей)|Search known profile indicators|Поиск по названию (из существующих профилей)|搜索已有配置中的指标|Bekannte Anzeigen suchen|Rechercher les indicateurs connus|Buscar indicadores conocidos|Buscar indicadores conhecidos|Szukaj znanych wskaźników
+Показывать название|Show name|Показывать название|显示名称|Name anzeigen|Afficher le nom|Mostrar nombre|Exibir nome|Pokaż nazwę
+Поле|Field|Поле|字段|Feld|Champ|Campo|Campo|Pole
+Применить|Apply|Применить|应用|Anwenden|Appliquer|Aplicar|Aplicar|Zastosuj
+Профили ↗|Profiles ↗|Профили ↗|配置 ↗|Profile ↗|Profils ↗|Perfiles ↗|Perfis ↗|Profile ↗
+Профиль загружен: |Profile loaded: |Профиль загружен: |已加载配置：|Profil geladen: |Profil chargé : |Perfil cargado: |Perfil carregado: |Wczytano profil: 
+Разрешение монитора: |Monitor resolution: |Разрешение монитора: |显示器分辨率：|Monitorauflösung: |Résolution de l’écran : |Resolución del monitor: |Resolução do monitor: |Rozdzielczość monitora: 
+Разрешение HUD|HUD resolution|Разрешение HUD|HUD 分辨率|HUD-Auflösung|Résolution HUD|Resolución HUD|Resolução HUD|Rozdzielczość HUD
+Рамка|Frame|Рамка|边框|Rahmen|Cadre|Marco|Moldura|Ramka
+Сетка 10 px|10 px grid|Сетка 10 px|10 像素网格|10-px-Raster|Grille 10 px|Cuadrícula 10 px|Grade 10 px|Siatka 10 px
+Скороподъёмность, м/с|Climb rate, m/s|Скороподъёмность, м/с|爬升率, 米/秒|Steigrate, m/s|Taux de montée, m/s|Ascenso, m/s|Subida, m/s|Wznoszenie, m/s
+Скрывать без данных|Hide if unavailable|Скрывать без данных|无数据时隐藏|Ohne Daten ausblenden|Masquer si indisponible|Ocultar sin datos|Ocultar sem dados|Ukryj bez danych
+Сначала перенесите индикаторы в другую группу.|Move indicators to another group first.|Сначала перенесите индикаторы в другую группу.|请先将指标移到其他分组。|Anzeigen zuerst in eine andere Gruppe verschieben.|Déplacez d’abord les indicateurs dans un autre groupe.|Mueve los indicadores a otro grupo primero.|Mova os indicadores para outro grupo primeiro.|Najpierw przenieś wskaźniki do innej grupy.
+Сначала сохраните изменения.|Save changes first.|Сначала сохраните изменения.|请先保存更改。|Änderungen zuerst speichern.|Enregistrez d’abord les modifications.|Guarda los cambios primero.|Salve as alterações primeiro.|Najpierw zapisz zmiany.
+Сохранено. Резервная копия: |Saved. Backup: |Сохранено. Резервная копия: |已保存。备份：|Gespeichert. Sicherung: |Enregistré. Sauvegarde : |Guardado. Copia: |Salvo. Backup: |Zapisano. Kopia: 
+Сохранить относительное положение групп|Keep relative group positions|Сохранить относительное положение групп|保持分组相对位置|Relative Gruppenpositionen behalten|Conserver les positions relatives|Conservar posiciones relativas|Manter posições relativas|Zachowaj względne położenie grup
+Сохранить|Save|Сохранить|保存|Speichern|Enregistrer|Guardar|Salvar|Zapisz
+Топливо, мин:сек|Fuel, min:s|Топливо, мин:сек|燃油, 分:秒|Kraftstoff, min:s|Carburant, min:s|Combustible, min:s|Combustível, min:s|Paliwo, min:s
+Точность|Precision|Точность|精度|Genauigkeit|Précision|Precisión|Precisão|Dokładność
+Угол атаки, °|Angle of attack, °|Угол атаки, °|迎角, °|Anstellwinkel, °|Incidence, °|Ángulo de ataque, °|Ângulo de ataque, °|Kąt natarcia, °
+Удалить |Remove |Удалить |移除 |Entfernen |Supprimer |Eliminar |Remover |Usuń 
+Удалить пустую группу?|Remove empty group?|Удалить пустую группу?|删除空分组？|Leere Gruppe entfernen?|Supprimer le groupe vide ?|¿Eliminar grupo vacío?|Remover grupo vazio?|Usunąć pustą grupę?
+Удалить|Remove|Удалить|移除|Entfernen|Supprimer|Eliminar|Remover|Usuń
+Файл изменился после загрузки. Обновите профиль перед сохранением.|File changed after loading. Refresh before saving.|Файл изменился после загрузки. Обновите профиль перед сохранением.|文件加载后已更改。保存前请刷新。|Datei wurde geändert. Vor dem Speichern aktualisieren.|Le fichier a changé. Actualisez avant d’enregistrer.|El archivo cambió. Actualiza antes de guardar.|O arquivo mudou. Atualize antes de salvar.|Plik się zmienił. Odśwież przed zapisem.
+Цвет |Color |Цвет |颜色 |Farbe |Couleur |Color |Cor |Kolor 
+Цвета индикатора|Indicator colors|Цвета индикатора|指标颜色|Anzeigefarben|Couleurs de l’indicateur|Colores del indicador|Cores do indicador|Kolory wskaźnika
+Цвета текста HUD|HUD text colors|Цвета текста HUD|HUD 文字颜色|HUD-Textfarben|Couleurs du texte HUD|Colores del texto HUD|Cores do texto HUD|Kolory tekstu HUD
+Цветовая палитра|Color palette|Цветовая палитра|调色板|Farbpalette|Palette de couleurs|Paleta de colores|Paleta de cores|Paleta kolorów
+Цветовая схема HUD|HUD color scheme|Цветовая схема HUD|HUD 配色方案|HUD-Farbschema|Schéma de couleurs HUD|Esquema de colores HUD|Esquema de cores HUD|Schemat kolorów HUD
+Число Маха|Mach number|Число Маха|马赫数|Machzahl|Nombre de Mach|Número Mach|Número Mach|Liczba Macha
+Экран|Screen|Экран|屏幕|Bildschirm|Écran|Pantalla|Tela|Ekran
+HUD Studio|HUD Studio|Редактор HUD|HUD 工作室|HUD-Studio|Studio HUD|Estudio HUD|Estúdio HUD|Studio HUD
+Combat Analytics|Combat Analytics|Аналитика боёв|战斗分析|Gefechtsanalyse|Analyse des combats|Análisis de combate|Análise de combate|Analiza walk
+Flight History|Flight History|История вылетов|飞行历史|Flugverlauf|Historique des vols|Historial de vuelos|Histórico de voos|Historia lotów
+Flight Replay|Flight Replay|Разбор вылета|飞行回放|Flugwiedergabe|Relecture du vol|Repetición de vuelo|Reprodução de voo|Odtwarzanie lotu
+Settings|Settings|Настройки|设置|Einstellungen|Paramètres|Ajustes|Configurações|Ustawienia
+Aircraft|Aircraft|Самолёт|飞机|Flugzeug|Avion|Aeronave|Aeronave|Samolot
+All outcomes|All outcomes|Все исходы|所有结果|Alle Ausgänge|Tous les résultats|Todos los resultados|Todos os resultados|Wszystkie wyniki
+Apply language (restart)|Apply language (restart)|Применить язык (перезапуск)|应用语言（重启）|Sprache anwenden (Neustart)|Appliquer la langue (redémarrage)|Aplicar idioma (reinicio)|Aplicar idioma (reiniciar)|Zastosuj język (restart)
+Automatically record flights|Automatically record flights|Автоматически записывать вылеты|自动记录飞行|Flüge automatisch aufzeichnen|Enregistrer automatiquement les vols|Registrar vuelos automáticamente|Registrar voos automaticamente|Automatycznie zapisuj loty
+Available after the flight ends|Available after the flight ends|Доступно после завершения вылета|飞行结束后可用|Nach Flugende verfügbar|Disponible après le vol|Disponible al terminar el vuelo|Disponível após o voo|Dostępne po zakończeniu lotu
+By aircraft|By aircraft|По самолётам|按飞机|Nach Flugzeug|Par avion|Por aeronave|Por aeronave|Według samolotu
+By map|By map|По картам|按地图|Nach Karte|Par carte|Por mapa|Por mapa|Według mapy
+Confirm that the loss occurred at this recorded point?|Confirm that the loss occurred at this recorded point?|Подтверждаешь потерю в этой записанной точке?|确认损失发生在此记录位置？|Verlust an diesem erfassten Punkt bestätigen?|Confirmer la perte à ce point enregistré ?|¿Confirmar pérdida en este punto registrado?|Confirmar a perda neste ponto registrado?|Potwierdzić utratę w tym zapisanym punkcie?
+Confirmed loss points|Confirmed loss points|Подтверждённые точки потерь|已确认损失点|Bestätigte Verlustpunkte|Points de perte confirmés|Puntos de pérdida confirmados|Pontos de perda confirmados|Potwierdzone miejsca utraty
+Confirmed loss|Confirmed loss|Подтверждённая потеря|已确认损失|Bestätigter Verlust|Perte confirmée|Pérdida confirmada|Perda confirmada|Potwierdzona utrata
+Confirmed losses|Confirmed losses|Подтверждённые потери|已确认损失|Bestätigte Verluste|Pertes confirmées|Pérdidas confirmadas|Perdas confirmadas|Potwierdzone utraty
+Create demo flight|Create demo flight|Создать демо-вылет|创建演示飞行|Demoflug erstellen|Créer un vol démo|Crear vuelo demo|Criar voo demo|Utwórz lot demo
+Date|Date|Дата|日期|Datum|Date|Fecha|Data|Data
+Demo flights are separate from real statistics by default.|Demo flights are separate from real statistics by default.|Демо-вылеты по умолчанию исключены из реальной статистики.|默认不将演示飞行计入真实统计。|Demoflüge sind standardmäßig von echten Statistiken getrennt.|Les vols démo sont exclus des statistiques réelles par défaut.|Los vuelos demo se excluyen de las estadísticas reales por defecto.|Voos demo ficam fora das estatísticas reais por padrão.|Loty demo są domyślnie wyłączone z rzeczywistych statystyk.
+Duration|Duration|Длительность|时长|Dauer|Durée|Duración|Duração|Czas trwania
+Edit outcome|Edit outcome|Изменить исход|编辑结果|Ausgang bearbeiten|Modifier le résultat|Editar resultado|Editar resultado|Edytuj wynik
+End reason|End reason|Причина окончания записи|记录结束原因|Aufzeichnungsende|Fin de l’enregistrement|Motivo de fin de registro|Motivo do fim do registro|Przyczyna końca zapisu
+Exit|Exit|Выход|退出|Ausstieg|Sortie|Salida|Saída|Wyjście
+Export CSV|Export CSV|Экспорт CSV|导出 CSV|CSV exportieren|Exporter CSV|Exportar CSV|Exportar CSV|Eksportuj CSV
+Export JSON|Export JSON|Экспорт JSON|导出 JSON|JSON exportieren|Exporter JSON|Exportar JSON|Exportar JSON|Eksportuj JSON
+Export statistics CSV|Export statistics CSV|Экспорт статистики CSV|导出统计 CSV|Statistik CSV|Statistiques CSV|Estadísticas CSV|Estatísticas CSV|Statystyki CSV
+Flights|Flights|Вылеты|飞行|Flüge|Vols|Vuelos|Voos|Loty
+Include demo data|Include demo data|Включить демо-данные|包含演示数据|Demodaten einbeziehen|Inclure les données démo|Incluir datos demo|Incluir dados demo|Uwzględnij dane demo
+Known outcomes|Known outcomes|Известные исходы|已知结果|Bekannte Ausgänge|Résultats connus|Resultados conocidos|Resultados conhecidos|Znane wyniki
+Language|Language|Язык|语言|Sprache|Langue|Idioma|Idioma|Język
+Last 60 seconds|Last 60 seconds|Последние 60 секунд|最后 60 秒|Letzte 60 Sekunden|60 dernières secondes|Últimos 60 segundos|Últimos 60 segundos|Ostatnie 60 sekund
+Local flight storage|Local flight storage|Локальное хранилище вылетов|本地飞行存储|Lokaler Flugspeicher|Stockage local des vols|Almacenamiento local|Armazenamento local|Lokalny zapis lotów
+Manual assessment|Manual assessment|Ручная оценка|手动评估|Manuelle Bewertung|Évaluation manuelle|Evaluación manual|Avaliação manual|Ocena ręczna
+Map name (manual, optional)|Map name (manual, optional)|Название карты (вручную, необязательно)|地图名称（手动，可选）|Kartenname (manuell, optional)|Nom de carte (manuel, facultatif)|Nombre del mapa (manual, opcional)|Nome do mapa (manual, opcional)|Nazwa mapy (ręcznie, opcjonalnie)
+Map|Map|Карта|地图|Karte|Carte|Mapa|Mapa|Mapa
+Mark loss at selected point|Mark loss at selected point|Отметить потерю в точке|标记所选位置的损失|Verlust am Punkt markieren|Marquer la perte au point|Marcar pérdida en el punto|Marcar perda no ponto|Oznacz utratę w punkcie
+No completed flights|No completed flights|Нет завершённых вылетов|没有已完成飞行|Keine abgeschlossenen Flüge|Aucun vol terminé|Sin vuelos finalizados|Sem voos concluídos|Brak zakończonych lotów
+No enemy data, game memory or control automation.|No enemy data, game memory or control automation.|Без данных о противниках, памяти игры и автоматизации управления.|无敌方数据、游戏内存读取或控制自动化。|Keine Gegnerdaten, kein Spielspeicher, keine Steuerungsautomatisierung.|Aucune donnée ennemie, mémoire de jeu ou automatisation.|Sin datos enemigos, memoria ni automatización.|Sem dados inimigos, memória ou automação.|Bez danych wrogów, pamięci gry i automatyzacji.
+No verified coordinates|No verified coordinates|Нет достоверных координат|无可靠坐标|Keine bestätigten Koordinaten|Aucune coordonnée vérifiée|Sin coordenadas verificadas|Sem coordenadas verificadas|Brak potwierdzonych współrzędnych
+No verified position at this time.|No verified position at this time.|В этот момент нет достоверной позиции.|此时没有可靠位置。|Keine bestätigte Position zu diesem Zeitpunkt.|Aucune position vérifiée à cet instant.|No hay posición verificada en ese momento.|Sem posição verificada neste instante.|Brak potwierdzonej pozycji w tej chwili.
+Normal completion|Normal completion|Обычное завершение|正常完成|Normaler Abschluss|Fin normale|Finalización normal|Conclusão normal|Zwykłe zakończenie
+Notes / circumstances|Notes / circumstances|Заметки / обстоятельства|备注 / 情况|Notizen / Umstände|Notes / circonstances|Notas / circunstancias|Notas / circunstâncias|Notatki / okoliczności
+Open folder|Open folder|Открыть папку|打开文件夹|Ordner öffnen|Ouvrir le dossier|Abrir carpeta|Abrir pasta|Otwórz folder
+Open replay|Open replay|Открыть разбор|打开回放|Wiedergabe öffnen|Ouvrir la relecture|Abrir repetición|Abrir reprodução|Otwórz odtwarzanie
+Operation failed. Check the local files.|Operation failed. Check the local files.|Операция не выполнена. Проверь локальные файлы.|操作失败。请检查本地文件。|Vorgang fehlgeschlagen. Lokale Dateien prüfen.|Échec de l’opération. Vérifiez les fichiers locaux.|Error de operación. Comprueba los archivos locales.|Falha na operação. Verifique os arquivos locais.|Operacja nieudana. Sprawdź pliki lokalne.
+Outcome|Outcome|Исход|结果|Ausgang|Résultat|Resultado|Resultado|Wynik
+Recorded own-aircraft data only. Review after flight.|Recorded own-aircraft data only. Review after flight.|Запись только собственной телеметрии. Анализ после вылета.|只记录自身飞机数据，飞行后查看。|Nur eigene Flugdaten. Auswertung nach dem Flug.|Uniquement les données de son avion. Analyse après le vol.|Solo datos de tu aeronave. Análisis tras el vuelo.|Só dados da própria aeronave. Análise após o voo.|Tylko dane własnego samolotu. Analiza po locie.
+Recorded|Recorded|Запись|记录|Aufgezeichnet|Enregistré|Registrado|Registrado|Zapisany
+Recording disabled|Recording disabled|Запись отключена|记录已关闭|Aufzeichnung deaktiviert|Enregistrement désactivé|Registro desactivado|Registro desativado|Zapis wyłączony
+Recording enabled • waiting for aircraft|Recording enabled • waiting for aircraft|Запись включена • ожидание самолёта|已启用记录 • 等待飞机|Aufzeichnung aktiv • warte auf Flugzeug|Enregistrement actif • en attente d’avion|Registro activo • esperando aeronave|Registro ativo • aguardando aeronave|Zapis włączony • oczekiwanie na samolot
+Recording in progress|Recording in progress|Идёт запись|正在记录|Aufzeichnung läuft|Enregistrement en cours|Grabación en curso|Registro em andamento|Trwa zapis
+Route / loss heatmap|Route / loss heatmap|Маршрут / карта потерь|航线 / 损失热图|Route / Verlustkarte|Trajet / carte des pertes|Ruta / mapa de pérdidas|Rota / mapa de perdas|Trasa / mapa utrat
+Samples|Samples|Замеры|样本|Messwerte|Échantillons|Muestras|Amostras|Próbki
+Search|Search|Поиск|搜索|Suche|Recherche|Buscar|Buscar|Szukaj
+Select a flight in Flight History|Select a flight in Flight History|Выбери вылет в истории|在飞行历史中选择飞行|Flug im Verlauf auswählen|Choisir un vol dans l’historique|Selecciona un vuelo del historial|Selecione um voo no histórico|Wybierz lot w historii
+Telemetry • sample mean / min / max|Telemetry • sample mean / min / max|Телеметрия • среднее / мин. / макс.|遥测 • 均值 / 最小 / 最大|Telemetrie • Mittel / Min / Max|Télémétrie • moyenne / min / max|Telemetría • media / mín. / máx.|Telemetria • média / mín. / máx.|Telemetria • średnia / min / maks.
+Total duration|Total duration|Общая длительность|总时长|Gesamtdauer|Durée totale|Duración total|Duração total|Łączny czas
+Type|Type|Тип|类型|Typ|Type|Tipo|Tipo|Typ
+Unknown|Unknown|Неизвестно|未知|Unbekannt|Inconnu|Desconocido|Desconhecido|Nieznany
+unknown|Unknown|Неизвестно|未知|Unbekannt|Inconnu|Desconocido|Desconhecido|Nieznany
+interrupted|Interrupted|Прервано|中断|Unterbrochen|Interrompu|Interrumpido|Interrompido|Przerwano
+state_unavailable|State unavailable|Нет телеметрии|遥测不可用|Flugdaten fehlen|Données indisponibles|Datos no disponibles|Dados indisponíveis|Brak telemetrii
+disconnected|Disconnected|Отключение|连接断开|Verbindung getrennt|Déconnexion|Desconexión|Desconexão|Rozłączenie
+session_changed|Session changed|Смена сессии|会话更改|Sitzungswechsel|Changement de session|Cambio de sesión|Mudança de sessão|Zmiana sesji
+disabled|Recording disabled|Запись отключена|记录关闭|Aufzeichnung deaktiviert|Enregistrement désactivé|Registro desactivado|Registro desativado|Zapis wyłączony
+app_closed|Application closed|Клиент закрыт|应用已关闭|Anwendung beendet|Application fermée|Aplicación cerrada|Aplicativo fechado|Aplikacja zamknięta
+storage_error|Storage error|Ошибка хранилища|存储错误|Speicherfehler|Erreur de stockage|Error de almacenamiento|Erro de armazenamento|Błąd zapisu
+demo|Demo|Демо|演示|Demo|Démo|Demo|Demo|Demo
+Export statistics JSON|Export statistics JSON|Экспорт статистики JSON|导出统计 JSON|Statistik JSON|Statistiques JSON|Estadísticas JSON|Estatísticas JSON|Statystyki JSON
+IAS, km/h|IAS, km/h|Приборная скорость, км/ч|指示空速, 千米/时|IAS, km/h|Vitesse indiquée, km/h|IAS, km/h|IAS, km/h|IAS, km/h
+TAS, km/h|TAS, km/h|Истинная скорость, км/ч|真空速, 千米/时|TAS, km/h|Vitesse vraie, km/h|TAS, km/h|TAS, km/h|TAS, km/h
+H, m|Altitude, m|Высота, м|高度, 米|Höhe, m|Altitude, m|Altitud, m|Altitude, m|Wysokość, m
+Ny|Load factor, G|Перегрузка, G|过载, G|Lastvielfaches, G|Facteur de charge, G|Factor de carga, G|Fator de carga, G|Przeciążenie, G
+Vy, m/s|Vertical speed, m/s|Вертикальная скорость, м/с|垂直速度, 米/秒|Vertikalgeschwindigkeit, m/s|Vitesse verticale, m/s|Velocidad vertical, m/s|Velocidade vertical, m/s|Prędkość pionowa, m/s
+AoA, deg|Angle of attack, °|Угол атаки, °|迎角, °|Anstellwinkel, °|Incidence, °|Ángulo de ataque, °|Ângulo de ataque, °|Kąt natarcia, °
+AoS, deg|Sideslip, °|Угол скольжения, °|侧滑角, °|Schiebewinkel, °|Dérapage, °|Resbalamiento, °|Derrapagem, °|Kąt ślizgu, °
+M|Mach number|Число Маха|马赫数|Machzahl|Nombre de Mach|Número Mach|Número Mach|Liczba Macha
+Mfuel, kg|Fuel mass, kg|Масса топлива, кг|燃油质量, 千克|Kraftstoffmasse, kg|Masse carburant, kg|Masa de combustible, kg|Massa de combustível, kg|Masa paliwa, kg
+Mfuel0, kg|Initial fuel, kg|Начальное топливо, кг|初始燃油, 千克|Anfangskraftstoff, kg|Carburant initial, kg|Combustible inicial, kg|Combustível inicial, kg|Paliwo początkowe, kg
+Wx, deg/s|Roll rate, °/s|Скорость крена, °/с|滚转速率, °/秒|Rollrate, °/s|Vitesse de roulis, °/s|Velocidad de alabeo, °/s|Velocidade de rolagem, °/s|Prędkość przechyłu, °/s
+
+Start HUD|Start HUD|Запустить HUD|启动 HUD|HUD starten|Démarrer le HUD|Iniciar HUD|Iniciar HUD|Uruchom HUD
+Stop HUD|Stop HUD|Остановить HUD|停止 HUD|HUD stoppen|Arrêter le HUD|Detener HUD|Parar HUD|Zatrzymaj HUD
+Edit HUD on screen|Edit HUD on screen|Редактор на экране|在屏幕上编辑 HUD|HUD am Bildschirm bearbeiten|Modifier le HUD à l'écran|Editar HUD en pantalla|Editar HUD na tela|Edytuj HUD na ekranie
+HUD monitor|HUD monitor|Монитор HUD|HUD 显示器|HUD-Monitor|Écran du HUD|Monitor del HUD|Monitor do HUD|Monitor HUD
+Local profiles|Local profiles|Локальные профили|本地配置|Lokale Profile|Profils locaux|Perfiles locales|Perfis locais|Profile lokalne
+Import profile|Import profile|Импорт профиля|导入配置|Profil importieren|Importer un profil|Importar perfil|Importar perfil|Importuj profil
+Apply HUD layout|Apply layout|Применить макет|应用布局|Layout anwenden|Appliquer la disposition|Aplicar diseño|Aplicar layout|Zastosuj układ
+Cancel HUD layout|Cancel|Отмена|取消|Abbrechen|Annuler|Cancelar|Cancelar|Anuluj
+Undo HUD move|Undo move|Отменить перемещение|撤销移动|Verschiebung rückgängig|Annuler le déplacement|Deshacer movimiento|Desfazer movimento|Cofnij przesunięcie
+Drag groups; resize using corner|Drag groups; resize using corner|Перетаскивайте группы и меняйте размер за угол|拖动组，拖拽角落调整大小|Gruppen ziehen; Größe an Ecke ändern|Déplacez les groupes, redimensionnez par le coin|Arrastra grupos; ajusta desde la esquina|Arraste grupos; redimensione pelo canto|Przeciągaj grupy; zmień rozmiar narożnikiem
+DEMO / layout preview|DEMO / layout preview|ДЕМО / предварительный просмотр|演示 / 布局预览|DEMO / Layout-Vorschau|DÉMO / Aperçu|DEMO / Vista previa|DEMO / Prévia|DEMO / Podgląd układu
+Finish flight recording|Finish flight recording|Завершить запись вылета|结束飞行记录|Flugaufzeichnung beenden|Terminer l'enregistrement du vol|Finalizar registro de vuelo|Finalizar gravação do voo|Zakończ zapis lotu
+Resume recording|Resume recording|Возобновить запись|恢复记录|Aufzeichnung fortsetzen|Reprendre l'enregistrement|Reanudar grabación|Retomar gravação|Wznów zapis
+Confirm flight ended before reviewing|Confirm the flight has ended before reviewing data.|Подтвердите, что вылет завершён, перед просмотром данных.|查看数据前请确认飞行已结束。|Bestätigen Sie vor der Auswertung, dass der Flug beendet ist.|Confirmez que le vol est terminé avant la consultation.|Confirma que el vuelo ha terminado antes de revisar los datos.|Confirme que o voo terminou antes de consultar os dados.|Potwierdź zakończenie lotu przed przeglądaniem danych.
+Diagnostics|Diagnostics|Диагностика|诊断|Diagnose|Diagnostic|Diagnóstico|Diagnóstico|Diagnostyka
+Automatically start HUD|Automatically start HUD|Автоматически запускать HUD|自动启动 HUD|HUD automatisch starten|Démarrer le HUD automatiquement|Iniciar HUD automáticamente|Iniciar HUD automaticamente|Uruchamiaj HUD automatycznie
+API status|API status|Состояние API|API 状态|API-Status|État de l'API|Estado de la API|Estado da API|Stan API
+Aircraft state|Aircraft state|Состояние самолёта|飞机状态|Flugzeugstatus|État de l'avion|Estado de aeronave|Estado da aeronave|Stan samolotu
+Samples checked|Samples checked|Проверено измерений|已检查采样|Geprüfte Messwerte|Mesures vérifiées|Muestras comprobadas|Amostras verificadas|Sprawdzone próbki
+Unavailable samples|Unavailable samples|Недоступные измерения|不可用采样|Nicht verfügbare Messwerte|Mesures indisponibles|Muestras no disponibles|Amostras indisponíveis|Niedostępne próbki
+Mean interval (ms)|Mean interval (ms)|Средний интервал (мс)|平均间隔（毫秒）|Mittleres Intervall (ms)|Intervalle moyen (ms)|Intervalo medio (ms)|Intervalo médio (ms)|Średni odstęp (ms)
+Available fields|Available fields|Доступные поля|可用字段|Verfügbare Felder|Champs disponibles|Campos disponibles|Campos disponíveis|Dostępne pola
+Export diagnostic report|Export diagnostic report|Экспорт отчёта диагностики|导出诊断报告|Diagnosebericht exportieren|Exporter le rapport de diagnostic|Exportar informe de diagnóstico|Exportar relatório de diagnóstico|Eksportuj raport diagnostyczny
+
+HUD opacity|HUD opacity|Прозрачность HUD|HUD 不透明度|HUD-Deckkraft|Opacité du HUD|Opacidad del HUD|Opacidade do HUD|Krycie HUD
+
+Graphic bar|Graphic bar|Графическая шкала|图形条|Balkenanzeige|Barre graphique|Barra gráfica|Barra gráfica|Pasek graficzny
+Bar minimum|Bar minimum|Минимум шкалы|条形最小值|Balkenminimum|Minimum de la barre|Mínimo de barra|Mínimo da barra|Minimum paska
+Bar maximum|Bar maximum|Максимум шкалы|条形最大值|Balkenmaximum|Maximum de la barre|Máximo de barra|Máximo da barra|Maksimum paska
+Compare flights|Compare flights|Сравнить вылеты|比较飞行|Flüge vergleichen|Comparer les vols|Comparar vuelos|Comparar voos|Porównaj loty
+Show routes on same map|Show routes on same map|Маршруты на этой карте|显示同一地图航线|Routen derselben Karte|Trajets sur la même carte|Rutas del mismo mapa|Rotas no mesmo mapa|Trasy na tej samej mapie
+Same aircraft only|Same aircraft only|Только этот самолёт|仅相同飞机|Nur gleiches Flugzeug|Même avion seulement|Solo misma aeronave|Somente mesma aeronave|Tylko ten sam samolot
+manual_end|Manual end|Ручное завершение|手动结束|Manuell beendet|Fin manuelle|Fin manual|Fim manual|Zakończono ręcznie
+technical_object|Technical object|Технический объект|技术对象|Technisches Objekt|Objet technique|Objeto técnico|Objeto técnico|Obiekt techniczny
+
+Duplicate profile|Duplicate profile|Дублировать профиль|复制配置|Profil duplizieren|Dupliquer le profil|Duplicar perfil|Duplicar perfil|Powiel profil
+Recent diagnostic log|Recent diagnostic log|Последние события диагностики|最近诊断记录|Letzte Diagnoseereignisse|Journal de diagnostic récent|Registro reciente|Registro recente|Ostatnie zdarzenia diagnostyczne
+identity_unavailable|Aircraft identity unavailable|Тип самолёта недоступен|飞机身份不可用|Flugzeugtyp nicht verfügbar|Identité de l'avion indisponible|Identidad de aeronave no disponible|Identidade da aeronave indisponível|Brak identyfikacji samolotu
+
+Dashboard|Dashboard|Главная|主页|Übersicht|Accueil|Inicio|Início|Strona główna
+Advanced settings|Advanced|Расширенные настройки|高级设置|Erweitert|Avancé|Avanzado|Avançado|Zaawansowane
+Basic settings|Basic|Основные настройки|基本设置|Einfach|Basique|Básico|Básico|Podstawowe
+Open battle history|Battle history|История боёв|战斗历史|Gefechtsverlauf|Historique des combats|Historial de batallas|Histórico de batalhas|Historia bitew
+Battle Results|Battle Results|Результаты боёв|战斗结果|Gefechtsresultate|Résultats des combats|Resultados de batallas|Resultados de batalhas|Wyniki bitew
+Edit battle result|Edit result|Изменить результат|编辑结果|Ergebnis bearbeiten|Modifier le résultat|Editar resultado|Editar resultado|Edytuj wynik
+No completed battles|No completed battles|Нет завершённых боёв|没有已完成战斗|Keine beendeten Gefechte|Aucun combat terminé|Sin batallas terminadas|Sem batalhas concluídas|Brak zakończonych bitew
+Battle victory|Victory|Победа|胜利|Sieg|Victoire|Victoria|Vitória|Zwycięstwo
+Battle defeat|Defeat|Поражение|失败|Niederlage|Défaite|Derrota|Derrota|Porażka
+Battle draw|Draw|Ничья|平局|Unentschieden|Match nul|Empate|Empate|Remis
+Mission status|Mission status|Состояние миссии|任务状态|Missionsstatus|État de la mission|Estado de la misión|Estado da missão|Stan misji
+Battle session|Battle session|Сессия боя|战斗会话|Gefechtssitzung|Session de combat|Sesión de batalla|Sessão de batalha|Sesja bitwy
+Fuel estimate|Fuel estimate|Расчёт топлива|燃油估算|Treibstoffschätzung|Estimation du carburant|Estimación de combustible|Estimativa de combustível|Szacowanie paliwa
+fuel_waiting|Collecting fuel samples|Сбор измерений топлива|正在收集燃油数据|Treibstoffwerte werden erfasst|Collecte du carburant|Recopilando muestras|Coletando amostras|Zbieranie próbek paliwa
+fuel_missing|Fuel field unavailable|Нет данных о топливе|燃油字段不可用|Treibstoffwert fehlt|Données carburant absentes|Sin datos de combustible|Sem dados de combustível|Brak danych paliwa
+fuel_zero|API reports zero fuel|API передаёт нулевую массу|API 报告零燃油|API meldet null Treibstoff|API indique zéro carburant|API indica combustible cero|API indica combustível zero|API podaje zero paliwa
+fuel_no_change|No measurable fuel use|Расход не определяется|无可测燃油消耗|Kein messbarer Verbrauch|Consommation non mesurée|Consumo no medible|Consumo não mensurável|Brak mierzalnego zużycia
+fuel_estimated|Estimate available|Оценка доступна|估算可用|Schätzung verfügbar|Estimation disponible|Estimación disponible|Estimativa disponível|Szacunek dostępny
+Map image unavailable|Map image unavailable|Изображение карты недоступно|地图图像不可用|Kartenbild fehlt|Image de carte indisponible|Imagen del mapa no disponible|Imagem do mapa indisponível|Brak obrazu mapy
+Map image cached|Map image saved|Изображение карты сохранено|地图图像已保存|Kartenbild gespeichert|Image de carte enregistrée|Imagen del mapa guardada|Imagem do mapa salva|Obraz mapy zapisany
+map_unavailable|Map unavailable|Карта недоступна|地图不可用|Karte nicht verfügbar|Carte indisponible|Mapa no disponible|Mapa indisponível|Mapa niedostępna
+map_changed|Map changed|Карта изменилась|地图已更改|Karte gewechselt|Carte modifiée|Mapa cambiado|Mapa alterado|Mapa zmieniona
+mission_terminal|Mission state ended|Миссия завершена по статусу|任务状态已结束|Missionsstatus beendet|État de mission terminé|Estado de misión terminado|Estado da missão encerrado|Stan misji zakończony
+recording_disabled|Recording disabled|Запись выключена|录制已关闭|Aufnahme deaktiviert|Enregistrement désactivé|Grabación desactivada|Gravação desativada|Nagrywanie wyłączone
+Update center|Update center|Центр обновлений|更新中心|Update-Center|Centre de mises à jour|Centro de actualizaciones|Central de atualizações|Centrum aktualizacji
+Installed version|Installed version|Установленная версия|已安装版本|Installierte Version|Version installée|Versión instalada|Versão instalada|Zainstalowana wersja
+Configure a trusted update feed|Configure a trusted update feed|Настройте доверенный канал обновлений|配置可信更新源|Vertrauenswürdige Quelle konfigurieren|Configurer une source fiable|Configurar fuente de confianza|Configurar fonte confiável|Skonfiguruj zaufane źródło
+Import update configuration|Import update configuration|Импорт настроек OTA|导入更新配置|Update-Konfiguration importieren|Importer la configuration|Importar configuración|Importar configuração|Importuj konfigurację
+Check for updates|Check for updates|Проверить обновления|检查更新|Nach Updates suchen|Rechercher des mises à jour|Buscar actualizaciones|Verificar atualizações|Sprawdź aktualizacje
+Download verified update|Download verified update|Скачать проверенное обновление|下载已验证更新|Geprüftes Update herunterladen|Télécharger la mise à jour vérifiée|Descargar actualización verificada|Baixar atualização verificada|Pobierz zweryfikowaną aktualizację
+Trust this publisher?|Trust this publisher?|Доверять этому издателю?|信任此发布者？|Diesem Anbieter vertrauen?|Faire confiance à cet éditeur ?|¿Confiar en este editor?|Confiar neste editor?|Zaufać temu wydawcy?
+Update feed configured|Update feed configured|Канал обновлений настроен|更新源已配置|Update-Quelle eingerichtet|Source configurée|Fuente configurada|Fonte configurada|Źródło skonfigurowane
+Invalid update configuration|Invalid update configuration|Неверная конфигурация OTA|更新配置无效|Ungültige Update-Konfiguration|Configuration incorrecte|Configuración no válida|Configuração inválida|Nieprawidłowa konfiguracja
+Checking for updates|Checking for updates|Проверка обновлений|正在检查更新|Updates werden gesucht|Recherche de mises à jour|Buscando actualizaciones|Verificando atualizações|Sprawdzanie aktualizacji
+No newer version|No newer version|Обновлений нет|没有新版本|Keine neuere Version|Aucune nouvelle version|No hay nueva versión|Sem nova versão|Brak nowszej wersji
+New version|New version|Новая версия|新版本|Neue Version|Nouvelle version|Nueva versión|Nova versão|Nowa wersja
+Update verification failed|Update verification failed|Ошибка проверки обновления|更新验证失败|Update-Prüfung fehlgeschlagen|Échec de vérification|Falló la verificación|Falha na verificação|Weryfikacja nie powiodła się
+Downloading update|Downloading update|Загрузка обновления|正在下载更新|Update wird heruntergeladen|Téléchargement|Descargando actualización|Baixando atualização|Pobieranie aktualizacji
+Verified download ready|Verified download ready|Проверенное обновление готово|已验证下载就绪|Geprüfter Download bereit|Téléchargement vérifié prêt|Descarga verificada lista|Download verificado pronto|Zweryfikowane pobranie gotowe
+Close BIAS HUD before launching the new version|Close BIAS HUD before launching the new version|Закройте BIAS HUD перед запуском новой версии|运行新版前关闭 BIAS HUD|BIAS HUD vor Start der neuen Version schließen|Fermez BIAS HUD avant la nouvelle version|Cierra BIAS HUD antes de ejecutar la nueva versión|Feche BIAS HUD antes da nova versão|Zamknij BIAS HUD przed uruchomieniem nowej wersji
+Download aircraft photo|Download aircraft photo|Загрузить фото истребителя|下载飞机照片|Flugzeugfoto herunterladen|Télécharger la photo|Descargar foto del avión|Baixar foto da aeronave|Pobierz zdjęcie samolotu
+Import aircraft photo|Import aircraft photo|Импорт фотографии|导入飞机照片|Flugzeugfoto importieren|Importer la photo|Importar foto|Importar foto|Importuj zdjęcie
+Photo source|Photo source|Источник фотографии|照片来源|Fotoquelle|Source de la photo|Fuente de la foto|Fonte da foto|Źródło zdjęcia
+Photo unavailable. Import a local image.|Photo unavailable. Import a local image.|Фото недоступно. Импортируйте локальный файл.|照片不可用，导入本地图像。|Foto nicht verfügbar. Lokales Bild importieren.|Photo indisponible. Importez une image locale.|Foto no disponible. Importa una imagen local.|Foto indisponível. Importe uma imagem local.|Zdjęcie niedostępne. Importuj plik lokalny.
+Import offline maps|Import offline maps|Импорт офлайн-карт|导入离线地图|Offline-Karten importieren|Importer les cartes hors ligne|Importar mapas sin conexión|Importar mapas offline|Importuj mapy offline
+Map images imported|Map images imported|Импортировано изображений карт|已导入地图图像|Kartenbilder importiert|Images de cartes importées|Imágenes de mapas importadas|Imagens de mapas importadas|Zaimportowane obrazy map
+Check for updates at launch|Check for updates at launch|Проверять обновления при запуске|启动时检查更新|Beim Start nach Updates suchen|Rechercher au démarrage|Buscar al iniciar|Verificar ao iniciar|Sprawdzaj przy uruchomieniu
+Profile|Profile|Профиль|配置文件|Profil|Profil|Perfil|Perfil|Profil
+Connected|Connected|Подключено|已连接|Verbunden|Connecté|Conectado|Conectado|Połączono
+Recording stopped|Recording stopped|Запись остановлена|记录已停止|Aufzeichnung gestoppt|Enregistrement arrêté|Grabación detenida|Gravação interrompida|Zapis zatrzymany
+Active|Active|Активен|已启用|Aktiv|Actif|Activo|Ativo|Aktywny
+Inactive|Inactive|Не активен|未启用|Inaktiv|Inactif|Inactivo|Inativo|Nieaktywny
+Indicator catalog|Indicator catalog|Каталог индикаторов|指标目录|Anzeigekatalog|Catalogue d’indicateurs|Catálogo de indicadores|Catálogo de indicadores|Katalog wskaźników
+Preview photo|Preview photo|Фото фона|预览照片|Vorschaubild|Photo d’aperçu|Foto de fondo|Foto de fundo|Zdjęcie podglądu
+Widget properties|Widget properties|Свойства виджета|组件属性|Widget-Eigenschaften|Propriétés du widget|Propiedades del widget|Propriedades do widget|Właściwości widżetu
+Open editor|Open editor|Открыть редактор|打开编辑器|Editor öffnen|Ouvrir l’éditeur|Abrir editor|Abrir editor|Otwórz edytor
+Appearance|Appearance|Оформление|外观|Darstellung|Apparence|Apariencia|Aparência|Wygląd
+Offline data and updates|Offline data and updates|Офлайн-данные и обновления|离线数据和更新|Offline-Daten und Updates|Données hors ligne et mises à jour|Datos sin conexión y actualizaciones|Dados offline e atualizações|Dane offline i aktualizacje
+Configure your own aircraft telemetry overlay|Configure your own aircraft telemetry overlay|Настраивайте HUD с телеметрией своего самолёта|配置自己的飞机遥测叠加层|Eigenes Flugtelemetrie-HUD konfigurieren|Configurez votre HUD de télémétrie|Configura tu HUD de telemetría|Configure seu HUD de telemetria|Skonfiguruj własny HUD telemetryczny
+Arrange indicators and adjust size and opacity|Arrange indicators and adjust size and opacity|Расположение, размер и прозрачность индикаторов|排列指标并调整大小和透明度|Anzeigen anordnen, Größe und Deckkraft ändern|Disposez les indicateurs, ajustez taille et opacité|Organiza indicadores, tamaño y opacidad|Organize indicadores, tamanho e opacidade|Ustaw wskaźniki, rozmiar i przezroczystość
+Review recorded flights, routes and graphs|Review recorded flights, routes and graphs|Записи вылетов, маршруты и графики телеметрии|查看飞行记录、路线和图表|Flugaufzeichnungen, Routen und Diagramme|Vols enregistrés, itinéraires et graphiques|Vuelos registrados, rutas y gráficos|Voos gravados, rotas e gráficos|Zapisane loty, trasy i wykresy
+Recording|Recording|Запись телеметрии|记录遥测|Aufzeichnung|Enregistrement|Grabación|Gravação|Zapis
+HUD style|HUD style|Стиль HUD|HUD 样式|HUD-Stil|Style HUD|Estilo HUD|Estilo HUD|Styl HUD
+Classic|Classic|Классический|经典|Klassisch|Classique|Clásico|Clássico|Klasyczny
+Minimal|Minimal|Минимальный|极简|Minimal|Minimal|Minimal|Minimal|Minimalny
+Glass|Glass|Стекло|玻璃风格|Glas|Verre|Cristal|Vidro|Szkło
+Glass preset|Glass preset|Шаблон Glass|Glass 预设|Glass-Vorlage|Préréglage Glass|Preajuste Glass|Predefinição Glass|Szablon Glass
+Fuel flow, kg/s|Fuel flow, kg/s|Расход топлива, кг/с|燃油流量, kg/s|Kraftstofffluss, kg/s|Débit carburant, kg/s|Consumo, kg/s|Consumo, kg/s|Przepływ paliwa, kg/s
+Fuel remaining, %|Fuel remaining, %|Остаток топлива, %|剩余燃油, %|Restkraftstoff, %|Carburant restant, %|Combustible restante, %|Combustível restante, %|Pozostałe paliwo, %
+Aircraft limit unavailable|Aircraft limit unavailable|Предел перегрузки недоступен|飞机过载极限不可用|Lastgrenze nicht verfügbar|Limite de charge inconnue|Límite de carga no disponible|Limite de carga indisponível|Limit przeciążenia niedostępny
+Relative to API initial fuel|Relative to API Mfuel0|Относительно Mfuel0 из API|相对于 API Mfuel0|Relativ zu API Mfuel0|Relatif à Mfuel0 de l’API|Respecto a Mfuel0 de API|Em relação a Mfuel0 da API|Względem Mfuel0 z API
+Data unavailable|Data unavailable|Данные недоступны|数据不可用|Daten nicht verfügbar|Données indisponibles|Datos no disponibles|Dados indisponíveis|Dane niedostępne
+km/h|km/h|км/ч|km/h|km/h|km/h|km/h|km/h|km/h
+m|m|м|m|m|m|m|m|m
+m/s|m/s|м/с|m/s|m/s|m/s|m/s|m/s|m/s
+kg|kg|кг|kg|kg|kg|kg|kg|kg
+Widget size|Widget size|Размер виджета|组件大小|Widget-Größe|Taille du widget|Tamaño del widget|Tamanho do widget|Rozmiar widżetu
+Group settings|Group settings|Настройки группы|分组设置|Gruppeneinstellungen|Réglages du groupe|Ajustes de grupo|Configurações do grupo|Ustawienia grupy
+Group name|Group name|Название группы|组名称|Gruppenname|Nom du groupe|Nombre del grupo|Nome do grupo|Nazwa grupy
+Unit scale|Unit scale|Масштаб единиц|单位大小|Einheitengröße|Taille des unités|Tamaño de unidades|Tamanho das unidades|Skala jednostek
+Widget gap|Widget gap|Интервал виджетов|组件间距|Widget-Abstand|Espacement|Espacio entre widgets|Espaçamento dos widgets|Odstęp widżetów
+Columns|Columns|Колонки|列数|Spalten|Colonnes|Columnas|Colunas|Kolumny
+Show group name|Show group name|Показывать группу|显示组名|Gruppennamen anzeigen|Afficher le groupe|Mostrar grupo|Mostrar grupo|Pokaż grupę
+Classic frame|Classic frame|Рамка Classic|经典边框|Classic-Rahmen|Cadre Classic|Marco Classic|Moldura Classic|Ramka Classic
+Color palette|Color palette|Цветовая палитра|调色板|Farbpalette|Palette de couleurs|Paleta de colores|Paleta de cores|Paleta kolorów
+HUD text colors|HUD text colors|Цвета текста HUD|HUD 文字颜色|HUD-Textfarben|Couleurs du HUD|Colores del HUD|Cores do HUD|Kolory HUD
+Indicator settings|Indicator settings|Настройки индикатора|指标设置|Anzeigeeinstellungen|Réglages indicateur|Ajustes del indicador|Configurações do indicador|Ustawienia wskaźnika
+Record in log|Record in log|Сохранять в журнал|记录到日志|Im Log speichern|Enregistrer dans le journal|Guardar en registro|Salvar no registro|Zapisuj w dzienniku
+Hide unavailable|Hide unavailable|Скрывать при отсутствии|隐藏不可用|Nicht verfügbar ausblenden|Masquer si indisponible|Ocultar si no disponible|Ocultar indisponíveis|Ukryj niedostępne
+Precision|Precision|Точность|精度|Genauigkeit|Précision|Precisión|Precisão|Dokładność
+Separate widget|Separate widget|Отделить виджет|分离组件|Widget trennen|Séparer le widget|Separar widget|Separar widget|Oddziel widżet
+Indicator colors|Indicator colors|Цвета индикатора|指标颜色|Anzeigefarben|Couleurs indicateur|Colores del indicador|Cores do indicador|Kolory wskaźnika
+Widget visible|Widget visible|Показывать в HUD|在 HUD 中显示|Im HUD anzeigen|Afficher dans HUD|Mostrar en HUD|Exibir no HUD|Pokaż w HUD
+Fuel flow, kg/min|Fuel flow, kg/min|Расход топлива, кг/мин|燃油流量, kg/min|Kraftstofffluss, kg/min|Débit carburant, kg/min|Consumo, kg/min|Consumo, kg/min|Przepływ paliwa, kg/min
+IAS, m/s|Indicated airspeed, m/s|Приборная скорость, м/с|指示空速, m/s|Angezeigte Geschwindigkeit, m/s|Vitesse indiquée, m/s|Velocidad indicada, m/s|Velocidade indicada, m/s|Prędkość wskazywana, m/s
+TAS, m/s|True airspeed, m/s|Истинная скорость, м/с|真空速, m/s|Wahre Fluggeschwindigkeit, m/s|Vitesse vraie, m/s|Velocidad verdadera, m/s|Velocidade verdadeira, m/s|Prędkość rzeczywista, m/s
+Scale orientation|Scale orientation|Ориентация шкалы|刻度方向|Skalenrichtung|Orientation|Orientación|Orientação|Orientacja skali
+Automatic|Automatic|Автоматически|自动|Automatisch|Automatique|Automático|Automático|Automatycznie
+Horizontal|Horizontal|Горизонтальная|水平|Horizontal|Horizontale|Horizontal|Horizontal|Pozioma
+Vertical|Vertical|Вертикальная|垂直|Vertikal|Verticale|Vertical|Vertical|Pionowa
+Double vertical|Double vertical|Двойная вертикальная|双垂直|Doppelt vertikal|Double verticale|Doble vertical|Dupla vertical|Podwójna pionowa
+Smooth scale|Smooth scale|Плавная шкала|平滑刻度|Glatte Skala|Échelle fluide|Escala fluida|Escala suave|Płynna skala
+Scale color|Scale color|Цвет шкалы|刻度颜色|Skalenfarbe|Couleur|Color|Cor|Kolor skali
+Turquoise|Turquoise|Бирюзовый|青绿色|Türkis|Turquoise|Turquesa|Turquesa|Turkusowy
+Blue|Blue|Синий|蓝色|Blau|Bleu|Azul|Azul|Niebieski
+Amber|Amber|Янтарный|琥珀色|Bernstein|Ambre|Ámbar|Âmbar|Bursztynowy
+White|White|Белый|白色|Weiß|Blanc|Blanco|Branco|Biały
+Import cockpit photo|Import cockpit photo|Импорт фона кабины|导入座舱背景|Cockpitbild importieren|Importer le cockpit|Importar cabina|Importar cockpit|Importuj kokpit
+HUD indicator availability|HUD indicator availability|Доступность индикаторов HUD|HUD 指标可用性|HUD-Anzeigenverfügbarkeit|Disponibilité des indicateurs|Disponibilidad de indicadores|Disponibilidade dos indicadores|Dostępność wskaźników HUD
+Preset gallery|Preset gallery|Галерея пресетов|预设库|Vorlagen|Galerie de préréglages|Galería de ajustes|Galeria de predefinições|Galeria presetów
+Essential|Essential|Базовый|基础|Basis|Essentiel|Esencial|Essencial|Podstawowy
+Competitive|Competitive|Компактный|竞技|Wettkampf|Compétition|Competitivo|Competitivo|Turniejowy
+Pilot|Pilot|Пилот|飞行员|Pilot|Pilote|Piloto|Piloto|Pilot
+Engineering|Engineering|Инженерный|工程|Technik|Technique|Ingeniería|Engenharia|Techniczny
+Speed, altitude, estimated fuel|Speed, altitude, estimated fuel|Скорость, высота, оценка топлива|速度、高度、燃油估算|Tempo, Höhe, Kraftstoffschätzung|Vitesse, altitude, estimation carburant|Velocidad, altitud, combustible estimado|Velocidade, altitude, combustível estimado|Prędkość, wysokość, szac. paliwo
+Speed, Mach, estimated fuel, G, AoA|Speed, Mach, estimated fuel, G, AoA|Скорость, Мах, оценка топлива, G, угол атаки|速度、马赫、燃油、过载、攻角|Tempo, Mach, Kraftstoff, G, AoA|Vitesse, Mach, carburant, G, incidence|Velocidad, Mach, combustible, G, AoA|Velocidade, Mach, combustível, G, AoA|Prędkość, Mach, paliwo, G, kąt natarcia
+Flight instruments and estimated fuel|Flight instruments and estimated fuel|Пилотажные приборы и оценка топлива|飞行仪表和燃油估算|Fluginstrumente und Kraftstoffschätzung|Instruments de vol et estimation carburant|Instrumentos de vuelo y combustible estimado|Instrumentos de voo e combustível estimado|Przyrządy lotu i szac. paliwo
+Flight and available engine indicators|Flight and available engine indicators|Параметры полёта и доступных двигателей|飞行和可用发动机参数|Flug- und verfügbare Motorwerte|Vol et données moteur disponibles|Vuelo y datos de motor disponibles|Voo e dados do motor disponíveis|Lot i dostępne parametry silników
+Create profile|Create profile|Создать профиль|创建配置|Profil erstellen|Créer un profil|Crear perfil|Criar perfil|Utwórz profil
+Adaptive HUD|Adaptive HUD|Адаптивный HUD|自适应 HUD|Adaptives HUD|HUD adaptatif|HUD adaptativo|HUD adaptativo|Adaptacyjny HUD
+Show label|Show label|Показывать название|显示名称|Name anzeigen|Afficher le nom|Mostrar nombre|Mostrar nome|Pokaż nazwę
+Available only|Available only|Только доступные|仅显示可用|Nur verfügbare|Disponibles seulement|Solo disponibles|Só disponíveis|Tylko dostępne
+Telemetry availability snapshot|Telemetry availability snapshot|Доступность на момент открытия каталога|打开目录时的数据状态|Datenstatus beim Öffnen|État des données à l'ouverture|Estado de datos al abrir|Estado dos dados ao abrir|Dostępność przy otwarciu
+Live data|Live data|Есть данные|实时数据|Live-Daten|Données reçues|Datos recibidos|Dados recebidos|Dane dostępne
+Not supported|Not supported|Не поддерживается|不支持|Nicht unterstützt|Non pris en charge|No compatible|Não suportado|Nieobsługiwane
+Waiting for telemetry|Waiting for telemetry|Ожидание телеметрии|等待遥测|Warte auf Telemetrie|Attente de télémétrie|Esperando telemetría|Aguardando telemetria|Oczekiwanie na telemetrię
+Calculating|Calculating|Расчёт|计算中|Berechnung|Calcul en cours|Calculando|Calculando|Obliczanie
+Not reported|Not reported|Нет данных от игры|游戏未提供|Nicht gemeldet|Non transmis|No informado|Não informado|Brak danych z gry
+Verified aircraft limit required|Verified aircraft limit required|Нужен достоверный предел для самолёта|需要确认飞机限制|Bestätigtes Flugzeuglimit nötig|Limite avion vérifiée requise|Se requiere límite verificado|É necessário limite verificado|Wymagany potwierdzony limit samolotu
+Fuel percentage requires current and initial mass|Fuel percentage requires current and initial mass|Для процента нужны текущая и начальная массы топлива|油量百分比需要当前及初始质量|Prozent braucht aktuelle und anfängliche Masse|Pourcentage : masses actuelle et initiale requises|Se necesita masa actual e inicial|Requer massas atual e inicial|Procent wymaga masy bieżącej i początkowej
+Waiting for measurable fuel consumption|Waiting for measurable fuel consumption|Ожидание измеримого расхода топлива|等待可测量的油耗|Warte auf messbaren Verbrauch|Attente de consommation mesurable|Esperando consumo medible|Aguardando consumo mensurável|Oczekiwanie na mierzalne zużycie
+Connect to a flight to check live availability|Connect to a flight to check live availability|Начните полёт, чтобы проверить наличие данных|开始飞行检查数据|Flug starten, um Daten zu prüfen|Démarrez un vol pour vérifier les données|Inicia un vuelo para comprobar datos|Inicie um voo para verificar dados|Rozpocznij lot, aby sprawdzić dane
+Value reported or calculated from observed data|Value reported or calculated from observed data|Данные получены или рассчитаны по измерениям|直接数据或基于观测计算|Gemeldeter oder berechneter Wert|Valeur reçue ou calculée|Valor recibido o calculado|Valor recebido ou calculado|Wartość odebrana lub obliczona
+No reliable value for this indicator|No reliable value for this indicator|Нет достоверного значения для индикатора|没有可靠的指标值|Kein verlässlicher Wert|Aucune valeur fiable|Sin valor fiable|Sem valor confiável|Brak wiarygodnej wartości
+Invalid HUD profile.|Invalid HUD profile.|Не распознан формат профиля HUD.|HUD 配置格式无效。|Ungültiges HUD-Profil.|Profil HUD non valide.|Perfil HUD no válido.|Perfil HUD inválido.|Nieprawidłowy profil HUD.
+No profiles found.|No profiles found.|Профили не найдены.|未找到配置。|Keine Profile gefunden.|Aucun profil trouvé.|No se encontraron perfiles.|Nenhum perfil encontrado.|Nie znaleziono profili.
+Можно удалить последнюю пустую группу, чтобы сохранить порядок идентификаторов групп.|Only the last empty group can be removed.|Можно удалить только последнюю пустую группу.|只能删除最后一个空组。|Nur die letzte leere Gruppe kann entfernt werden.|Seul le dernier groupe vide peut être supprimé.|Solo se puede eliminar el último grupo vacío.|Apenas o último grupo vazio pode ser removido.|Można usunąć tylko ostatnią pustą grupę.
+RPM throttle|RPM throttle|Шаг оборотов|转速控制|Drehzahlregelung|Commande de régime|Control de RPM|Controle de RPM|Sterowanie obrotami
+throttle|throttle|Газ|油门|Schubhebel|Gaz|Acelerador|Acelerador|Przepustnica
+oil temp|oil temp|Масло|油温|Öltemperatur|Temp. huile|Temp. aceite|Temp. óleo|Temp. oleju
+water temp|water temp|Охлаждение|水温|Kühlmitteltemp.|Temp. liquide|Temp. refrigerante|Temp. líquido|Temp. chłodziwa
+power|power|Мощность|功率|Leistung|Puissance|Potencia|Potência|Moc
+RPM|RPM|Обороты|转速|Drehzahl|Régime|RPM|RPM|Obroty
+Demo|Demo|Демо|演示|Demo|Démo|Demo|Demo|Demo
+Smooth values|Smooth values|Плавные значения|平滑数值|Flüssige Werte|Valeurs fluides|Valores fluidos|Valores suaves|Płynne wartości
+Background mode|Background mode|Фоновый режим|后台模式|Hintergrundmodus|Mode arrière-plan|Modo en segundo plano|Modo em segundo plano|Tryb w tle
+Close to tray|Close to tray|Закрывать в трей|关闭时最小化到托盘|Beim Schließen in den Infobereich|Fermer vers la zone de notification|Cerrar a la bandeja|Fechar para a bandeja|Zamknij do zasobnika
+Minimize to tray|Minimize to tray|Свернуть в трей|最小化到托盘|In den Infobereich minimieren|Réduire dans la zone de notification|Minimizar a la bandeja|Minimizar para a bandeja|Minimalizuj do zasobnika
+Open BIAS HUD|Open BIAS HUD|Открыть BIAS HUD|打开 BIAS HUD|BIAS HUD öffnen|Ouvrir BIAS HUD|Abrir BIAS HUD|Abrir BIAS HUD|Otwórz BIAS HUD
+Exit application|Exit application|Выйти из приложения|退出应用|Anwendung beenden|Quitter l'application|Salir de la aplicación|Sair do aplicativo|Zakończ aplikację
+BIAS HUD already running|BIAS HUD is already running. Check the system tray.|BIAS HUD уже запущен. Проверьте системный трей.|BIAS HUD 已运行，请检查系统托盘。|BIAS HUD läuft bereits. Prüfen Sie den Infobereich.|BIAS HUD est déjà ouvert. Vérifiez la zone de notification.|BIAS HUD ya está abierto. Revise la bandeja.|BIAS HUD já está aberto. Verifique a bandeja.|BIAS HUD już działa. Sprawdź zasobnik.

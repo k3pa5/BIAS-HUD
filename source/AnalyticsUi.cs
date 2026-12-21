@@ -1,0 +1,230 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+
+namespace BiasHudStudio
+{
+    sealed class AnalyticsUi
+    {
+        static readonly Color Bg=Color.FromArgb(15,20,27),Card=Color.FromArgb(24,33,43),Ink=Color.FromArgb(237,242,248),Muted=Color.FromArgb(160,177,192),Accent=Color.FromArgb(60,213,183);
+        readonly FlightStore store;readonly BattleTracker battleStore;readonly string mapFolder;readonly TabPage battlePage;readonly ListView battleList=new ListView();readonly ListBox battleFlights=new ListBox();readonly Label battleSummary=new Label();readonly Action<bool> toggle;readonly Action<string> changeLanguage;readonly Action finishManual,resumeManual;
+        readonly TabControl tabs;readonly TabPage stats,history,replay,settings;
+        readonly Label kpiFlights=new Label(),kpiDuration=new Label(),kpiLosses=new Label();readonly Label statsText=new Label(),recordStatus=new Label(),detail=new Label(),timeLabel=new Label(),lockLabel=new Label();
+        readonly ListView list=new ListView();readonly TextBox search=new TextBox();readonly ComboBox outcome=new DarkComboBox();readonly CheckBox includeDemo=new ModernCheckBox(),last60=new ModernCheckBox(),sameAircraft=new ModernCheckBox(),allRoutes=new ModernCheckBox();
+        readonly ModernSlider timeline=new ModernSlider();readonly Plot plot=new Plot();readonly Route route=new Route();readonly ListBox metrics=new ListBox();
+        List<FlightRecord> records=new List<FlightRecord>();FlightRecord selected;bool busy,locked,refreshing;
+        public AnalyticsUi(TabControl tabs,FlightStore store,BattleTracker battleStore,string mapFolder,bool enabled,Action<bool> toggle,Action<string> changeLanguage,Action finishManual,Action resumeManual)
+        {
+            this.tabs=tabs;this.store=store;this.battleStore=battleStore;this.mapFolder=mapFolder;route.MapFolder=mapFolder;this.toggle=toggle;this.changeLanguage=changeLanguage;this.finishManual=finishManual;this.resumeManual=resumeManual;
+            battlePage=Page("Battle Results");history=Page("Flight History");replay=Page("Flight Replay");stats=Page("Combat Analytics");settings=Page("Settings");
+            BuildBattles();BuildStats();BuildHistory();BuildReplay();BuildSettings(enabled);foreach(var page in new[]{battlePage,history,replay,stats,settings})DecoratePage(page);Refresh();tabs.SelectedIndexChanged+=(s,e)=>{if(!locked&&(tabs.SelectedTab==stats||tabs.SelectedTab==history||tabs.SelectedTab==battlePage))Refresh();};
+        }
+        TabPage Page(string title){var p=new TabPage(L.T(title)){BackColor=Bg,ForeColor=Ink,Padding=new Padding(20,12,20,12)};tabs.TabPages.Add(p);return p;}
+        static Button Button(string text,Action action){var b=new ModernButton{Text=L.T(text),AutoSize=true,MinimumSize=new Size(90,35),FlatStyle=FlatStyle.Flat,BackColor=Color.FromArgb(37,49,62),ForeColor=Ink,Padding=new Padding(8,3,8,3)};b.FlatAppearance.BorderSize=0;b.Font=new Font("Segoe UI Semibold",9);b.Click+=(s,e)=>{try{action();}catch(Exception){MessageBox.Show(L.T("Operation failed. Check the local files."));}};return b;}
+        static Label Label(string t){return new Label{Text=L.T(t),ForeColor=Ink,AutoSize=true,Margin=new Padding(5,8,7,5)};}
+        static FlowLayoutPanel Bar(){return new FlowLayoutPanel{Dock=DockStyle.Fill,WrapContents=true,AutoScroll=true,Padding=new Padding(3),BackColor=Bg};}
+        static TableLayoutPanel Layout(int rows){var p=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=1,RowCount=rows};p.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));return p;}
+        static void Configure(ListView l){l.Dock=DockStyle.Fill;l.View=View.Details;l.FullRowSelect=true;l.MultiSelect=false;l.BackColor=Card;l.ForeColor=Ink;l.BorderStyle=BorderStyle.None;l.HideSelection=false;int[] weights=null;Action fit=()=>{if(l.Columns.Count==0||l.ClientSize.Width<200)return;if(weights==null||weights.Length!=l.Columns.Count)weights=l.Columns.Cast<ColumnHeader>().Select(c=>c.Width).ToArray();int available=l.ClientSize.Width-3,total=weights.Sum(),used=0;for(int z=0;z<weights.Length;z++){int n=z==weights.Length-1?Math.Max(55,available-used):Math.Max(55,(int)(available*(double)weights[z]/total));if(l.Columns[z].Width!=n)l.Columns[z].Width=n;used+=n;}};l.SizeChanged+=(s,e)=>fit();l.HandleCreated+=(s,e)=>fit();l.OwnerDraw=true;l.DrawColumnHeader+=(s,e)=>{using(var b=new SolidBrush(Color.FromArgb(37,49,62)))e.Graphics.FillRectangle(b,e.Bounds);TextRenderer.DrawText(e.Graphics,e.Header.Text,l.Font,new Rectangle(e.Bounds.X+10,e.Bounds.Y,e.Bounds.Width-14,e.Bounds.Height),Muted,TextFormatFlags.VerticalCenter|TextFormatFlags.EndEllipsis|TextFormatFlags.SingleLine);};l.DrawItem+=(s,e)=>{};l.DrawSubItem+=(s,e)=>{Color bg=e.Item.Selected?Color.FromArgb(34,66,71):e.ItemIndex%2==0?Card:Color.FromArgb(27,37,48);using(var b=new SolidBrush(bg))e.Graphics.FillRectangle(b,e.Bounds);TextRenderer.DrawText(e.Graphics,e.SubItem.Text,l.Font,new Rectangle(e.Bounds.X+10,e.Bounds.Y,e.Bounds.Width-14,e.Bounds.Height),e.Item.Selected?Accent:Ink,TextFormatFlags.VerticalCenter|TextFormatFlags.EndEllipsis|TextFormatFlags.SingleLine);};}
+        void DecoratePage(TabPage page){
+            var old=page.Controls.Cast<Control>().ToArray();page.Controls.Clear();var shell=Layout(2);shell.Margin=new Padding(0);shell.RowStyles.Add(new RowStyle(SizeType.Absolute,58));shell.RowStyles.Add(new RowStyle(SizeType.Percent,100));
+            shell.Controls.Add(new Label{Text=page.Text,Font=new Font("Segoe UI Semibold",24),ForeColor=Ink,Dock=DockStyle.Fill,TextAlign=ContentAlignment.MiddleLeft,Margin=new Padding(3,0,0,7)},0,0);
+            var body=new Panel{Dock=DockStyle.Fill,Margin=new Padding(0)};foreach(var c in old)body.Controls.Add(c);shell.Controls.Add(body,0,1);page.Controls.Add(shell);
+        }
+        Control Kpi(string text,Label value){
+            var p=Layout(2);p.BackColor=Card;p.Padding=new Padding(14,7,10,7);p.Margin=new Padding(4);p.RowStyles.Add(new RowStyle(SizeType.Absolute,25));p.RowStyles.Add(new RowStyle(SizeType.Percent,100));
+            p.Controls.Add(new Label{Text=L.T(text),Dock=DockStyle.Fill,ForeColor=Muted,Font=new Font("Segoe UI Semibold",10),AutoEllipsis=true},0,0);value.Dock=DockStyle.Fill;value.ForeColor=Ink;value.Font=new Font("Segoe UI Semibold",22);value.TextAlign=ContentAlignment.MiddleLeft;p.Controls.Add(value,0,1);return p;
+        }
+        Label Section(string text){return new Label{Text=L.T(text),Width=650,Height=37,ForeColor=Ink,Font=new Font("Segoe UI Semibold",15),Margin=new Padding(4,16,0,0)};}
+        void BuildBattles(){
+            var p=Layout(4);p.RowStyles.Add(new RowStyle(SizeType.Absolute,45));p.RowStyles.Add(new RowStyle(SizeType.Percent,58));p.RowStyles.Add(new RowStyle(SizeType.Absolute,72));p.RowStyles.Add(new RowStyle(SizeType.Percent,42));battlePage.Controls.Add(p);
+            var bar=Bar();bar.Controls.Add(Button("Refresh",Refresh));bar.Controls.Add(Button("Edit battle result",()=>EditBattle()));bar.Controls.Add(Button("Open replay",()=>OpenBattleFlight()));p.Controls.Add(bar,0,0);
+            Configure(battleList);foreach(var kv in new[]{Tuple.Create("Date",170),Tuple.Create("Duration",95),Tuple.Create("Map",125),Tuple.Create("Flights",80),Tuple.Create("Outcome",140),Tuple.Create("End reason",145)})battleList.Columns.Add(L.T(kv.Item1),kv.Item2);
+            battleList.SelectedIndexChanged+=(s,e)=>FillBattleFlights();p.Controls.Add(battleList,0,1);battleSummary.Dock=DockStyle.Fill;battleSummary.ForeColor=Muted;p.Controls.Add(battleSummary,0,2);
+            battleFlights.Dock=DockStyle.Fill;battleFlights.BackColor=Card;battleFlights.ForeColor=Ink;battleFlights.DoubleClick+=(s,e)=>OpenBattleFlight();p.Controls.Add(battleFlights,0,3);
+        }
+        BattleRecord SelectedBattle(){return battleList.SelectedItems.Count==0?null:battleList.SelectedItems[0].Tag as BattleRecord;}
+        string BattleOutcome(string v){return L.T(v=="victory"?"Battle victory":v=="defeat"?"Battle defeat":v=="draw"?"Battle draw":"Unknown");}
+        void FillBattles(){if(locked)return;string id=SelectedBattle()==null?null:SelectedBattle().Id;battleList.BeginUpdate();battleList.Items.Clear();foreach(var b in battleStore.Records()){var r=records.Where(f=>f.BattleId==b.Id&&!f.Demo).ToList();var item=new ListViewItem(new[]{b.Start.ToLocalTime().ToString("g"),Duration(Math.Max(0,(b.End.Value-b.Start).TotalSeconds)),b.MapId==null?L.T("Unknown"):"#"+b.MapId.Substring(0,Math.Min(8,b.MapId.Length)),r.Count.ToString(),BattleOutcome(b.Outcome),L.T(b.Reason??"unknown")}){Tag=b};battleList.Items.Add(item);if(b.Id==id)item.Selected=true;}if(battleList.SelectedItems.Count==0&&battleList.Items.Count>0)battleList.Items[0].Selected=true;battleList.EndUpdate();FillBattleFlights();}
+        void FillBattleFlights(){var b=SelectedBattle();battleFlights.Items.Clear();if(b!=null){foreach(var r in records.Where(f=>f.BattleId==b.Id))battleFlights.Items.Add(r);if(battleFlights.Items.Count>0)battleFlights.SelectedIndex=0;battleSummary.Text=L.T("Mission status")+": "+(b.MissionStatus??"—")+"  •  "+L.T("Outcome")+": "+BattleOutcome(b.Outcome)+"\n"+(b.Note??"");}else battleSummary.Text=L.T("No completed battles");}
+        void OpenBattleFlight(){if(locked)return;var r=battleFlights.SelectedItem as FlightRecord;if(r!=null){Select(r);tabs.SelectedTab=replay;}}
+        void EditBattle(){var b=SelectedBattle();if(locked||b==null)return;using(var d=AppTheme.Dialog(new Form{Text=L.T("Edit battle result"),Size=new Size(460,260),StartPosition=FormStartPosition.CenterParent,BackColor=Bg,ForeColor=Ink})){var p=Bar();p.FlowDirection=FlowDirection.TopDown;p.WrapContents=false;var cb=new DarkComboBox{Width=350,DropDownStyle=ComboBoxStyle.DropDownList};var choices=new[]{"unknown","victory","defeat","draw"};foreach(var v in choices)cb.Items.Add(BattleOutcome(v));cb.SelectedIndex=Math.Max(0,Array.IndexOf(choices,b.Outcome));var note=new TextBox{Width=360,Text=b.Note??""};p.Controls.Add(cb);p.Controls.Add(note);p.Controls.Add(Button("Save",()=>{battleStore.Annotate(b,choices[cb.SelectedIndex],note.Text);d.Close();Refresh();}));d.Controls.Add(p);d.ShowDialog();}}
+        void BuildStats()
+        {
+            var p=Layout(4);p.RowStyles.Add(new RowStyle(SizeType.Absolute,78));p.RowStyles.Add(new RowStyle(SizeType.Absolute,88));p.RowStyles.Add(new RowStyle(SizeType.Percent,100));p.RowStyles.Add(new RowStyle(SizeType.Absolute,44));stats.Controls.Add(p);var tiles=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=3,RowCount=1,Margin=new Padding(0)};for(int j=0;j<3;j++)tiles.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,33.33f));tiles.Controls.Add(Kpi("Flights",kpiFlights),0,0);tiles.Controls.Add(Kpi("Total duration",kpiDuration),1,0);tiles.Controls.Add(Kpi("Confirmed losses",kpiLosses),2,0);p.Controls.Add(tiles,0,1);
+            var bar=Bar();bar.Controls.Add(Button("Refresh",Refresh));includeDemo.Text=L.T("Include demo data");includeDemo.AutoSize=true;includeDemo.ForeColor=Ink;includeDemo.CheckedChanged+=(s,e)=>Refresh();bar.Controls.Add(includeDemo);bar.Controls.Add(Button("Export statistics CSV",()=>ExportStats(false)));bar.Controls.Add(Button("Export statistics JSON",()=>ExportStats(true)));p.Controls.Add(bar,0,0);
+            statsText.Dock=DockStyle.Fill;statsText.ForeColor=Ink;statsText.BackColor=Card;statsText.Padding=new Padding(14);statsText.AutoEllipsis=false;
+            var scroll=new Panel{Dock=DockStyle.Fill,AutoScroll=true};statsText.Dock=DockStyle.Top;statsText.AutoSize=false;scroll.Controls.Add(statsText);Action resize=()=>{int width=Math.Max(100,scroll.ClientSize.Width-30);var size=TextRenderer.MeasureText(statsText.Text,statsText.Font,new Size(width,100000),TextFormatFlags.WordBreak);statsText.Height=Math.Max(scroll.ClientSize.Height,size.Height+32);};scroll.SizeChanged+=(a,b)=>resize();statsText.TextChanged+=(a,b)=>resize();p.Controls.Add(scroll,0,2);
+            lockLabel.Dock=DockStyle.Fill;lockLabel.ForeColor=Muted;lockLabel.Text=L.T("Recorded own-aircraft data only. Review after flight.");p.Controls.Add(lockLabel,0,3);
+        }
+        void BuildHistory()
+        {
+            var p=Layout(3);p.RowStyles.Add(new RowStyle(SizeType.Absolute,96));p.RowStyles.Add(new RowStyle(SizeType.Percent,100));p.RowStyles.Add(new RowStyle(SizeType.Absolute,80));history.Controls.Add(p);
+            var bar=Bar();bar.Controls.Add(Label("Search"));search.Width=180;search.BackColor=Card;search.ForeColor=Ink;search.BorderStyle=BorderStyle.FixedSingle;search.TextChanged+=(s,e)=>FillList();bar.Controls.Add(search);
+            outcome.DropDownStyle=ComboBoxStyle.DropDownList;outcome.Width=165;outcome.BackColor=Card;outcome.ForeColor=Ink;outcome.FlatStyle=FlatStyle.Flat;AppTheme.Combo(outcome);foreach(var x in new[]{"All outcomes","Unknown","Confirmed loss","Normal completion","Exit"})outcome.Items.Add(L.T(x));outcome.SelectedIndex=0;outcome.SelectedIndexChanged+=(s,e)=>FillList();bar.Controls.Add(outcome);
+            bar.Controls.Add(Button("Refresh",Refresh));bar.Controls.Add(Button("Compare flights",CompareFlights));bar.Controls.Add(Button("Open replay",()=>{if(selected!=null)tabs.SelectedTab=replay;}));bar.Controls.Add(Button("Edit outcome",Annotate));bar.Controls.Add(Button("Export CSV",()=>Export(false)));bar.Controls.Add(Button("Export JSON",()=>Export(true)));p.Controls.Add(bar,0,0);
+            Configure(list);foreach(var x in new[]{Tuple.Create("Date",185),Tuple.Create("Duration",95),Tuple.Create("Aircraft",190),Tuple.Create("Map",160),Tuple.Create("Outcome",175),Tuple.Create("Type",100)})list.Columns.Add(L.T(x.Item1),x.Item2);
+            list.SelectedIndexChanged+=(s,e)=>{if(refreshing)return;if(list.SelectedItems.Count>0)Select((FlightRecord)list.SelectedItems[0].Tag);else Select(null);};
+            list.DoubleClick+=(s,e)=>{if(selected!=null)tabs.SelectedTab=replay;};p.Controls.Add(list,0,1);detail.Dock=DockStyle.Fill;detail.ForeColor=Muted;p.Controls.Add(detail,0,2);
+        }
+        void BuildReplay()
+        {
+            var p=Layout(4);p.RowStyles.Add(new RowStyle(SizeType.Absolute,99));p.RowStyles.Add(new RowStyle(SizeType.Percent,100));p.RowStyles.Add(new RowStyle(SizeType.Absolute,62));p.RowStyles.Add(new RowStyle(SizeType.Absolute,50));replay.Controls.Add(p);
+            var bar=Bar();last60.Text=L.T("Last 60 seconds");last60.ForeColor=Ink;last60.AutoSize=true;last60.CheckedChanged+=(s,e)=>ResetTimeline();bar.Controls.Add(last60);allRoutes.Text=L.T("Show routes on same map");allRoutes.ForeColor=Ink;allRoutes.AutoSize=true;allRoutes.CheckedChanged+=(s,e)=>DrawReplay();bar.Controls.Add(allRoutes);sameAircraft.Text=L.T("Same aircraft only");sameAircraft.ForeColor=Ink;sameAircraft.AutoSize=true;sameAircraft.CheckedChanged+=(s,e)=>DrawReplay();bar.Controls.Add(sameAircraft);bar.Controls.Add(Button("Mark loss at selected point",MarkPoint));bar.Controls.Add(Button("Edit outcome",Annotate));bar.Controls.Add(Button("Export CSV",()=>Export(false)));p.Controls.Add(bar,0,0);
+            var split=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=3,RowCount=1};split.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,210));split.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,58));split.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,42));
+            metrics.Dock=DockStyle.Fill;metrics.BackColor=Card;metrics.ForeColor=Ink;metrics.SelectionMode=SelectionMode.MultiSimple;metrics.HorizontalScrollbar=true;
+            foreach(var key in FlightFrame.Fields)metrics.Items.Add(new Metric(key));foreach(int i in new[]{0,2,3,4,5})metrics.SetSelected(i,true);metrics.SelectedIndexChanged+=(s,e)=>DrawReplay();split.Controls.Add(metrics,0,0);plot.Dock=DockStyle.Fill;split.Controls.Add(plot,1,0);route.Dock=DockStyle.Fill;split.Controls.Add(route,2,0);p.Controls.Add(split,0,1);
+            timeline.BackColor=Bg;timeline.Dock=DockStyle.Fill;timeline.TickStyle=TickStyle.None;timeline.Minimum=0;timeline.Maximum=1;timeline.ValueChanged+=(s,e)=>DrawReplay();p.Controls.Add(timeline,0,2);
+            timeLabel.Dock=DockStyle.Fill;timeLabel.ForeColor=Ink;p.Controls.Add(timeLabel,0,3);
+        }
+        void BuildSettings(bool enabled)
+        {
+            var body=new FlowLayoutPanel{Dock=DockStyle.None,FlowDirection=FlowDirection.TopDown,WrapContents=false,AutoSize=true,AutoSizeMode=AutoSizeMode.GrowAndShrink,BackColor=Bg,Padding=new Padding(10)};settings.Controls.Add(new InspectorScroll(body,null){Dock=DockStyle.Fill,BackColor=Bg});
+            body.Controls.Add(Section("Recording"));recordStatus.AutoSize=true;recordStatus.ForeColor=Accent;body.Controls.Add(recordStatus);
+            var cb=new ModernCheckBox{Text=L.T("Automatically record flights"),Checked=enabled,ForeColor=Ink,AutoSize=true};cb.CheckedChanged+=(s,e)=>toggle(cb.Checked);body.Controls.Add(cb);body.Controls.Add(Button("Finish flight recording",finishManual));body.Controls.Add(Button("Resume recording",resumeManual));
+            body.Controls.Add(Section("Language"));var langs=new DarkComboBox{DropDownStyle=ComboBoxStyle.DropDownList,Width=320,BackColor=Card,ForeColor=Ink,FlatStyle=FlatStyle.Flat};foreach(var n in L.Names)langs.Items.Add(n);AppTheme.Combo(langs);langs.SelectedIndex=Array.IndexOf(L.Codes,L.Code);body.Controls.Add(langs);body.Controls.Add(Button("Apply language (restart)",()=>{if(langs.SelectedIndex>=0)changeLanguage(L.Codes[langs.SelectedIndex]);}));
+            body.Controls.Add(Section("Local flight storage"));var loc=new TextBox{ReadOnly=true,Width=650,Text=store.Folder,BackColor=Card,ForeColor=Ink,BorderStyle=BorderStyle.FixedSingle};body.Controls.Add(loc);body.Controls.Add(Button("Open folder",()=>System.Diagnostics.Process.Start("explorer.exe",store.Folder)));
+            body.Controls.Add(Button("Create demo flight",()=>{if(locked)return;store.AddDemo();Refresh();}));body.Controls.Add(Label("Demo flights are separate from real statistics by default."));
+            body.Controls.Add(Label("No enemy data, game memory or control automation."));
+        }
+        public void SetStatus(bool inFlight,bool recording,bool active)
+        {
+            recordStatus.Text=active?L.T("Recording in progress"):recording?L.T("Recording enabled • waiting for aircraft"):L.T("Recording disabled");
+            bool next=inFlight||active;if(next==locked)return;locked=next;
+            foreach(var p in new[]{stats,history,replay,battlePage})foreach(Control c in p.Controls)c.Visible=!locked;
+            if(locked){foreach(var p in new[]{stats,history,replay,battlePage}){var label=new Label{Dock=DockStyle.Fill,Text=L.T("Available after the flight ends"),ForeColor=Muted,TextAlign=ContentAlignment.MiddleCenter,Tag="lock"};p.Controls.Add(label);label.BringToFront();}}
+            else{foreach(var p in new[]{stats,history,replay,battlePage})foreach(Control c in p.Controls.Cast<Control>().Where(c=>Equals(c.Tag,"lock")).ToArray())c.Dispose();Refresh();}
+        }
+        sealed class Metric{public readonly string Key;public Metric(string key){Key=key;}public override string ToString(){return L.T(Key);}}
+        static string Outcome(string value){return L.T(value=="loss"?"Confirmed loss":value=="normal"?"Normal completion":value=="exit"?"Exit":"Unknown");}
+        static string Duration(double value){var t=TimeSpan.FromSeconds(Math.Max(0,value));return ((long)t.TotalHours).ToString("00")+":"+t.Minutes.ToString("00")+":"+t.Seconds.ToString("00");}
+        public void Refresh(){if(locked)return;records=store.Records();FillList();FillStats();FillBattles();}
+        void FillList()
+        {
+            if(locked)return;refreshing=true;string id=selected==null?null:selected.Header.Id;list.BeginUpdate();list.Items.Clear();
+            var q=search.Text;string key=outcome.SelectedIndex==1?"unknown":outcome.SelectedIndex==2?"loss":outcome.SelectedIndex==3?"normal":outcome.SelectedIndex==4?"exit":null;
+            foreach(var r in records.Where(r=>(key==null||r.Mark.Outcome==key)&&(String.IsNullOrWhiteSpace(q)||((r.Aircraft??"")+" "+r.MapLabel+" "+r.Mark.Note+" "+r.Start.ToLocalTime().ToString("g")).IndexOf(q,StringComparison.CurrentCultureIgnoreCase)>=0)))
+            {
+                var item=new ListViewItem(new[]{r.Start.ToLocalTime().ToString("g"),Duration(r.Duration),r.Aircraft??L.T("Unknown"),r.MapLabel,Outcome(r.Mark.Outcome),L.T(r.Demo?"Demo":"Recorded")}){Tag=r};list.Items.Add(item);if(r.Header.Id==id)item.Selected=true;
+            }
+            list.EndUpdate();refreshing=false;if(list.SelectedItems.Count>0)Select((FlightRecord)list.SelectedItems[0].Tag);else if(list.Items.Count>0){list.Items[0].Selected=true;Select((FlightRecord)list.Items[0].Tag);}else Select(null);
+        }
+        IEnumerable<FlightRecord> StatsRecords(){return records.Where(r=>includeDemo.Checked||!r.Demo);}
+        void FillStats()
+        {
+            var all=StatsRecords().ToList();var known=all.Count(r=>r.Mark.Outcome!="unknown");var losses=all.Count(r=>r.Mark.Outcome=="loss");
+            kpiFlights.Text=all.Count.ToString("N0");kpiDuration.Text=Duration(all.Sum(r=>r.Duration));kpiLosses.Text=losses.ToString("N0");var text=new StringBuilder();
+            text.AppendLine(L.T("Known outcomes")+": "+known+"  •  "+(known==0?"—":((double)losses/known).ToString("P1")));
+            text.AppendLine(L.T("By aircraft"));foreach(var g in all.GroupBy(r=>r.Aircraft??L.T("Unknown")).OrderByDescending(g=>g.Count()))text.AppendLine("  "+g.Key+"  •  "+g.Count()+"  •  "+Duration(g.Sum(r=>r.Duration))+"  •  "+L.T("Confirmed losses")+": "+g.Count(r=>r.Mark.Outcome=="loss"));
+            text.AppendLine(L.T("By map"));foreach(var g in all.GroupBy(r=>r.MapId??"unknown").OrderByDescending(g=>g.Count()))text.AppendLine("  "+(g.Key=="unknown"?L.T("Unknown"):g.First().MapLabel)+"  •  "+g.Count()+"  •  "+Duration(g.Sum(r=>r.Duration))+"  •  "+L.T("Confirmed losses")+": "+g.Count(r=>r.Mark.Outcome=="loss"));
+            text.AppendLine(L.T("Telemetry • sample mean / min / max"));foreach(string field in FlightFrame.Fields){var values=all.SelectMany(r=>r.Samples).Where(s=>s.Values!=null&&s.Values.ContainsKey(field)).Select(s=>s.Values[field]).ToArray();if(values.Length>0)text.AppendLine("  "+L.T(field)+": "+values.Average().ToString("N2")+" / "+values.Min().ToString("N2")+" / "+values.Max().ToString("N2"));}
+            statsText.Text=text.ToString();
+        }
+        void Select(FlightRecord r){selected=r;detail.Text=r==null?L.T("No completed flights"):L.T("Outcome")+": "+Outcome(r.Mark.Outcome)+"  •  "+L.T("Samples")+": "+r.Samples.Count+"  •  "+L.T("End reason")+": "+L.T(r.End==null?"interrupted":r.End.Reason??"unknown")+"\n"+r.Mark.Note;ResetTimeline();}
+        void ResetTimeline(){busy=true;timeline.Maximum=Math.Max(1,selected==null?1:(int)Math.Ceiling(last60.Checked?Math.Min(60,selected.Duration):selected.Duration));timeline.Value=0;busy=false;DrawReplay();}
+        double CursorTime(){return selected==null?0:(last60.Checked?Math.Max(0,selected.Duration-60):0)+timeline.Value;}
+        void DrawReplay()
+        {
+            if(busy||locked)return;double from=selected==null||!last60.Checked?0:Math.Max(0,selected.Duration-60);
+            plot.Record=selected;plot.From=from;plot.CursorSeconds=CursorTime();plot.Fields=metrics.SelectedItems.Cast<Metric>().Select(m=>m.Key).ToArray();plot.Invalidate();
+            route.SetRecord(selected);route.CursorSeconds=CursorTime();var related=selected==null||String.IsNullOrEmpty(selected.MapId)?new List<FlightRecord>():records.Where(r=>r.Demo==selected.Demo&&r.MapId==selected.MapId&&(!sameAircraft.Checked||r.Aircraft==selected.Aircraft)).ToList();route.Losses=related.Select(r=>r.LossPoint).Where(p=>p!=null).ToList();route.Other=allRoutes.Checked?related.Where(r=>r!=selected).ToList():new List<FlightRecord>();route.Invalidate();
+            var sample=SelectedSample();timeLabel.Text=selected==null?L.T("Select a flight in Flight History"):(selected.Demo?L.T("Demo").ToUpper()+"  •  ":"")+(selected.Aircraft??L.T("Unknown"))+"  •  "+Duration(CursorTime())+" / "+Duration(selected.Duration)+"\n"+(sample==null?L.T("No data"):String.Join("  |  ",metrics.SelectedItems.Cast<Metric>().Select(m=>m.Key).Where(k=>sample.Values!=null&&sample.Values.ContainsKey(k)).Select(k=>L.T(k)+": "+sample.Values[k].ToString("N2"))));
+        }
+        LogRow SelectedSample(){if(selected==null)return null;double t=CursorTime();var p=selected.Samples.OrderBy(s=>Math.Abs((s.Time-selected.Start).TotalSeconds-t)).FirstOrDefault();return p!=null&&Math.Abs((p.Time-selected.Start).TotalSeconds-t)<=2?p:null;}
+        void CompareFlights(){if(locked)return;using(var d=AppTheme.Dialog(new Form{Text=L.T("Compare flights"),Width=1000,Height=600,BackColor=Bg,ForeColor=Ink,StartPosition=FormStartPosition.CenterParent})){var split=new SplitContainer{Dock=DockStyle.Fill,Width=970,Height=550,SplitterDistance=270};var choices=new CheckedListBox{Dock=DockStyle.Fill,BackColor=Card,ForeColor=Ink,CheckOnClick=true};foreach(var r in records)choices.Items.Add(r,false);split.Panel1.Controls.Add(choices);var output=new TextBox{Dock=DockStyle.Fill,Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Both,BackColor=Card,ForeColor=Ink};split.Panel2.Controls.Add(output);Action show=()=>{var b=new StringBuilder();foreach(FlightRecord r in choices.CheckedItems){b.AppendLine((r.Demo?L.T("Demo")+" • ":"")+r.ToString()+" • "+Duration(r.Duration)+" • "+r.MapLabel);foreach(var key in FlightFrame.Fields){var v=r.Samples.Where(x=>x.Values!=null&&x.Values.ContainsKey(key)).Select(x=>x.Values[key]).ToArray();if(v.Length>0)b.AppendLine("  "+L.T(key)+": "+v.Average().ToString("N2")+" / "+v.Min().ToString("N2")+" / "+v.Max().ToString("N2"));}b.AppendLine();}output.Text=b.ToString();};choices.ItemCheck+=(s,e)=>d.BeginInvoke(show);d.Controls.Add(split);d.ShowDialog();}}
+        void MarkPoint()
+        {
+            if(locked||selected==null)return;var p=SelectedSample();if(p==null||!p.X.HasValue||!p.Y.HasValue||String.IsNullOrEmpty(p.MapId)){MessageBox.Show(L.T("No verified position at this time."));return;}
+            if(MessageBox.Show(L.T("Confirm that the loss occurred at this recorded point?"),L.T("Confirmed loss"),MessageBoxButtons.YesNo)!=DialogResult.Yes)return;
+            selected.Mark.Outcome="loss";selected.Mark.LossUtc=p.Utc;selected.SaveMark();Refresh();
+        }
+        void Annotate()
+        {
+            if(locked||selected==null)return;
+            var r=selected;using(var d=AppTheme.Dialog(new Form{Text=L.T("Edit outcome"),Size=new Size(490,400),StartPosition=FormStartPosition.CenterParent,BackColor=Bg,ForeColor=Ink}))
+            {
+                var f=new FlowLayoutPanel{Dock=DockStyle.Fill,FlowDirection=FlowDirection.TopDown,WrapContents=false,Padding=new Padding(12)};d.Controls.Add(f);
+                var box=new DarkComboBox{DropDownStyle=ComboBoxStyle.DropDownList,Width=430};var keys=new[]{"unknown","loss","normal","exit"};foreach(var k in keys)box.Items.Add(Outcome(k));box.SelectedIndex=Math.Max(0,Array.IndexOf(keys,r.Mark.Outcome));f.Controls.Add(Label("Manual assessment"));f.Controls.Add(box);
+                f.Controls.Add(Label("Map name (manual, optional)"));var map=new TextBox{Width=430,Text=r.Mark.MapLabel};f.Controls.Add(map);
+                f.Controls.Add(Label("Notes / circumstances"));var note=new TextBox{Multiline=true,Width=430,Height=100,Text=r.Mark.Note};f.Controls.Add(note);
+                f.Controls.Add(Button("Save",()=>{r.Mark.Outcome=keys[box.SelectedIndex];r.Mark.MapLabel=map.Text;r.Mark.Note=note.Text;if(r.Mark.Outcome!="loss")r.Mark.LossUtc=null;r.SaveMark();d.Close();Refresh();}));d.ShowDialog();
+            }
+        }
+        static string Cell(string s){s=s??"";if(s.Length>0&&"=+-@\t\r".Contains(s[0]))s="'"+s;return "\""+s.Replace("\"","\"\"")+"\"";}
+        void Export(bool json)
+        {
+            if(locked||selected==null)return;using(var d=new SaveFileDialog{Filter=json?"JSON|*.json":"CSV|*.csv",FileName="flight-"+selected.Header.Id+(json?".json":".csv")})if(d.ShowDialog()==DialogResult.OK)
+            {
+                if(json)File.WriteAllText(d.FileName,Json.Write(new{schema=1,header=selected.Header,end=selected.End,annotation=selected.Mark,samples=selected.Samples}),new UTF8Encoding(false));
+                else using(var w=new StreamWriter(d.FileName,false,new UTF8Encoding(true))){w.WriteLine("utc,demo,aircraft,map_id,outcome,x,y,"+String.Join(",",FlightFrame.Fields.Select(Cell)));foreach(var s in selected.Samples)w.WriteLine(String.Join(",",new[]{Cell(s.Utc),selected.Demo?"true":"false",Cell(s.Aircraft),Cell(s.MapId),Cell(selected.Mark.Outcome),s.X.HasValue?s.X.Value.ToString(CultureInfo.InvariantCulture):"",s.Y.HasValue?s.Y.Value.ToString(CultureInfo.InvariantCulture):""}.Concat(FlightFrame.Fields.Select(k=>s.Values!=null&&s.Values.ContainsKey(k)?s.Values[k].ToString(CultureInfo.InvariantCulture):""))));}
+            }
+        }
+        sealed class StatRow
+        {
+            public string GroupType{get;set;}public string GroupId{get;set;}public int Flights{get;set;}public int DemoFlights{get;set;}public int Known{get;set;}public int Losses{get;set;}public double Duration{get;set;}public string Field{get;set;}public int Count{get;set;}public double? Mean{get;set;}public double? Min{get;set;}public double? Max{get;set;}
+        }
+        static IEnumerable<StatRow> Aggregate(string type,string id,IEnumerable<FlightRecord> source)
+        {
+            var group=source.ToList();foreach(var key in new[]{""}.Concat(FlightFrame.Fields))
+            {
+                var v=group.SelectMany(r=>r.Samples).Where(s=>s.Values!=null&&s.Values.ContainsKey(key)).Select(s=>s.Values[key]).ToArray();
+                if(key!=""&&v.Length==0)continue;
+                yield return new StatRow{GroupType=type,GroupId=id,Flights=group.Count,DemoFlights=group.Count(r=>r.Demo),Known=group.Count(r=>r.Mark.Outcome!="unknown"),Losses=group.Count(r=>r.Mark.Outcome=="loss"),Duration=group.Sum(r=>r.Duration),Field=key,Count=v.Length,Mean=v.Length==0?(double?)null:v.Average(),Min=v.Length==0?(double?)null:v.Min(),Max=v.Length==0?(double?)null:v.Max()};
+            }
+        }
+        void ExportStats(bool json)
+        {
+            if(locked)return;var flights=StatsRecords().ToList();var rows=Aggregate("all","all",flights).Concat(flights.GroupBy(r=>r.Aircraft??"unknown").SelectMany(g=>Aggregate("aircraft",g.Key,g))).Concat(flights.GroupBy(r=>r.MapId??"unknown").SelectMany(g=>Aggregate("map",g.Key,g))).ToList();
+            using(var d=new SaveFileDialog{Filter=json?"JSON|*.json":"CSV|*.csv",FileName="flight-statistics."+(json?"json":"csv")})if(d.ShowDialog()==DialogResult.OK)
+            {
+                if(json)File.WriteAllText(d.FileName,Json.Write(new{schema=1,includesDemo=includeDemo.Checked,rows=rows}),new UTF8Encoding(false));
+                else using(var w=new StreamWriter(d.FileName,false,new UTF8Encoding(true))){w.WriteLine("group_type,group_id,flights,demo_flights,known_outcomes,confirmed_losses,duration_seconds,field,sample_count,mean,min,max");foreach(var r in rows)w.WriteLine(String.Join(",",new[]{Cell(r.GroupType),Cell(r.GroupId),r.Flights.ToString(),r.DemoFlights.ToString(),r.Known.ToString(),r.Losses.ToString(),r.Duration.ToString(CultureInfo.InvariantCulture),Cell(r.Field),r.Count.ToString(),r.Mean.HasValue?r.Mean.Value.ToString(CultureInfo.InvariantCulture):"",r.Min.HasValue?r.Min.Value.ToString(CultureInfo.InvariantCulture):"",r.Max.HasValue?r.Max.Value.ToString(CultureInfo.InvariantCulture):""}));}
+            }
+        }
+        sealed class Plot:Control
+        {
+            public FlightRecord Record;public string[] Fields=new string[0];public double From,CursorSeconds;
+            static readonly Color[] Colors={Color.FromArgb(69,205,185),Color.CornflowerBlue,Color.Gold,Color.Orange,Color.Violet,Color.LightGreen};
+            public Plot(){DoubleBuffered=true;BackColor=Card;}
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                var g=e.Graphics;g.SmoothingMode=SmoothingMode.AntiAlias;if(Record==null||Fields.Length==0){g.DrawString(L.T("No data"),Font,Brushes.LightGray,10,10);return;}
+                float margin=12, row=Math.Max(25,(Height-10f)/Fields.Length),width=Math.Max(1,Width-2*margin);double span=Math.Max(1,Record.Duration-From);
+                for(int k=0;k<Fields.Length;k++)
+                {
+                    string key=Fields[k];var data=Record.Samples.Where(s=>(s.Time-Record.Start).TotalSeconds>=From&&s.Values!=null&&s.Values.ContainsKey(key)).ToList();float top=k*row+5;
+                    using(var b=new SolidBrush(Colors[k%Colors.Length]))g.DrawString(L.T(key),Font,b,margin,top);
+                    if(data.Count==0)continue;double min=data.Min(s=>s.Values[key]),max=data.Max(s=>s.Values[key]);if(max==min)max=min+1;
+                    g.DrawString(max.ToString("N1")+" / "+min.ToString("N1"),Font,Brushes.LightGray,Math.Max(margin,Width-135),top);
+                    PointF? prev=null;DateTime last=DateTime.MinValue;using(var pen=new Pen(Colors[k%Colors.Length],1.7f))foreach(var s in data){float x=margin+(float)(((s.Time-Record.Start).TotalSeconds-From)/span)*width;float y=top+22+(float)((max-s.Values[key])/(max-min))*Math.Max(1,row-27);var p=new PointF(x,y);if(prev.HasValue&&(s.Time-last).TotalSeconds<=2)g.DrawLine(pen,prev.Value,p);prev=p;last=s.Time;}
+                }
+                float cx=margin+(float)((CursorSeconds-From)/span)*width;using(var pen=new Pen(Color.White,1))g.DrawLine(pen,cx,0,cx,Height);
+            }
+        }
+        sealed class Route:Control
+        {
+            public FlightRecord Record;public string MapFolder;Image mapImage;string loadedMap;float zoom=1,panX,panY;Point drag;bool dragging;public void SetRecord(FlightRecord r){Record=r;string id=r==null?null:r.MapId;if(id!=loadedMap){if(mapImage!=null)mapImage.Dispose();mapImage=MapCache.Open(MapFolder,id);loadedMap=id;zoom=1;panX=panY=0;} }
+            public List<FlightRecord> Other=new List<FlightRecord>();public List<LogRow> Losses=new List<LogRow>();public double CursorSeconds;
+            public Route(){DoubleBuffered=true;BackColor=Card;SetStyle(ControlStyles.Selectable,true);TabStop=true;MouseDown+=(s,e)=>{if(e.Button==MouseButtons.Left){Focus();dragging=true;drag=e.Location;Capture=true;}};MouseMove+=(s,e)=>{if(dragging){panX+=e.X-drag.X;panY+=e.Y-drag.Y;drag=e.Location;Invalidate();}};MouseUp+=(s,e)=>{dragging=false;Capture=false;};MouseCaptureChanged+=(s,e)=>{if(!Capture)dragging=false;};MouseDoubleClick+=(s,e)=>{zoom=1;panX=panY=0;Invalidate();};MouseWheel+=(s,e)=>{float next=Math.Max(1,Math.Min(5,zoom*(e.Delta>0?1.2f:1/1.2f)));float ratio=next/zoom;float cx=Width/2f,cy=(Height+39)/2f;panX=(panX+cx-e.X)*ratio+e.X-cx;panY=(panY+cy-e.Y)*ratio+e.Y-cy;zoom=next;if(zoom==1)panX=panY=0;Invalidate();};}
+            protected override void Dispose(bool disposing){if(disposing&&mapImage!=null){mapImage.Dispose();mapImage=null;}base.Dispose(disposing);}
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                var g=e.Graphics;g.SmoothingMode=SmoothingMode.AntiAlias;g.DrawString(L.T("Route / loss heatmap"),Font,Brushes.LightGray,10,10);
+                if(Record==null){g.DrawString(L.T("No verified coordinates"),Font,Brushes.LightGray,10,45);return;}
+                float aspect=mapImage==null?1f:(float)mapImage.Width/mapImage.Height;float bh=Math.Max(1,Math.Min((Width-25)/aspect,Height-95)),sh=bh*zoom,sw=sh*aspect,x0=(Width-sw)/2+panX,y0=39+(Math.Max(1,Height-95)-sh)/2+panY;var state=g.Save();g.SetClip(new RectangleF(0,38,Width,Math.Max(1,Height-91)));if(mapImage!=null){g.DrawImage(mapImage,new RectangleF(x0,y0,sw,sh));}else using(var p=new Pen(Color.FromArgb(63,80,99))){for(int j=0;j<=8;j++){float x=x0+j*sw/8,y=y0+j*sh/8;g.DrawLine(p,x,y0,x,y0+sh);g.DrawLine(p,x0,y,x0+sw,y);}}
+                Func<LogRow,PointF> point=s=>new PointF(x0+(float)s.X.Value*sw,y0+(float)s.Y.Value*sh);
+                foreach(var group in Losses.GroupBy(p=>Tuple.Create((int)(p.X.Value*20),(int)(p.Y.Value*20)))){float x=x0+(group.Key.Item1+.5f)*sw/20,y=y0+(group.Key.Item2+.5f)*sh/20,r=Math.Min(40,8+group.Count()*4);using(var b=new SolidBrush(Color.FromArgb(Math.Min(220,65+group.Count()*25),255,85,40)))g.FillEllipse(b,x-r,y-r,2*r,2*r);}
+                using(var pen=new Pen(Color.FromArgb(110,130,165,190),1))foreach(var r in Other){LogRow prior=null;foreach(var s in r.Samples){if(!s.X.HasValue||!s.Y.HasValue){prior=null;continue;}if(prior!=null&&s.Generation==prior.Generation&&(s.Time-prior.Time).TotalSeconds<=2)g.DrawLine(pen,point(prior),point(s));prior=s;}}
+                LogRow prev=null;using(var pen=new Pen(Accent,2))foreach(var p in Record.Samples){if(!p.X.HasValue||!p.Y.HasValue){prev=null;continue;}if(prev!=null&&p.Generation==prev.Generation&&(p.Time-prev.Time).TotalSeconds<=2)g.DrawLine(pen,point(prev),point(p));prev=p;}
+                var nearest=Record.Samples.Where(s=>s.X.HasValue&&s.Y.HasValue).OrderBy(s=>Math.Abs((s.Time-Record.Start).TotalSeconds-CursorSeconds)).FirstOrDefault();if(nearest!=null&&Math.Abs((nearest.Time-Record.Start).TotalSeconds-CursorSeconds)<=2){var p=point(nearest);g.FillEllipse(Brushes.White,p.X-4,p.Y-4,8,8);}
+                g.Restore(state);if(!Record.Samples.Any(s=>s.X.HasValue&&s.Y.HasValue))g.DrawString(L.T("No verified coordinates"),Font,Brushes.LightGray,10,40);g.DrawString(L.T("Confirmed loss points")+": "+Losses.Count,Font,Brushes.LightGray,10,Height-43);g.DrawString(L.T(mapImage==null?"Map image unavailable":"Map image cached"),Font,Brushes.LightGray,new RectangleF(10,Height-25,Math.Max(10,Width-15),25));
+            }
+        }
+    }
+}
+
