@@ -4,17 +4,21 @@
 
 **Your flight telemetry. Your layout. Your debrief.**
 
-![Beta](https://img.shields.io/badge/version-0.8.0%20beta-20cbb1?style=flat-square) ![Windows](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-222d37?style=flat-square) ![Local](https://img.shields.io/badge/telemetry-local-222d37?style=flat-square)
+![Beta](https://img.shields.io/badge/version-0.8.2%20beta-20cbb1?style=flat-square) ![Windows](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-222d37?style=flat-square) ![Local](https://img.shields.io/badge/telemetry-local-222d37?style=flat-square)
 
 An independent, customizable telemetry HUD and post-flight review studio for War Thunder.
 
-[Get the beta](https://github.com/k3pa5/BIAS-HUD/releases/tag/v0.8.0-beta) · [Quick start (PDF)](docs/BIAS-HUD-Quick-Start-and-Overview.pdf) · [Report a bug](https://github.com/k3pa5/BIAS-HUD/issues)
+[Get the beta](https://github.com/k3pa5/BIAS-HUD/releases/tag/v0.8.2-beta) · [Quick start (PDF)](docs/BIAS-HUD-Quick-Start-and-Overview.pdf) · [Report a bug](https://github.com/k3pa5/BIAS-HUD/issues)
 
 </div>
 
 > **Public beta:** BIAS HUD is under active development. Expect missing telemetry, estimates and occasional bugs. It is an independent community project, not an official Gaijin product.
 
 ![Dashboard, public beta](assets/dashboard.png)
+
+## New in 0.8.2
+
+Avionics palettes (Green, Amber and White), radial scales, post-flight overview, comparison of up to six sessions and shareable local profiles.
 
 ## Make the display yours
 
@@ -47,7 +51,7 @@ Only own-aircraft telemetry exposed through the game's local interface is used. 
 
 ## Build from source
 
-On Windows with .NET Framework 4.8, run `source\build-public.cmd`. The output is `BIAS-HUD-0.8.0-public.exe` at repository root. See the included test script and CI workflow. Public builds omit unlicensed aircraft and cockpit photographs.
+On Windows with .NET Framework 4.8, run `source\build-public.cmd`. The output is `BIAS-HUD-0.8.2-public.exe` at repository root. See the included test script and CI workflow. Public builds omit unlicensed aircraft and cockpit photographs.
 
 ## Beta feedback
 

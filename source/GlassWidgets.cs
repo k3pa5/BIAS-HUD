@@ -24,34 +24,44 @@ namespace BiasHudStudio {
             return n.ToUpper(CultureInfo.CurrentCulture);
         }
         static string Units(string id){switch(id){case "IAS, km/h":case "TAS, km/h":return L.T("km/h");case "H, m":return L.T("m");case "IAS, m/s":case "TAS, m/s":case "Vy, m/s":case "Climb, m/s":return L.T("m/s");case "Ny":return "G";case "AoA, deg":case "AoS, deg":return "°";case "Mfuel, kg":case "Mfuel0, kg":return L.T("kg");case "Fuel flow, kg/s":return "kg/s";case "Fuel flow, kg/min":return "kg/min";case "Fuel remaining, %":case "Critical G, %":return "%";case "Wx, deg/s":return "°/s";default:return id.Contains(", %")?"%":id.EndsWith(", C")?"°C":id.EndsWith(", hp")?"hp":"";}}
+        static void DrawInk(Graphics g,string text,Font font,Color color,float x,float y,StringFormat fmt,bool shadow){
+            if(shadow)using(var b=new SolidBrush(Color.FromArgb(14,22,18))){g.DrawString(text,font,b,x-1,y,fmt);g.DrawString(text,font,b,x+1,y+1,fmt);}
+            using(var b=new SolidBrush(color))g.DrawString(text,font,b,x,y,fmt);
+        }
         public static RectangleF Draw(Graphics g,Config c,string group,IList<Tuple<string,string>> entries,float x,float y,float scale,Func<string,string> label,bool editor,bool selected,string selectedId,Dictionary<string,RectangleF> rows,bool overlay,FluidScale motion=null,Func<string,string> raw=null){
+            bool avionics=c.Get("Settings","bias_hud_style","glass")=="avionics"; Color tone=FluidScale.AvionicsColor(c);
             float px=Math.Max(6,Math.Min(180,28*c.Num(group,"osd_font_scale",1)*scale));float pad=px*.44f, gap=Math.Max(px*.12f,c.Int(group,"value_gap",9)*scale);
             int cols=Math.Max(1,Math.Min(16,c.Int(group,"num_columns",1)));
             bool title=c.Int(group,"show_name",0)!=0, bars=entries.Any(r=>c.Int(r.Item1,"bias_bar",0)!=0);
             float head=title?px*.85f:0, cardH=px*(bars?2.65f:2.05f),cardW=px*7.5f;
             using(var nameFont=new Font("Segoe UI Semibold",px*.47f,GraphicsUnit.Pixel))
-            using(var valueFont=new Font("Segoe UI Semibold",px,GraphicsUnit.Pixel))
+            using(var valueFont=new Font(avionics?"Consolas":"Segoe UI Semibold",px,GraphicsUnit.Pixel))
             using(var unitFont=new Font("Segoe UI",Math.Max(4,Math.Min(px,px*.76f*c.Num(group,"osd_font_units_scale",.75f))),GraphicsUnit.Pixel))
             using(var fmt=(StringFormat)StringFormat.GenericTypographic.Clone()){
                 fmt.FormatFlags|=StringFormatFlags.NoWrap;
                 foreach(var e in entries){cardW=Math.Max(cardW,g.MeasureString(Caption(e.Item1,label),nameFont,Int32.MaxValue,fmt).Width+pad*4);cardW=Math.Max(cardW,g.MeasureString("~999:59",valueFont,Int32.MaxValue,fmt).Width+pad*4);cardW=Math.Max(cardW,g.MeasureString(e.Item2,valueFont,Int32.MaxValue,fmt).Width+g.MeasureString(Units(e.Item1),unitFont,Int32.MaxValue,fmt).Width+pad*4);}
+                if(entries.Any(e=>c.Int(e.Item1,"bias_bar",0)!=0&&FluidScale.Orientation(c,e.Item1)=="radial"))cardW+=px*2.2f;
                 var bounds=new RectangleF(x,y,cols*cardW+Math.Max(0,cols-1)*gap,head+Math.Max(cardH,(float)Math.Ceiling(entries.Count/(double)cols)*(cardH+gap)-gap));
                 if(title)using(var b=new SolidBrush(Accent))g.DrawString(c.Get(group,"name",group),nameFont,b,x,y,fmt);
                 for(int i=0;i<entries.Count;i++){
                     var e=entries[i];var r=new RectangleF(x+(i%cols)*(cardW+gap),y+head+(i/cols)*(cardH+gap),cardW,cardH);rows[e.Item1]=r;
                     bool itemSelected=editor&&(selectedId==e.Item1||selected&&entries.Count==1);
                     var state=g.Save();if(overlay)g.SmoothingMode=SmoothingMode.None;
-                    using(var path=Round(r,px*.19f)){
+                    if(avionics){
+                        float edge=px*.65f;using(var shadow=new Pen(Color.FromArgb(13,23,20),3))using(var line=new Pen(itemSelected?Accent:tone,Math.Max(1,scale))){
+                            var points=new[]{new PointF(r.X+pad,r.Bottom-pad-edge),new PointF(r.X+pad,r.Bottom-pad),new PointF(r.Right-pad,r.Bottom-pad),new PointF(r.Right-pad,r.Bottom-pad-edge)};g.DrawLines(shadow,points);g.DrawLines(line,points);
+                        }
+                    }else using(var path=Round(r,px*.19f)){
                         using(var fill=new SolidBrush(overlay?Color.FromArgb(24,36,45):Color.FromArgb((int)(220*Math.Max(.2f,Math.Min(1,c.Num("Settings","bias_hud_opacity",1)))),24,36,45)))g.FillPath(fill,path);
                         using(var pen=new Pen(itemSelected?Accent:Border,itemSelected?1.6f:Math.Max(.7f,scale)))g.DrawPath(pen,path);
                     }
-                    if(c.Int(e.Item1,"bias_bar",0)==0||FluidScale.Orientation(c,e.Item1)=="horizontal")using(var a=new SolidBrush(Accent))g.FillRectangle(a,r.X+pad*.65f,r.Y+pad*.7f,Math.Max(1.5f,px*.10f),r.Height-pad*1.4f);
+                    if(!avionics&&(c.Int(e.Item1,"bias_bar",0)==0||FluidScale.Orientation(c,e.Item1)=="horizontal"))using(var a=new SolidBrush(Accent))g.FillRectangle(a,r.X+pad*.65f,r.Y+pad*.7f,Math.Max(1.5f,px*.10f),r.Height-pad*1.4f);
                     g.Restore(state);
                     float tx=r.X+pad*1.65f,ty=r.Y+pad*.35f;
-                    if(c.Int(e.Item1,"bias_show_label",1)!=0)using(var b=new SolidBrush(Slot(c,e.Item1,"name_color",Color.LightGray)))g.DrawString(Caption(e.Item1,label),nameFont,b,tx,ty,fmt);
-                    ty+=c.Int(e.Item1,"bias_show_label",1)!=0?px*.65f:px*.35f;using(var b=new SolidBrush(Slot(c,e.Item1,"value_color",Color.White)))g.DrawString(e.Item2,valueFont,b,tx,ty,fmt);
+                    if(c.Int(e.Item1,"bias_show_label",1)!=0)DrawInk(g,Caption(e.Item1,label),nameFont,avionics?tone:Slot(c,e.Item1,"name_color",Color.LightGray),tx,ty,fmt,avionics);
+                    ty+=c.Int(e.Item1,"bias_show_label",1)!=0?px*.65f:px*.35f;DrawInk(g,e.Item2,valueFont,avionics?tone:Slot(c,e.Item1,"value_color",Color.White),tx,ty,fmt,avionics);
                     float ux=tx+g.MeasureString(e.Item2,valueFont,Int32.MaxValue,fmt).Width+px*.18f;
-                    using(var b=new SolidBrush(Slot(c,e.Item1,"units_color",Color.LightGray)))g.DrawString(Units(e.Item1),unitFont,b,ux,ty+px*.40f,fmt);
+                    DrawInk(g,Units(e.Item1),unitFont,avionics?tone:Slot(c,e.Item1,"units_color",Color.LightGray),ux,ty+px*.40f,fmt,avionics);
                     FluidScale.Draw(g,c,e.Item1,raw==null?e.Item2:raw(e.Item1),r,px,motion);
                 }
                 if(editor&&selected){using(var p=new Pen(Accent,1)){p.DashStyle=DashStyle.Dash;g.DrawRectangle(p,bounds.X,bounds.Y,bounds.Width,bounds.Height);}float d=Math.Max(5,Math.Min(12,px*.35f));using(var b=new SolidBrush(Accent)){g.FillRectangle(b,bounds.X-d/2,bounds.Y-d/2,d,d);g.FillRectangle(b,bounds.Right-d/2,bounds.Y-d/2,d,d);g.FillRectangle(b,bounds.X-d/2,bounds.Bottom-d/2,d,d);g.FillRectangle(b,bounds.Right-d,bounds.Bottom-d,d,d);}}

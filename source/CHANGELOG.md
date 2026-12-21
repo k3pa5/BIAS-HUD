@@ -1,3 +1,10 @@
+# BIAS HUD 0.8.2 Beta - Avionics Plus
+
+- Green, Amber and White Avionics themes and radial scales.
+- Flight overview, synchronized replay and comparison of up to six completed flights.
+- Three new local presets and profile export. Existing telemetry, tray, monitor selection and update verification retained.
+- Windows regression and simulated HTTP tests passed. Real-game performance remains to be verified.
+
 # BIAS HUD 0.8.0 Beta — Telemetry Reliability
 
 ## HUD

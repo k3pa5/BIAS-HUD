@@ -23,7 +23,7 @@ namespace BiasHudStudio {
         public static byte[] GetHttps(string url,int limit) {
             for(int redirect=0;redirect<6;redirect++){
                 if(!Https(url))throw new InvalidDataException("HTTPS only");
-                var req=(HttpWebRequest)WebRequest.Create(url);req.AllowAutoRedirect=false;req.Timeout=15000;req.ReadWriteTimeout=15000;req.UserAgent="BIAS-HUD/0.8.0";
+                var req=(HttpWebRequest)WebRequest.Create(url);req.AllowAutoRedirect=false;req.Timeout=15000;req.ReadWriteTimeout=15000;req.UserAgent="BIAS-HUD/0.8.2";
                 using(var res=(HttpWebResponse)req.GetResponse()){
                     int code=(int)res.StatusCode;
                     if(code>=300&&code<400){var loc=res.Headers["Location"];if(String.IsNullOrEmpty(loc))throw new IOException();url=new Uri(new Uri(url),loc).AbsoluteUri;continue;}

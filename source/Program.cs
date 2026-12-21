@@ -20,8 +20,15 @@ namespace BiasHudStudio
         {
             try { SetProcessDPIAware(); } catch {}
             L.Initialize();
+            if(args.Length>1&&args[0]=="--avionics-plus"){
+                L.Set("en-US");Directory.CreateDirectory(args[1]);var c=PresetLibrary.Create("pilot");c.Set("Settings","bias_hud_style","avionics");
+                c.Set("Group0","osd_x","420");c.Set("Group0","osd_y","140");c.Set("Group1","osd_x","1240");c.Set("Group1","osd_y","140");c.Set("Group2","osd_x","420");c.Set("Group2","osd_y","840");
+                foreach(var id in c.Indicators())c.Set(id,"bias_bar","1");c.Set("Ny","bias_bar_direction","radial");if(args.Length>2)c.Set("Settings","bias_avionics_color",args[2]);
+                using(var w=new HudWindow(()=>c,()=>FlightSample.Offline(),()=>true,new FuelEstimate(),x=>L.T(x),z=>{},Screen.PrimaryScreen))w.RenderAvionicsPreview(Path.Combine(args[1],"BIAS-Avionics-HUD.png"));
+                AnalyticsUi.PreviewPlot(Path.Combine(args[1],"BIAS-Flight-Graphs.png"));File.WriteAllBytes(Path.Combine(args[1],"BIAS-Avionics.cfg"),c.Bytes());return;
+            }
             if(args.Length>0&&args[0]=="--hud-test"){Application.EnableVisualStyles();var cfg=new Config(args[1]);Config result=null;using(var w=new HudWindow(()=>cfg,()=>FlightSample.Offline(),()=>true,new FuelEstimate(),x=>x,c=>result=c,Screen.PrimaryScreen)){w.TestLayout(args[2]);}if(result==null||result.Num(result.Groups()[0],"osd_font_scale",1)<=cfg.Num(cfg.Groups()[0],"osd_font_scale",1))throw new Exception("HUD apply");return;}
-            if(args.Length>0&&args[0]=="--ota-test"){Ota.Test();return;}if(args.Length==5&&args[0]=="--ota-manifest-test"){var c=Json.Read<OtaConfig>(File.ReadAllText(args[1]));var m=Ota.Verify(c,File.ReadAllBytes(args[2]),new Version("0.0.0.0"));var p=Ota.Stage(m,File.ReadAllBytes(args[3]),args[4]);if(!File.Exists(p))throw new Exception("Staging failed");return;} if(args.Length>0&&args[0]=="--hud-styles-test"){Directory.CreateDirectory(args[2]);foreach(var style in new[]{"classic","minimal","glass"}){var c=new Config(args[1]);c.Set("Settings","bias_hud_style",style);using(var w=new HudWindow(()=>c,()=>FlightSample.Offline(),()=>true,new FuelEstimate(),x=>x,z=>{},Screen.PrimaryScreen))w.RenderDemo(Path.Combine(args[2],style+".png"));}return;}if(args.Length>0&&args[0]=="--flight-test"){FlightTests.Run(args[1]);return;}
+            if(args.Length>0&&args[0]=="--ota-test"){Ota.Test();return;}if(args.Length==5&&args[0]=="--ota-manifest-test"){var c=Json.Read<OtaConfig>(File.ReadAllText(args[1]));var m=Ota.Verify(c,File.ReadAllBytes(args[2]),new Version("0.0.0.0"));var p=Ota.Stage(m,File.ReadAllBytes(args[3]),args[4]);if(!File.Exists(p))throw new Exception("Staging failed");return;} if(args.Length>0&&args[0]=="--hud-styles-test"){Directory.CreateDirectory(args[2]);foreach(var style in new[]{"classic","minimal","glass","avionics"}){var c=new Config(args[1]);c.Set("Settings","bias_hud_style",style);using(var w=new HudWindow(()=>c,()=>FlightSample.Offline(),()=>true,new FuelEstimate(),x=>x,z=>{},Screen.PrimaryScreen))w.RenderDemo(Path.Combine(args[2],style+".png"));}return;}if(args.Length>0&&args[0]=="--flight-test"){FlightTests.Run(args[1]);return;}
             if(args.Length>0&&args[0]=="--flight-http-test"){FlightTests.Http(args[1]);return;}
             if(args.Length>3&&(args[0]=="--ui-test"||args[0]=="--pages-test"||args[0]=="--compact-pages-test"))L.Set(args[3]);
             if(args.Length>1&&args[0]=="--tray-test"){Application.EnableVisualStyles();using(var f=new Studio(args[1]))f.TestTray();return;}
@@ -150,7 +157,7 @@ namespace BiasHudStudio
 
         public Studio(string testFolder=null)
         {
-            FormBorderStyle=FormBorderStyle.None;Text="BIAS HUD 0.8.0 Beta";Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath); BackColor=Bg; ForeColor=Color.White; Font=new Font("Segoe UI",10); Size=new Size(1400,850); MinimumSize=new Size(1100,680); StartPosition=FormStartPosition.CenterScreen;
+            FormBorderStyle=FormBorderStyle.None;Text="BIAS HUD 0.8.2 Avionics Plus";Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath); BackColor=Bg; ForeColor=Color.White; Font=new Font("Segoe UI",10); Size=new Size(1400,850); MinimumSize=new Size(1100,680); StartPosition=FormStartPosition.CenterScreen;
             var outer=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=1,RowCount=3,Padding=new Padding(20,12,20,12),BackColor=Bg};
             outer.RowStyles.Add(new RowStyle(SizeType.Absolute,150));outer.RowStyles.Add(new RowStyle(SizeType.Percent,100));outer.RowStyles.Add(new RowStyle(SizeType.Absolute,34));
             var tabs=new ContentTabs{Dock=DockStyle.Fill,Font=new Font("Segoe UI",10)};navigation=tabs;
@@ -163,7 +170,7 @@ namespace BiasHudStudio
             var toolbar=new FlowLayoutPanel{Dock=DockStyle.Fill,WrapContents=true,AutoScroll=true}; header.Controls.Add(toolbar,0,2);
             var extra=new List<Control>();Action<Control> addExtra=c=>{extra.Add(c);toolbar.Controls.Add(c);};StyleCombo(profiles,185);toolbar.Controls.Add(profiles);
             addExtra(Btn(L.T("Обновить"),()=>{if(ConfirmDiscard())LoadProfiles(null);}));
-            save=Btn(L.T("Сохранить"),Save,true);toolbar.Controls.Add(save); toolbar.Controls.Add(Btn(L.T("Start HUD"),StartHud,true));toolbar.Controls.Add(Btn(L.T("Stop HUD"),()=>{autoHudSuppressed=true;StopHud();}));toolbar.Controls.Add(Btn(L.T("Edit HUD on screen"),EditHud));toolbar.Controls.Add(Btn(L.T("HUD monitor"),ChooseHudScreen));toolbar.Controls.Add(Btn(L.T("Import profile"),ImportProfile));addExtra(Btn(L.T("Local profiles"),()=>{if(ConfirmDiscard())SetRoot(StandaloneRoot());}));addExtra(Btn(L.T("Duplicate profile"),DuplicateProfile));
+            save=Btn(L.T("Сохранить"),Save,true);toolbar.Controls.Add(save); toolbar.Controls.Add(Btn(L.T("Start HUD"),StartHud,true));toolbar.Controls.Add(Btn(L.T("Stop HUD"),()=>{autoHudSuppressed=true;StopHud();}));toolbar.Controls.Add(Btn(L.T("Edit HUD on screen"),EditHud));toolbar.Controls.Add(Btn(L.T("HUD monitor"),ChooseHudScreen));toolbar.Controls.Add(Btn(L.T("Import profile"),ImportProfile));addExtra(Btn(L.T("Export profile"),ExportProfile));addExtra(Btn(L.T("Local profiles"),()=>{if(ConfirmDiscard())SetRoot(StandaloneRoot());}));addExtra(Btn(L.T("Duplicate profile"),DuplicateProfile));
             addExtra(Btn(L.T("Экран"),ScreenSize));addExtra(Btn(L.T("Монитор"),AutoScreen));undo=Btn(L.T("Отменить"),Undo);redo=Btn(L.T("Повторить"),Redo);addExtra(undo);addExtra(redo);
             addExtra(Btn(L.T("Профили ↗"),()=>{if(root!=null){string p=Path.Combine(root,"Profiles");if(Directory.Exists(p))Process.Start("explorer.exe",p);}}));
             var advancedButton=Btn(L.T("Advanced settings"),()=>{});advancedButton.Click+=(s,e)=>{advanced=!advanced;foreach(var c in extra)c.Visible=advanced;advancedButton.Text=L.T(advanced?"Basic settings":"Advanced settings");outer.RowStyles[0].Height=advanced?220:150;RefreshEditors();};toolbar.Controls.Add(advancedButton);toolbar.Controls.SetChildIndex(advancedButton,1);foreach(var c in extra)c.Visible=false;outer.Controls.Add(header,0,0);
@@ -243,6 +250,7 @@ namespace BiasHudStudio
         }
         void AddGlassPreset(){if(!ConfirmDiscard())return;string preset=PresetLibrary.Choose(this,NameOf);if(preset==null)return;string dir=StandaloneRoot();string name="BIAS-"+preset+".cfg";string filepath=Path.Combine(dir,"Profiles",name);if(File.Exists(filepath)){name="BIAS-"+preset+"-"+Guid.NewGuid().ToString("N").Substring(0,6)+".cfg";filepath=Path.Combine(dir,"Profiles",name);}File.WriteAllBytes(filepath,PresetLibrary.Create(preset).Bytes());SetRoot(dir);LoadProfiles(name);}
         void DuplicateProfile(){if(cfg==null)return;string p=StandaloneRoot();string name=Path.GetFileNameWithoutExtension(path)+"-"+Guid.NewGuid().ToString("N").Substring(0,6)+".cfg";File.WriteAllBytes(Path.Combine(p,"Profiles",name),cfg.Bytes());SetRoot(p);LoadProfiles(name);}
+        void ExportProfile(){if(cfg==null)return;using(var d=new SaveFileDialog{Filter="HUD profile (*.cfg)|*.cfg",FileName="BIAS-theme.cfg"})if(d.ShowDialog(this)==DialogResult.OK)File.WriteAllBytes(d.FileName,cfg.Bytes());}
         void ImportProfile(){if(!ConfirmDiscard())return;using(var d=new OpenFileDialog{Filter="HUD profile (*.cfg)|*.cfg"})if(d.ShowDialog(this)==DialogResult.OK){var c=new Config(d.FileName);if(!c.Groups().Any()||!c.Indicators().Any())throw new InvalidDataException(L.T("Invalid HUD profile."));string p=StandaloneRoot();string dest=Path.Combine(p,"Profiles",NeutralName(d.FileName));if(File.Exists(dest))dest=Path.Combine(p,"Profiles",Path.GetFileNameWithoutExtension(NeutralName(d.FileName))+"-"+Guid.NewGuid().ToString("N").Substring(0,6)+".cfg");File.WriteAllBytes(dest,c.Bytes());SetRoot(p);LoadProfiles(Path.GetFileName(dest));}}
         void StartHud(){if(cfg==null)return;if(overlay!=null&&!overlay.IsDisposed)return;hudScreen=hudScreen??Screen.AllScreens.FirstOrDefault(s=>s.DeviceName==cfg.Get("Settings","bias_monitor",""))??Screen.FromControl(this);overlay=new HudWindow(()=>cfg,()=>CurrentHud(),()=>demo.Checked,fuel,NameOf,c=>{cfg=c;Changed();RefreshEditors();},hudScreen);overlay.FormClosed+=(s,e)=>overlay=null;overlay.Show();}
         [DllImport("user32.dll")] static extern bool RegisterHotKey(IntPtr h,int id,uint mods,uint key);
@@ -267,7 +275,7 @@ namespace BiasHudStudio
         Control WindowHeader(){
             var bar=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=4,RowCount=1,Margin=new Padding(0),Padding=new Padding(0),BackColor=Color.FromArgb(22,28,37)};
             bar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));for(int i=0;i<3;i++)bar.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,50));
-            var title=new Label{Dock=DockStyle.Fill,Text="BIAS HUD   0.8.0 BETA",ForeColor=Ink,Font=new Font("Segoe UI Semibold",11),Padding=new Padding(12,0,0,0),TextAlign=ContentAlignment.MiddleLeft};
+            var title=new Label{Dock=DockStyle.Fill,Text="BIAS HUD   0.8.2 PREVIEW",ForeColor=Ink,Font=new Font("Segoe UI Semibold",11),Padding=new Padding(12,0,0,0),TextAlign=ContentAlignment.MiddleLeft};
             title.MouseDown+=(o,e)=>{if(e.Button==MouseButtons.Left&&e.Clicks==1){ReleaseCapture();SendMessage(Handle,0xA1,(IntPtr)2,IntPtr.Zero);}};title.DoubleClick+=(o,e)=>ToggleMax();bar.Controls.Add(title,0,0);
             string[] labels={"−","□","×"};Action[] actions={ ()=>WindowState=FormWindowState.Minimized,ToggleMax,Close };
             for(int i=0;i<3;i++){var a=actions[i];var b=new Button{Text=labels[i],Dock=DockStyle.Fill,Margin=new Padding(0),FlatStyle=FlatStyle.Flat,ForeColor=Ink,BackColor=bar.BackColor,Font=new Font("Segoe UI",13),TabStop=false};b.FlatAppearance.BorderSize=0;b.FlatAppearance.MouseOverBackColor=i==2?Color.FromArgb(150,45,56):Field;b.Click+=(o,e)=>a();bar.Controls.Add(b,i+1,0);}return bar;
@@ -441,9 +449,13 @@ namespace BiasHudStudio
         {
             if(selectedGroup==null)return;string section=selectedGroup;
             LabelField(groupFields,L.T("HUD style"));var styleBox=new DarkComboBox();StyleCombo(styleBox,230);
-            string[] keys={"classic","minimal","glass"};foreach(var n in new[]{"Classic","Minimal","Glass"})styleBox.Items.Add(L.T(n));
+            string[] keys={"classic","minimal","glass","avionics"};foreach(var n in new[]{"Classic","Minimal","Glass","BIAS Avionics"})styleBox.Items.Add(L.T(n));
             styleBox.SelectedIndex=Math.Max(0,Array.IndexOf(keys,cfg.Get("Settings","bias_hud_style","glass")));
             styleBox.SelectedIndexChanged+=(a,b)=>{if(!updating&&styleBox.SelectedIndex>=0){cfg.Set("Settings","bias_hud_style",keys[styleBox.SelectedIndex]);Changed();}};groupFields.Controls.Add(styleBox);
+            LabelField(groupFields,L.T("Avionics color"));var themeColor=new DarkComboBox();StyleCombo(themeColor,230);
+            string[] tones={"green","amber","white"};foreach(var tone in new[]{"Green","Amber","White"})themeColor.Items.Add(L.T(tone));
+            themeColor.SelectedIndex=Math.Max(0,Array.IndexOf(tones,cfg.Get("Settings","bias_avionics_color","green")));themeColor.Enabled=styleBox.SelectedIndex==3;styleBox.SelectedIndexChanged+=(a,b)=>themeColor.Enabled=styleBox.SelectedIndex==3;
+            themeColor.SelectedIndexChanged+=(a,b)=>{if(!updating&&themeColor.SelectedIndex>=0){cfg.Set("Settings","bias_avionics_color",tones[themeColor.SelectedIndex]);Changed();}};groupFields.Controls.Add(themeColor);
             SliderField(groupFields,section,"osd_font_scale",L.T("Widget size"),10,300,100);
             SliderField(groupFields,"Settings","bias_hud_opacity",L.T("HUD opacity"),20,100,100);Flag(groupFields,"Settings","bias_smooth_values",L.T("Smooth values"),true);Flag(groupFields,"Settings","bias_adaptive",L.T("Adaptive HUD"),true);
             var expand=Btn((inspectorAdvanced?"−  ":"+  ")+L.T("Advanced settings"),()=>{inspectorAdvanced=!inspectorAdvanced;BeginInvoke((Action)RefreshEditors);});expand.Width=230;groupFields.Controls.Add(expand);
@@ -476,7 +488,7 @@ namespace BiasHudStudio
             if(s=="Critical G, %"||!HudWindow.Supported(s)||s=="Fuel remaining, %"){string reason=s=="Critical G, %"?L.T("Aircraft limit unavailable") : s=="Fuel remaining, %"?L.T("Relative to API initial fuel"):L.T("Data unavailable");indicatorFields.Controls.Add(new Label{Text=reason,Width=235,Height=41,ForeColor=Muted,Font=Ui(9)});}
             if(!demo.Checked){string availability=TelemetryValues.Availability(s,sample,fuel);indicatorFields.Controls.Add(new Label{Text=L.T(availability)+" · "+L.T(TelemetryValues.Explanation(s,availability)),Width=235,Height=65,ForeColor=Muted,Font=Ui(9)});}
             Flag(indicatorFields,s,"in_osd",L.T("Widget visible"),true);Flag(indicatorFields,s,"bias_show_label",L.T("Show label"),true);Flag(indicatorFields,s,"bias_bar",L.T("Graphic bar"),false);
-            LabelField(indicatorFields,L.T("Scale orientation"));var orientation=new DarkComboBox();StyleCombo(orientation,230);string[] modes={"auto","horizontal","vertical","dual"};foreach(string text in new[]{"Automatic","Horizontal","Vertical","Double vertical"})orientation.Items.Add(L.T(text));orientation.SelectedIndex=Math.Max(0,Array.IndexOf(modes,cfg.Get(s,"bias_bar_direction","auto")));orientation.SelectedIndexChanged+=(a,b)=>{if(!updating&&orientation.SelectedIndex>=0){cfg.Set(s,"bias_bar_direction",modes[orientation.SelectedIndex]);Changed();}};indicatorFields.Controls.Add(orientation);
+            LabelField(indicatorFields,L.T("Scale orientation"));var orientation=new DarkComboBox();StyleCombo(orientation,230);string[] modes={"auto","horizontal","vertical","dual","radial"};foreach(string text in new[]{"Automatic","Horizontal","Vertical","Double vertical","Radial"})orientation.Items.Add(L.T(text));orientation.SelectedIndex=Math.Max(0,Array.IndexOf(modes,cfg.Get(s,"bias_bar_direction","auto")));orientation.SelectedIndexChanged+=(a,b)=>{if(!updating&&orientation.SelectedIndex>=0){cfg.Set(s,"bias_bar_direction",modes[orientation.SelectedIndex]);Changed();}};indicatorFields.Controls.Add(orientation);
             Flag(indicatorFields,s,"bias_bar_smooth",L.T("Smooth scale"),true);
             LabelField(indicatorFields,L.T("Scale color"));var color=new DarkComboBox();StyleCombo(color,230);string[] colors={"teal","blue","amber","white"};foreach(string text in new[]{"Turquoise","Blue","Amber","White"})color.Items.Add(L.T(text));color.SelectedIndex=Math.Max(0,Array.IndexOf(colors,cfg.Get(s,"bias_bar_color","teal")));color.SelectedIndexChanged+=(a,b)=>{if(!updating&&color.SelectedIndex>=0){cfg.Set(s,"bias_bar_color",colors[color.SelectedIndex]);Changed();}};indicatorFields.Controls.Add(color);
         }
@@ -603,12 +615,12 @@ namespace BiasHudStudio
                     int columns=Math.Max(1,Math.Min(16,c.Int(group,"num_columns",1)));
                     float font=Math.Max(10,Math.Min(36,c.Num(group,"osd_font_scale",1)*20*scale)),row=font*1.4f+Math.Max(2,c.Int(group,"value_gap",9)*scale);
                     var entries=names.Where(i=>"Group"+c.Get(i,"group_id","0")==group&&c.Int(i,"in_osd",1)!=0).ToList();
-                    if(c.Get("Settings","bias_hud_style","glass")=="glass"){
+                    if((c.Get("Settings","bias_hud_style","glass")=="glass"||c.Get("Settings","bias_hud_style","glass")=="avionics")){
                         var cardValues=entries.Select(id=>Tuple.Create(id,values.Render(c,id,c.Int(id,"precision",1),owner.CurrentHud(),owner.fuel,owner.demo.Checked))).ToList();
                         boxes[group]=GlassWidgets.Draw(g,c,group,cardValues,x,y,scale,NameOf,true,group==owner.selectedGroup,owner.selectedIndicator,rows,false,c.Int("Settings","bias_smooth_values",1)!=0?null:fluid,id=>c.Int(id,"bias_bar_smooth",1)!=0?values.Render(c,id,6,owner.CurrentHud(),owner.fuel,owner.demo.Checked):TelemetryValues.Render(id,6,owner.CurrentHud(),owner.fuel,owner.demo.Checked));if((fluid.Active||values.Active)&&!fluidTimer.Enabled&&!owner.IsDisposed)fluidTimer.Start();continue;
                     }
                     if(entries.Any(i=>c.Int(i,"bias_bar",0)!=0))row+=font*.55f;
-                    float cell=Math.Max(100,font*(entries.Count==0?16:Math.Max(16,entries.Max(i=>NameOf(i).Length)*0.66f+9))),w=cell*columns+12,h=Math.Max(32,(float)Math.Ceiling(entries.Count/(double)columns)*row+29);
+                    float cell=Math.Max(100,font*(entries.Count==0?16:Math.Max(16,entries.Max(i=>NameOf(i).Length)*0.66f+9)))+(entries.Any(i=>c.Int(i,"bias_bar",0)!=0&&FluidScale.Orientation(c,i)=="radial")?font*2.5f:0),w=cell*columns+12,h=Math.Max(32,(float)Math.Ceiling(entries.Count/(double)columns)*row+29);
                     var r=new RectangleF(x,y,w,h);boxes[group]=r;bool selected=group==owner.selectedGroup;
                     string style=c.Get("Settings","bias_hud_style","glass");if(style!="minimal"||selected)using(var fill=new SolidBrush(style=="glass"?Color.FromArgb(220,20,33,43):Color.FromArgb(180,14,21,30)))g.FillRectangle(fill,r);if(style=="glass")using(var a=new SolidBrush(Accent))g.FillRectangle(a,r.X+1,r.Y+1,3,Math.Max(1,r.Height-2));
                     using(var pen=new Pen(selected?Accent:Color.FromArgb(92,112,137),selected?2:1))g.DrawRectangle(pen,r.X,r.Y,r.Width,r.Height);
@@ -638,7 +650,7 @@ namespace BiasHudStudio
                 start=e.Location;moved=false;dragIndicator=null;resizing=false;
                 foreach(var pair in boxes.Reverse())if(pair.Value.Contains(e.Location))
                 {
-                    dragging=pair.Key;resizing=owner.cfg.Get("Settings","bias_hud_style","glass")=="glass"&&Math.Abs(e.X-pair.Value.Right)<9&&Math.Abs(e.Y-pair.Value.Bottom)<9;dragScale=owner.cfg.Num(dragging,"osd_font_scale",1);delta=new PointF(e.X-pair.Value.X,e.Y-pair.Value.Y);owner.selectedGroup=dragging;
+                    dragging=pair.Key;resizing=(owner.cfg.Get("Settings","bias_hud_style","glass")=="glass"||owner.cfg.Get("Settings","bias_hud_style","glass")=="avionics")&&Math.Abs(e.X-pair.Value.Right)<9&&Math.Abs(e.Y-pair.Value.Bottom)<9;dragScale=owner.cfg.Num(dragging,"osd_font_scale",1);delta=new PointF(e.X-pair.Value.X,e.Y-pair.Value.Y);owner.selectedGroup=dragging;
                     foreach(var item in rows.Reverse())if("Group"+owner.cfg.Get(item.Key,"group_id","0")==dragging&&item.Value.Contains(e.Location))
                     {
                         owner.selectedIndicator=item.Key;
@@ -687,5 +699,4 @@ namespace BiasHudStudio
         }
     }
 }
-
 

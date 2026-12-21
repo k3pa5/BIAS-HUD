@@ -1,4 +1,4 @@
-param([string]$Build='BIAS-HUD-0.8.0-public.exe')
+param([string]$Build='BIAS-HUD-0.8.2-public.exe')
 $ErrorActionPreference = 'Stop'
 $exe = Join-Path (Split-Path $PSScriptRoot -Parent) $Build
 if (!(Test-Path -LiteralPath $exe)) { throw 'Run build.cmd first.' }

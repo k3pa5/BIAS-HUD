@@ -1,16 +1,9 @@
-# BIAS HUD 0.8.0 Beta — Telemetry Reliability
+# BIAS HUD 0.8.2 Beta - Avionics Plus
 
-The first public beta brings a self-contained HUD, smoother visual updates, and local flight review.
+- New Avionics palettes: Green, Amber and White; radial scales and existing linear/dual scales.
+- Flight Overview with recorded-field coverage and actual peak values.
+- Compare up to six completed flights using a shared metric and aligned elapsed time; missing data remains missing.
+- Three new presets, profile import/export; existing layouts and monitor selection retained.
+- Signed OTA manifest with existing trusted publisher key. The public EXE omits third-party photographs and is not Authenticode-signed.
 
-## Highlights
-- Independent telemetry HUD with interpolated display values and smooth scales.
-- Optional system tray mode and single-instance protection.
-- Eight interface languages with first-run language detection.
-- Configurable monitor layouts, presets and a visual editor.
-- Local session history, replay and available telemetry export.
-- Signed update manifest, SHA-256 download validation, and opt-out launch checks.
-
-## Known limitations
-Fuel endurance is an estimate. Some fields are unavailable depending on aircraft and API state. Unknown session outcomes are preserved. Live performance, clean Windows installs and real-game session coverage require community testing. The public EXE does not include third-party game photographs or an Authenticode signature.
-
-See the English quick-start guide for setup, troubleshooting and privacy. This is an independent beta, not an official Gaijin product.
+Windows regression tests, local HTTP simulator and signature verification passed. Real-flight performance and game API coverage still require testing. Fuel estimation formula unchanged. Online community theme catalog is not implemented.

@@ -10,10 +10,11 @@ using System.Windows.Forms;
 
 namespace BiasHudStudio {
     static class PresetLibrary {
-        static readonly string[] Keys={"essential","competitive","pilot","engineering"};
-        static readonly string[] Names={"Essential","Competitive","Pilot","Engineering"};
-        static readonly string[] Summaries={"Speed, altitude, estimated fuel","Speed, Mach, estimated fuel, G, AoA","Flight instruments and estimated fuel","Flight and available engine indicators"};
+        static readonly string[] Keys={"essential","competitive","pilot","engineering","avionics-green","avionics-amber","avionics-white"};
+        static readonly string[] Names={"Essential","Competitive","Pilot","Engineering","Avionics Green","Avionics Amber","Avionics White"};
+        static readonly string[] Summaries={"Speed, altitude, estimated fuel","Speed, Mach, estimated fuel, G, AoA","Flight instruments and estimated fuel","Flight and available engine indicators","Flight instruments and estimated fuel","Flight instruments and estimated fuel","Flight instruments and estimated fuel"};
         public static Config Create(string key){
+            if(key.StartsWith("avionics-")){var av=Create("pilot");av.Set("Settings","bias_hud_style","avionics");av.Set("Settings","bias_avionics_color",key.Substring(9));av.Set("Ny","bias_bar_direction","radial");string fuel="Fuel remaining, %";av.SetIndicators(av.Indicators().Concat(new[]{fuel}).ToList());av.Set(fuel,"group_id",av.Get("Fuel, m:s","group_id","2"));av.Set(fuel,"in_osd","1");av.Set(fuel,"in_log","1");av.Set(fuel,"precision","0");av.Set(fuel,"bias_bar","1");return av;}
             var c=new Config(Encoding.UTF8.GetBytes("[Settings]\n"));
             foreach(var kv in new[]{"screen_width=1920","screen_height=1080","bias_hud_style=glass","bias_hud_opacity=0.85","bias_adaptive=1","colors=FFFFFFFF|A8FFFFFF","name_color=1","value_color=0","units_color=1"}){int k=kv.IndexOf('=');c.Set("Settings",kv.Substring(0,k),kv.Substring(k+1));}
             var ids=new List<string>();int idx=0;
@@ -51,8 +52,8 @@ namespace BiasHudStudio {
         public static string Choose(Form owner,Func<string,string> label){
             string choice=null;
             using(var dialog=AppTheme.Dialog(new Form{Text=L.T("Preset gallery"),Size=new Size(940,720),MinimumSize=new Size(680,600),StartPosition=FormStartPosition.CenterParent,BackColor=Color.FromArgb(15,23,31),ForeColor=Color.White})){
-                var table=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=2,RowCount=2,Padding=new Padding(8)};
-                for(int i=0;i<2;i++){table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,50));table.RowStyles.Add(new RowStyle(SizeType.Percent,50));}
+                var table=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=2,RowCount=4,Padding=new Padding(8),AutoScroll=true};
+                for(int i=0;i<2;i++)table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,50));for(int i=0;i<4;i++)table.RowStyles.Add(new RowStyle(SizeType.Absolute,305));
                 var images=new List<Bitmap>();
                 for(int i=0;i<Keys.Length;i++){
                     string key=Keys[i];var bmp=Preview(key,label);images.Add(bmp);

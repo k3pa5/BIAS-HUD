@@ -67,7 +67,7 @@ namespace BiasHudStudio
             var p=Layout(3);p.RowStyles.Add(new RowStyle(SizeType.Absolute,96));p.RowStyles.Add(new RowStyle(SizeType.Percent,100));p.RowStyles.Add(new RowStyle(SizeType.Absolute,80));history.Controls.Add(p);
             var bar=Bar();bar.Controls.Add(Label("Search"));search.Width=180;search.BackColor=Card;search.ForeColor=Ink;search.BorderStyle=BorderStyle.FixedSingle;search.TextChanged+=(s,e)=>FillList();bar.Controls.Add(search);
             outcome.DropDownStyle=ComboBoxStyle.DropDownList;outcome.Width=165;outcome.BackColor=Card;outcome.ForeColor=Ink;outcome.FlatStyle=FlatStyle.Flat;AppTheme.Combo(outcome);foreach(var x in new[]{"All outcomes","Unknown","Confirmed loss","Normal completion","Exit"})outcome.Items.Add(L.T(x));outcome.SelectedIndex=0;outcome.SelectedIndexChanged+=(s,e)=>FillList();bar.Controls.Add(outcome);
-            bar.Controls.Add(Button("Refresh",Refresh));bar.Controls.Add(Button("Compare flights",CompareFlights));bar.Controls.Add(Button("Open replay",()=>{if(selected!=null)tabs.SelectedTab=replay;}));bar.Controls.Add(Button("Edit outcome",Annotate));bar.Controls.Add(Button("Export CSV",()=>Export(false)));bar.Controls.Add(Button("Export JSON",()=>Export(true)));p.Controls.Add(bar,0,0);
+            bar.Controls.Add(Button("Refresh",Refresh));bar.Controls.Add(Button("Compare flights",CompareFlights));bar.Controls.Add(Button("Flight overview",ShowOverview));bar.Controls.Add(Button("Open replay",()=>{if(selected!=null)tabs.SelectedTab=replay;}));bar.Controls.Add(Button("Edit outcome",Annotate));bar.Controls.Add(Button("Export CSV",()=>Export(false)));bar.Controls.Add(Button("Export JSON",()=>Export(true)));p.Controls.Add(bar,0,0);
             Configure(list);foreach(var x in new[]{Tuple.Create("Date",185),Tuple.Create("Duration",95),Tuple.Create("Aircraft",190),Tuple.Create("Map",160),Tuple.Create("Outcome",175),Tuple.Create("Type",100)})list.Columns.Add(L.T(x.Item1),x.Item2);
             list.SelectedIndexChanged+=(s,e)=>{if(refreshing)return;if(list.SelectedItems.Count>0)Select((FlightRecord)list.SelectedItems[0].Tag);else Select(null);};
             list.DoubleClick+=(s,e)=>{if(selected!=null)tabs.SelectedTab=replay;};p.Controls.Add(list,0,1);detail.Dock=DockStyle.Fill;detail.ForeColor=Muted;p.Controls.Add(detail,0,2);
@@ -75,11 +75,11 @@ namespace BiasHudStudio
         void BuildReplay()
         {
             var p=Layout(4);p.RowStyles.Add(new RowStyle(SizeType.Absolute,99));p.RowStyles.Add(new RowStyle(SizeType.Percent,100));p.RowStyles.Add(new RowStyle(SizeType.Absolute,62));p.RowStyles.Add(new RowStyle(SizeType.Absolute,50));replay.Controls.Add(p);
-            var bar=Bar();last60.Text=L.T("Last 60 seconds");last60.ForeColor=Ink;last60.AutoSize=true;last60.CheckedChanged+=(s,e)=>ResetTimeline();bar.Controls.Add(last60);allRoutes.Text=L.T("Show routes on same map");allRoutes.ForeColor=Ink;allRoutes.AutoSize=true;allRoutes.CheckedChanged+=(s,e)=>DrawReplay();bar.Controls.Add(allRoutes);sameAircraft.Text=L.T("Same aircraft only");sameAircraft.ForeColor=Ink;sameAircraft.AutoSize=true;sameAircraft.CheckedChanged+=(s,e)=>DrawReplay();bar.Controls.Add(sameAircraft);bar.Controls.Add(Button("Mark loss at selected point",MarkPoint));bar.Controls.Add(Button("Edit outcome",Annotate));bar.Controls.Add(Button("Export CSV",()=>Export(false)));p.Controls.Add(bar,0,0);
+            var bar=Bar();last60.Text=L.T("Last 60 seconds");last60.ForeColor=Ink;last60.AutoSize=true;last60.CheckedChanged+=(s,e)=>ResetTimeline();bar.Controls.Add(last60);allRoutes.Text=L.T("Show routes on same map");allRoutes.ForeColor=Ink;allRoutes.AutoSize=true;allRoutes.CheckedChanged+=(s,e)=>DrawReplay();bar.Controls.Add(allRoutes);sameAircraft.Text=L.T("Same aircraft only");sameAircraft.ForeColor=Ink;sameAircraft.AutoSize=true;sameAircraft.CheckedChanged+=(s,e)=>DrawReplay();bar.Controls.Add(sameAircraft);bar.Controls.Add(Button("Flight overview",ShowOverview));bar.Controls.Add(Button("Mark loss at selected point",MarkPoint));bar.Controls.Add(Button("Edit outcome",Annotate));bar.Controls.Add(Button("Export CSV",()=>Export(false)));p.Controls.Add(bar,0,0);
             var split=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=3,RowCount=1};split.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,210));split.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,58));split.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,42));
             metrics.Dock=DockStyle.Fill;metrics.BackColor=Card;metrics.ForeColor=Ink;metrics.SelectionMode=SelectionMode.MultiSimple;metrics.HorizontalScrollbar=true;
             foreach(var key in FlightFrame.Fields)metrics.Items.Add(new Metric(key));foreach(int i in new[]{0,2,3,4,5})metrics.SetSelected(i,true);metrics.SelectedIndexChanged+=(s,e)=>DrawReplay();split.Controls.Add(metrics,0,0);plot.Dock=DockStyle.Fill;split.Controls.Add(plot,1,0);route.Dock=DockStyle.Fill;split.Controls.Add(route,2,0);p.Controls.Add(split,0,1);
-            timeline.BackColor=Bg;timeline.Dock=DockStyle.Fill;timeline.TickStyle=TickStyle.None;timeline.Minimum=0;timeline.Maximum=1;timeline.ValueChanged+=(s,e)=>DrawReplay();p.Controls.Add(timeline,0,2);
+            timeline.BackColor=Bg;timeline.Dock=DockStyle.Fill;timeline.TickStyle=TickStyle.None;timeline.Minimum=0;timeline.Maximum=1;timeline.ValueChanged+=(s,e)=>DrawReplay();plot.Seek=t=>{timeline.Value=Math.Max(timeline.Minimum,Math.Min(timeline.Maximum,(int)Math.Round(t-plot.From)));};p.Controls.Add(timeline,0,2);
             timeLabel.Dock=DockStyle.Fill;timeLabel.ForeColor=Ink;p.Controls.Add(timeLabel,0,3);
         }
         void BuildSettings(bool enabled)
@@ -136,7 +136,32 @@ namespace BiasHudStudio
             var sample=SelectedSample();timeLabel.Text=selected==null?L.T("Select a flight in Flight History"):(selected.Demo?L.T("Demo").ToUpper()+"  •  ":"")+(selected.Aircraft??L.T("Unknown"))+"  •  "+Duration(CursorTime())+" / "+Duration(selected.Duration)+"\n"+(sample==null?L.T("No data"):String.Join("  |  ",metrics.SelectedItems.Cast<Metric>().Select(m=>m.Key).Where(k=>sample.Values!=null&&sample.Values.ContainsKey(k)).Select(k=>L.T(k)+": "+sample.Values[k].ToString("N2"))));
         }
         LogRow SelectedSample(){if(selected==null)return null;double t=CursorTime();var p=selected.Samples.OrderBy(s=>Math.Abs((s.Time-selected.Start).TotalSeconds-t)).FirstOrDefault();return p!=null&&Math.Abs((p.Time-selected.Start).TotalSeconds-t)<=2?p:null;}
-        void CompareFlights(){if(locked)return;using(var d=AppTheme.Dialog(new Form{Text=L.T("Compare flights"),Width=1000,Height=600,BackColor=Bg,ForeColor=Ink,StartPosition=FormStartPosition.CenterParent})){var split=new SplitContainer{Dock=DockStyle.Fill,Width=970,Height=550,SplitterDistance=270};var choices=new CheckedListBox{Dock=DockStyle.Fill,BackColor=Card,ForeColor=Ink,CheckOnClick=true};foreach(var r in records)choices.Items.Add(r,false);split.Panel1.Controls.Add(choices);var output=new TextBox{Dock=DockStyle.Fill,Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Both,BackColor=Card,ForeColor=Ink};split.Panel2.Controls.Add(output);Action show=()=>{var b=new StringBuilder();foreach(FlightRecord r in choices.CheckedItems){b.AppendLine((r.Demo?L.T("Demo")+" • ":"")+r.ToString()+" • "+Duration(r.Duration)+" • "+r.MapLabel);foreach(var key in FlightFrame.Fields){var v=r.Samples.Where(x=>x.Values!=null&&x.Values.ContainsKey(key)).Select(x=>x.Values[key]).ToArray();if(v.Length>0)b.AppendLine("  "+L.T(key)+": "+v.Average().ToString("N2")+" / "+v.Min().ToString("N2")+" / "+v.Max().ToString("N2"));}b.AppendLine();}output.Text=b.ToString();};choices.ItemCheck+=(s,e)=>d.BeginInvoke(show);d.Controls.Add(split);d.ShowDialog();}}
+        static bool HasValue(LogRow row,string field){return row.Values!=null&&row.Values.ContainsKey(field)&&!Double.IsNaN(row.Values[field])&&!Double.IsInfinity(row.Values[field]);}
+        static string Peak(FlightRecord r,string field){var v=r.Samples.Where(a=>HasValue(a,field)).Select(a=>a.Values[field]).ToArray();return v.Length==0?"\u2014":v.Max().ToString("N0");}
+        static readonly string[] CoreFields={"IAS, km/h","H, m","Ny","Vy, m/s","AoA, deg"};
+        static double? Coverage(FlightRecord r){if(r.Samples.Count==0)return null;return r.Samples.Sum(a=>CoreFields.Count(k=>HasValue(a,k)))/(double)(r.Samples.Count*CoreFields.Length);}
+        void ShowOverview(){if(locked||selected==null)return;using(var d=AppTheme.Dialog(new Form{Text=L.T("Flight overview"),Size=new Size(850,570),MinimumSize=new Size(650,480),StartPosition=FormStartPosition.CenterParent,BackColor=Bg,ForeColor=Ink})){
+            var r=selected;var shell=Layout(4);shell.Padding=new Padding(12);shell.RowStyles.Add(new RowStyle(SizeType.Absolute,42));shell.RowStyles.Add(new RowStyle(SizeType.Absolute,90));shell.RowStyles.Add(new RowStyle(SizeType.Percent,100));shell.RowStyles.Add(new RowStyle(SizeType.Absolute,62));
+            shell.Controls.Add(new Label{Text=(r.Demo?L.T("Demo")+" | ":"")+(r.Aircraft??L.T("Unknown"))+" | "+r.MapLabel+" | "+Outcome(r.Mark.Outcome),Dock=DockStyle.Fill,ForeColor=Ink,Font=new Font("Segoe UI Semibold",12),AutoEllipsis=true},0,0);
+            var tiles=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=3,RowCount=1};for(int i=0;i<3;i++)tiles.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,33.33f));
+            tiles.Controls.Add(Kpi("Duration",new Label{Text=Duration(r.Duration)}),0,0);tiles.Controls.Add(Kpi("Maximum IAS",new Label{Text=Peak(r,"IAS, km/h")+" "+L.T("km/h")}),1,0);tiles.Controls.Add(Kpi("Maximum altitude",new Label{Text=Peak(r,"H, m")+" "+L.T("m")}),2,0);shell.Controls.Add(tiles,0,1);
+            var chart=new Plot{Dock=DockStyle.Fill,Record=r,Fields=new[]{"H, m"},CursorSeconds=r.Duration};chart.Seek=t=>{chart.CursorSeconds=t;chart.Invalidate();};shell.Controls.Add(chart,0,2);
+            double? cover=Coverage(r);var footer=new Label{Dock=DockStyle.Fill,ForeColor=Muted,Text=L.T("Core field coverage (recorded samples)")+": "+(cover.HasValue?cover.Value.ToString("P1"):"\u2014")+" | "+L.T("Samples")+": "+r.Samples.Count+"\n"+L.T("Missing samples are excluded from calculations.")};shell.Controls.Add(footer,0,3);d.Controls.Add(shell);d.ShowDialog();}}
+        void CompareFlights(){if(locked)return;using(var d=AppTheme.Dialog(new Form{Text=L.T("Compare flights"),Width=1000,Height=690,MinimumSize=new Size(730,540),BackColor=Bg,ForeColor=Ink,StartPosition=FormStartPosition.CenterParent})){
+            var split=new SplitContainer{Dock=DockStyle.Fill,Width=970,Height=610,SplitterDistance=270};var choices=new CheckedListBox{Dock=DockStyle.Fill,BackColor=Card,ForeColor=Ink,CheckOnClick=true};foreach(var r in records)choices.Items.Add(r,false);split.Panel1.Controls.Add(choices);
+            var panel=Layout(3);panel.RowStyles.Add(new RowStyle(SizeType.Absolute,38));panel.RowStyles.Add(new RowStyle(SizeType.Percent,65));panel.RowStyles.Add(new RowStyle(SizeType.Percent,35));var field=new DarkComboBox{Dock=DockStyle.Fill};foreach(var key in FlightFrame.Fields)field.Items.Add(new Metric(key));field.SelectedIndex=0;panel.Controls.Add(field,0,0);
+            var chart=new ComparisonPlot{Dock=DockStyle.Fill};panel.Controls.Add(chart,0,1);var output=new TextBox{Dock=DockStyle.Fill,Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Both,BackColor=Card,ForeColor=Ink};panel.Controls.Add(output,0,2);split.Panel2.Controls.Add(panel);
+            Action show=()=>{var chosen=choices.CheckedItems.Cast<FlightRecord>().Take(6).ToArray();chart.Records=chosen;chart.Field=((Metric)field.SelectedItem).Key;chart.Invalidate();var b=new StringBuilder();foreach(var r in chosen){var v=r.Samples.Where(a=>HasValue(a,chart.Field)).Select(a=>a.Values[chart.Field]).ToArray();b.AppendLine((r.Demo?L.T("Demo")+" | ":"")+r.ToString()+" | "+Duration(r.Duration));if(v.Length>0)b.AppendLine(L.T(chart.Field)+": "+v.Average().ToString("N2")+" / "+v.Min().ToString("N2")+" / "+v.Max().ToString("N2"));}output.Text=b.ToString();};
+            choices.ItemCheck+=(s,e)=>{if(e.NewValue==CheckState.Checked&&choices.CheckedItems.Count>=6)e.NewValue=CheckState.Unchecked;d.BeginInvoke(show);};field.SelectedIndexChanged+=(s,e)=>show();d.Controls.Add(split);d.ShowDialog();}}
+        sealed class ComparisonPlot:Control{
+            public FlightRecord[] Records=new FlightRecord[0];public string Field="IAS, km/h";
+            static readonly Color[] Colors={Color.FromArgb(74,226,194),Color.CornflowerBlue,Color.Gold,Color.Orange,Color.Violet,Color.LightGreen};
+            public ComparisonPlot(){DoubleBuffered=true;BackColor=Card;}
+            protected override void OnPaint(PaintEventArgs e){var g=e.Graphics;g.Clear(Card);g.SmoothingMode=SmoothingMode.AntiAlias;var data=Records.SelectMany(r=>r.Samples).Where(a=>HasValue(a,Field)).Select(a=>a.Values[Field]).ToArray();if(data.Length==0){g.DrawString(L.T("No data"),Font,Brushes.LightGray,10,10);return;}double min=data.Min(),max=data.Max(),span=Math.Max(1,Records.Max(r=>r.Duration));if(max==min){min-=1;max+=1;}float x=66,y=20+Records.Length*17,w=Math.Max(1,Width-x-15),h=Math.Max(1,Height-y-26);using(var grid=new Pen(Color.FromArgb(49,65,77)))using(var b=new SolidBrush(Muted)){
+                for(int j=0;j<=4;j++){float yy=y+h*j/4;g.DrawLine(grid,x,yy,x+w,yy);g.DrawString((max-(max-min)*j/4).ToString("0.#"),Font,b,3,yy-7);float xx=x+w*j/4;g.DrawLine(grid,xx,y,xx,y+h);var time=TimeSpan.FromSeconds(span*j/4);g.DrawString(((int)time.TotalMinutes).ToString("00")+":"+time.Seconds.ToString("00"),Font,b,Math.Min(Width-39,xx-10),Height-21);}
+                for(int k=0;k<Records.Length;k++){var r=Records[k];using(var pen=new Pen(Colors[k],1.6f))using(var ink=new SolidBrush(Colors[k])){g.DrawString((k+1)+". "+(r.Demo?L.T("Demo")+" | ":"")+r.ToString(),Font,ink,8,2+k*17);LogRow prev=null;PointF p=PointF.Empty;foreach(var a in r.Samples){if(!HasValue(a,Field)){prev=null;continue;}var pt=new PointF(x+(float)((a.Time-r.Start).TotalSeconds/span)*w,y+(float)((max-a.Values[Field])/(max-min))*h);if(prev!=null&&prev.Generation==a.Generation&&(a.Time-prev.Time).TotalSeconds<=2&&a.Time>=prev.Time)g.DrawLine(pen,p,pt);else g.FillEllipse(ink,pt.X-1,pt.Y-1,2,2);prev=a;p=pt;}}}
+            }}
+        }
         void MarkPoint()
         {
             if(locked||selected==null)return;var p=SelectedSample();if(p==null||!p.X.HasValue||!p.Y.HasValue||String.IsNullOrEmpty(p.MapId)){MessageBox.Show(L.T("No verified position at this time."));return;}
@@ -186,24 +211,61 @@ namespace BiasHudStudio
                 else using(var w=new StreamWriter(d.FileName,false,new UTF8Encoding(true))){w.WriteLine("group_type,group_id,flights,demo_flights,known_outcomes,confirmed_losses,duration_seconds,field,sample_count,mean,min,max");foreach(var r in rows)w.WriteLine(String.Join(",",new[]{Cell(r.GroupType),Cell(r.GroupId),r.Flights.ToString(),r.DemoFlights.ToString(),r.Known.ToString(),r.Losses.ToString(),r.Duration.ToString(CultureInfo.InvariantCulture),Cell(r.Field),r.Count.ToString(),r.Mean.HasValue?r.Mean.Value.ToString(CultureInfo.InvariantCulture):"",r.Min.HasValue?r.Min.Value.ToString(CultureInfo.InvariantCulture):"",r.Max.HasValue?r.Max.Value.ToString(CultureInfo.InvariantCulture):""}));}
             }
         }
+        internal static void PreviewPlot(string dest){
+            DateTime t=DateTime.UtcNow;var r=new FlightRecord{Header=new LogRow{Utc=t.ToString("o"),Demo=true}};
+            for(int j=0;j<=120;j++){
+                if(j>=48&&j<=56)continue;
+                r.Samples.Add(new LogRow{Utc=t.AddSeconds(j).ToString("o"),Generation=j<48?1:2,Values=new Dictionary<string,double>{{"IAS, km/h",620+1.6*j+24*Math.Sin(j/9.0)},{"H, m",920+10*j+80*Math.Sin(j/14.0)},{"Ny",1+.8*Math.Sin(j/7.0)},{"Vy, m/s",10+8*Math.Cos(j/14.0)},{"AoA, deg",3+2*Math.Sin(j/11.0)}}});
+            }
+            using(var control=new Plot{Width=1040,Height=560,Record=r,Fields=new[]{"IAS, km/h","H, m","Ny","Vy, m/s","AoA, deg"},CursorSeconds=78})using(var bmp=new Bitmap(control.Width,control.Height)){control.DrawToBitmap(bmp,new Rectangle(0,0,bmp.Width,bmp.Height));bmp.Save(dest,System.Drawing.Imaging.ImageFormat.Png);}
+            if(Coverage(r)!=1||Peak(r,"IAS, km/h")=="\u2014")throw new Exception("Overview data");
+            var incomplete=new FlightRecord{Header=new LogRow{Utc=t.ToString("o"),Demo=true}};incomplete.Samples.Add(new LogRow{Utc=t.ToString("o"),Values=new Dictionary<string,double>{{"IAS, km/h",200}}});if(Math.Abs(Coverage(incomplete).Value-.2)>1e-8||Peak(incomplete,"H, m")!="\u2014")throw new Exception("Missing overview data");
+            var other=new FlightRecord{Header=new LogRow{Utc=t.AddDays(-1).ToString("o"),Demo=true}};foreach(var a in r.Samples)other.Samples.Add(new LogRow{Utc=a.Time.AddDays(-1).ToString("o"),Generation=a.Generation,Values=new Dictionary<string,double>{{"IAS, km/h",a.Values["IAS, km/h"]*.82}}});
+            using(var control=new ComparisonPlot{Width=1040,Height=440,Records=new[]{r,other},Field="IAS, km/h"})using(var bmp=new Bitmap(control.Width,control.Height)){control.DrawToBitmap(bmp,new Rectangle(0,0,bmp.Width,bmp.Height));bmp.Save(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(dest),"BIAS-Flight-Comparison.png"),System.Drawing.Imaging.ImageFormat.Png);}
+        }
         sealed class Plot:Control
         {
             public FlightRecord Record;public string[] Fields=new string[0];public double From,CursorSeconds;
-            static readonly Color[] Colors={Color.FromArgb(69,205,185),Color.CornflowerBlue,Color.Gold,Color.Orange,Color.Violet,Color.LightGreen};
-            public Plot(){DoubleBuffered=true;BackColor=Card;}
+            public Action<double> Seek;int offset;
+            static readonly Color[] Colors={Color.FromArgb(74,226,194),Color.FromArgb(117,178,255),Color.Gold,Color.Orange,Color.Violet,Color.LightGreen};
+            const float AxisLeft=60,AxisRight=12,AxisBottom=24,Header=24;
+            public Plot(){DoubleBuffered=true;BackColor=Card;Cursor=Cursors.Cross;}
+            static string Clock(double t){var d=TimeSpan.FromSeconds(Math.Max(0,t));return ((int)d.TotalMinutes).ToString("00")+":"+d.Seconds.ToString("00");}
+            static bool Valid(LogRow row,string key){return row.Values!=null&&row.Values.ContainsKey(key)&&!Double.IsNaN(row.Values[key])&&!Double.IsInfinity(row.Values[key]);}
+            static bool Connected(LogRow a,LogRow b){return a!=null&&b.Generation==a.Generation&&(b.Time-a.Time).TotalSeconds<=2&&(b.Time-a.Time).TotalSeconds>=0;}
+            int VisibleRows{get{return Math.Max(1,(Height-(int)AxisBottom-(int)Header)/62);}}
+            protected override void OnMouseWheel(MouseEventArgs e){base.OnMouseWheel(e);offset=Math.Max(0,Math.Min(Math.Max(0,Fields.Length-VisibleRows),offset-Math.Sign(e.Delta)));Invalidate();}
+            protected override void OnMouseDown(MouseEventArgs e){base.OnMouseDown(e);if(e.Button==MouseButtons.Left&&Record!=null&&Seek!=null){double norm=Math.Max(0,Math.Min(1,(e.X-AxisLeft)/Math.Max(1,Width-AxisLeft-AxisRight)));Seek(From+norm*Math.Max(0,Record.Duration-From));}}
             protected override void OnPaint(PaintEventArgs e)
             {
-                var g=e.Graphics;g.SmoothingMode=SmoothingMode.AntiAlias;if(Record==null||Fields.Length==0){g.DrawString(L.T("No data"),Font,Brushes.LightGray,10,10);return;}
-                float margin=12, row=Math.Max(25,(Height-10f)/Fields.Length),width=Math.Max(1,Width-2*margin);double span=Math.Max(1,Record.Duration-From);
-                for(int k=0;k<Fields.Length;k++)
-                {
-                    string key=Fields[k];var data=Record.Samples.Where(s=>(s.Time-Record.Start).TotalSeconds>=From&&s.Values!=null&&s.Values.ContainsKey(key)).ToList();float top=k*row+5;
-                    using(var b=new SolidBrush(Colors[k%Colors.Length]))g.DrawString(L.T(key),Font,b,margin,top);
-                    if(data.Count==0)continue;double min=data.Min(s=>s.Values[key]),max=data.Max(s=>s.Values[key]);if(max==min)max=min+1;
-                    g.DrawString(max.ToString("N1")+" / "+min.ToString("N1"),Font,Brushes.LightGray,Math.Max(margin,Width-135),top);
-                    PointF? prev=null;DateTime last=DateTime.MinValue;using(var pen=new Pen(Colors[k%Colors.Length],1.7f))foreach(var s in data){float x=margin+(float)(((s.Time-Record.Start).TotalSeconds-From)/span)*width;float y=top+22+(float)((max-s.Values[key])/(max-min))*Math.Max(1,row-27);var p=new PointF(x,y);if(prev.HasValue&&(s.Time-last).TotalSeconds<=2)g.DrawLine(pen,prev.Value,p);prev=p;last=s.Time;}
+                var g=e.Graphics;g.SmoothingMode=SmoothingMode.AntiAlias;g.Clear(Card);
+                if(Record==null||Fields.Length==0){g.DrawString(L.T("No data"),Font,Brushes.LightGray,10,10);return;}
+                float width=Math.Max(1,Width-AxisLeft-AxisRight);double span=Math.Max(1,Record.Duration-From);int count=Math.Min(VisibleRows,Fields.Length);offset=Math.Max(0,Math.Min(Fields.Length-count,offset));float row=Math.Max(15,(Height-Header-AxisBottom)/count);
+                float cx=AxisLeft+(float)(Math.Max(0,Math.Min(1,(CursorSeconds-From)/span))*width);
+                using(var small=new Font("Segoe UI",8))using(var bold=new Font("Segoe UI Semibold",9))using(var grid=new Pen(Color.FromArgb(49,65,77)))using(var text=new SolidBrush(Ink))using(var muted=new SolidBrush(Muted)){
+                    g.DrawString((Record.Demo?"DEMO  |  ":"")+Clock(CursorSeconds)+"    "+(offset+1)+"-"+(offset+count)+" / "+Fields.Length,bold,text,8,4);
+                    for(int i=0;i<count;i++){
+                        int k=offset+i;string key=Fields[k];Color color=Colors[k%Colors.Length];float top=Header+i*row,y0=top+20,h=Math.Max(1,row-26);
+                        using(var bg=new SolidBrush(i%2==0?Color.FromArgb(19,29,39):Color.FromArgb(22,32,43)))g.FillRectangle(bg,0,top,Width,row-2);
+                        var samples=Record.Samples.Where(a=>(a.Time-Record.Start).TotalSeconds>=From).ToArray();var data=samples.Where(a=>Valid(a,key)).ToArray();
+                        var nearest=data.OrderBy(a=>Math.Abs((a.Time-Record.Start).TotalSeconds-CursorSeconds)).FirstOrDefault();bool has=nearest!=null&&Math.Abs((nearest.Time-Record.Start).TotalSeconds-CursorSeconds)<=1.0;
+                        string reading=has?nearest.Values[key].ToString("N1"):"\u2014";using(var pen=new Pen(color,1.7f))using(var ink=new SolidBrush(color)){
+                            var valWidth=g.MeasureString(reading,bold).Width;g.DrawString(reading,bold,ink,Math.Max(4,Width-valWidth-9),top+2);
+                            using(var fmt=new StringFormat{Trimming=StringTrimming.EllipsisCharacter,FormatFlags=StringFormatFlags.NoWrap})g.DrawString(L.T(key),bold,ink,new RectangleF(8,top+2,Math.Max(2,Width-valWidth-23),18),fmt);
+                            if(data.Length==0){g.DrawString(L.T("No data"),small,muted,AxisLeft,y0);continue;}
+                            double min=data.Min(a=>a.Values[key]),max=data.Max(a=>a.Values[key]);if(max==min){double pad=Math.Max(1,Math.Abs(min)*.05);min-=pad;max+=pad;}
+                            Func<double,float> py=v=>y0+(float)((max-v)/(max-min))*h;
+                            for(int j=0;j<=2;j++){float yy=y0+j*h/2;g.DrawLine(grid,AxisLeft,yy,AxisLeft+width,yy);string scale=(max-(max-min)*j/2).ToString("0.#");if(j!=1)g.DrawString(scale,small,muted,3,yy-6);}
+                            for(int j=0;j<=4;j++){float xx=AxisLeft+j*width/4;g.DrawLine(grid,xx,y0,xx,y0+h);}
+                            if(min<0&&max>0){using(var zero=new Pen(Color.FromArgb(121,136,146))){zero.DashStyle=DashStyle.Dash;g.DrawLine(zero,AxisLeft,py(0),AxisLeft+width,py(0));}}
+                            LogRow prior=null;PointF prev=PointF.Empty;
+                            foreach(var a in samples){if(!Valid(a,key)){prior=null;continue;}float x=AxisLeft+(float)((a.Time-Record.Start).TotalSeconds-From)/(float)span*width;var pt=new PointF(x,py(a.Values[key]));if(Connected(prior,a))g.DrawLine(pen,prev,pt);else g.FillEllipse(ink,pt.X-1.5f,pt.Y-1.5f,3,3);prev=pt;prior=a;}
+                            if(has){float xx=AxisLeft+(float)((nearest.Time-Record.Start).TotalSeconds-From)/(float)span*width;float yy=py(nearest.Values[key]);g.FillEllipse(ink,xx-3,yy-3,6,6);}
+                        }
+                    }
+                    using(var cursor=new Pen(Color.FromArgb(183,225,222))){cursor.DashStyle=DashStyle.Dot;g.DrawLine(cursor,cx,Header,cx,Height-AxisBottom);}
+                    for(int j=0;j<=4;j++){string t=Clock(From+span*j/4);float x=AxisLeft+j*width/4-g.MeasureString(t,small).Width/2;g.DrawString(t,small,muted,Math.Max(0,Math.Min(Width-35,x)),Height-AxisBottom+5);}
                 }
-                float cx=margin+(float)((CursorSeconds-From)/span)*width;using(var pen=new Pen(Color.White,1))g.DrawLine(pen,cx,0,cx,Height);
             }
         }
         sealed class Route:Control

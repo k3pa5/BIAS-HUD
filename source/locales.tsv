@@ -349,3 +349,15 @@ Minimize to tray	Minimize to tray	Свернуть в трей	最小化到托�
 Open BIAS HUD	Open BIAS HUD	Открыть BIAS HUD	打开 BIAS HUD	BIAS HUD öffnen	Ouvrir BIAS HUD	Abrir BIAS HUD	Abrir BIAS HUD	Otwórz BIAS HUD
 Exit application	Exit application	Выйти из приложения	退出应用	Anwendung beenden	Quitter l'application	Salir de la aplicación	Sair do aplicativo	Zakończ aplikację
 BIAS HUD already running	BIAS HUD is already running. Check the system tray.	BIAS HUD уже запущен. Проверьте системный трей.	BIAS HUD 已运行，请检查系统托盘。	BIAS HUD läuft bereits. Prüfen Sie den Infobereich.	BIAS HUD est déjà ouvert. Vérifiez la zone de notification.	BIAS HUD ya está abierto. Revise la bandeja.	BIAS HUD já está aberto. Verifique a bandeja.	BIAS HUD już działa. Sprawdź zasobnik.
+Avionics color	Avionics color	Цвет Avionics	航空仪表颜色	Avionikfarbe	Couleur avionique	Color de aviónica	Cor dos aviônicos	Kolor awioniki
+Green	Green	Зелёный	绿色	Grün	Vert	Verde	Verde	Zielony
+Radial	Radial	Круговая	圆形	Radial	Radiale	Radial	Radial	Promieniowa
+Export profile	Export profile	Экспорт профиля	导出配置	Profil exportieren	Exporter le profil	Exportar perfil	Exportar perfil	Eksportuj profil
+Flight overview	Flight overview	Сводка вылета	飞行概览	Flugübersicht	Résumé du vol	Resumen del vuelo	Resumo do voo	Podsumowanie lotu
+Maximum IAS	Maximum IAS	Макс. IAS	最大指示空速	Maximale IAS	IAS maximale	IAS máxima	IAS máxima	Maksymalna IAS
+Maximum altitude	Maximum altitude	Макс. высота	最大高度	Maximale Höhe	Altitude maximale	Altitud máxima	Altitude máxima	Maksymalna wysokość
+Core field coverage (recorded samples)	Core field coverage (recorded samples)	Заполненность полей (записанные отсчёты)	核心字段覆盖率（已记录样本）	Kernfelder (aufgezeichnete Messwerte)	Couverture des champs (mesures enregistrées)	Cobertura de campos (muestras registradas)	Cobertura dos campos (amostras registradas)	Pokrycie pól (zapisane próbki)
+Missing samples are excluded from calculations.	Missing samples are excluded from calculations.	Пропущенные отсчёты исключены из расчётов.	缺失样本不参与计算。	Fehlende Messwerte werden nicht berechnet.	Les mesures manquantes sont exclues des calculs.	Las muestras ausentes se excluyen del cálculo.	Amostras ausentes são excluídas dos cálculos.	Brakujące próbki są pomijane w obliczeniach.
+Avionics Green	Avionics Green	Avionics — зелёный	航空仪表 · 绿色	Avionics Grün	Avionics vert	Avionics verde	Avionics verde	Avionics zielony
+Avionics Amber	Avionics Amber	Avionics — янтарный	航空仪表 · 琥珀色	Avionics Bernstein	Avionics ambre	Avionics ámbar	Avionics âmbar	Avionics bursztynowy
+Avionics White	Avionics White	Avionics — белый	航空仪表 · 白色	Avionics Weiß	Avionics blanc	Avionics blanco	Avionics branco	Avionics biały
