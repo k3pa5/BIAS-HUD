@@ -1,0 +1,10 @@
+*.exe
+*.pdb
+*.backup-*
+*.tmp
+test-*/
+ota-publisher/
+*.dpapi
+home.jpg
+cockpit.jpg
+__pycache__/
