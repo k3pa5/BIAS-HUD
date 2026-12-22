@@ -39,7 +39,8 @@ namespace BiasHudStudio {
                 int whole=(int)Math.Max(0,seconds);
                 return (raw.StartsWith("~")?"~":"")+(whole/60)+":"+(whole%60).ToString("00",CultureInfo.InvariantCulture);
             }
-            double n=Step(id,value.Value,smooth,.13);
+            double duration=Math.Max(.04,Math.Min(.4,c.Num("Settings","bias_smoothing_seconds",.13f)));
+            double n=Step(id,value.Value,smooth,duration);
             return n.ToString("F"+Math.Max(0,Math.Min(6,precision)),CultureInfo.CurrentCulture);
         }
         public static void Test(){
@@ -57,3 +58,4 @@ namespace BiasHudStudio {
         }
     }
 }
+
