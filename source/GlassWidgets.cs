@@ -74,6 +74,7 @@ namespace BiasHudStudio {
     sealed class DarkComboBox:ComboBox {
         static readonly Color Field=Color.FromArgb(31,43,54),Ink=Color.FromArgb(227,235,239),Accent=Color.FromArgb(74,226,194);
         public DarkComboBox(){FlatStyle=FlatStyle.Flat;BackColor=Field;ForeColor=Ink;DropDownStyle=ComboBoxStyle.DropDownList;SelectedIndexChanged+=(s,e)=>Invalidate();GotFocus+=(s,e)=>Invalidate();LostFocus+=(s,e)=>Invalidate();}
+        protected override void OnMouseWheel(MouseEventArgs e){if(DroppedDown)base.OnMouseWheel(e);else {var handled=e as HandledMouseEventArgs;if(handled!=null)handled.Handled=true;Control p=Parent;while(p!=null&&!(p is InspectorScroll))p=p.Parent;if(p is InspectorScroll)((InspectorScroll)p).ScrollWheel(e.Delta);}}
         void PaintClosed(Graphics g){
             g.SmoothingMode=SmoothingMode.AntiAlias;using(var bg=new SolidBrush(Field))g.FillRectangle(bg,0,0,Width,Height);
             using(var p=GlassWidgets.Round(new RectangleF(.5f,.5f,Width-1,Height-1),5))using(var border=new Pen(Focused?Accent:Color.FromArgb(68,82,94)))g.DrawPath(border,p);
@@ -115,10 +116,11 @@ namespace BiasHudStudio {
             body.SizeChanged+=(s,e)=>Reflow();Resize+=(s,e)=>Reflow();
             body.ControlAdded+=(s,e)=>Wire(e.Control);Wire(first);if(second!=null)Wire(second);
         }
-        void Wire(Control c){c.MouseWheel+=(s,e)=>ScrollBy(-e.Delta/2);c.ControlAdded+=(s,e)=>Wire(e.Control);foreach(Control child in c.Controls)Wire(child);}
+        void Wire(Control c){if(c is DarkComboBox)return;c.MouseWheel+=(s,e)=>ScrollBy(-e.Delta/2);c.ControlAdded+=(s,e)=>Wire(e.Control);foreach(Control child in c.Controls)Wire(child);}
         protected override void OnMouseWheel(MouseEventArgs e){base.OnMouseWheel(e);ScrollBy(-e.Delta/2);}
         int MaxOffset{get{return Math.Max(0,body.Height-ClientSize.Height);}}
         void Reflow(){if(layout||rail==null)return;layout=true;offset=Math.Max(0,Math.Min(MaxOffset,offset));body.Location=new Point(0,-offset);rail.Visible=MaxOffset>0;rail.Invalidate();layout=false;}
+        public void ScrollWheel(int delta){ScrollBy(-delta/2);}
         void ScrollBy(int d){offset=Math.Max(0,Math.Min(MaxOffset,offset+d));Reflow();}
         sealed class ScrollRail:Control{
             readonly InspectorScroll host;public ScrollRail(InspectorScroll h){host=h;DoubleBuffered=true;Cursor=Cursors.Hand;}
@@ -164,3 +166,4 @@ namespace BiasHudStudio {
         protected override void OnGotFocus(EventArgs e){base.OnGotFocus(e);Invalidate();}protected override void OnLostFocus(EventArgs e){base.OnLostFocus(e);Invalidate();}
     }
 }
+
