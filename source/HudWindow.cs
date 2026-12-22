@@ -54,6 +54,16 @@ namespace BiasHudStudio
             uint n; if(i>=0&&i<palette.Length&&UInt32.TryParse(palette[i],NumberStyles.HexNumber,CultureInfo.InvariantCulture,out n)){var col=Color.FromArgb(unchecked((int)n));return Color.FromArgb(col.R,col.G,col.B);}
             return Color.White;
         }
+        // Approximate reservations from a typical 16:9 interface; not game detection.
+        public static IEnumerable<RectangleF> Reserved(RectangleF screen){
+            float[,] zones={{0f,0f,.26f,.37f},{0f,.38f,.17f,.25f},{.34f,0f,.32f,.08f},{.86f,0f,.14f,.22f},{.75f,.41f,.25f,.40f},{.31f,.88f,.38f,.12f},{.38f,.32f,.24f,.35f}};
+            for(int i=0;i<zones.GetLength(0);i++)yield return new RectangleF(screen.X+screen.Width*zones[i,0],screen.Y+screen.Height*zones[i,1],screen.Width*zones[i,2],screen.Height*zones[i,3]);
+        }
+        public static void DrawReserved(Graphics g,RectangleF screen,IEnumerable<RectangleF> widgets){
+            var areas=Reserved(screen).ToArray();
+            if(widgets==null){using(var fill=new SolidBrush(Color.FromArgb(46,235,154,73)))using(var edge=new Pen(Color.FromArgb(160,235,154,73),1)){edge.DashStyle=DashStyle.Dash;foreach(var r in areas){g.FillRectangle(fill,r);g.DrawRectangle(edge,r.X,r.Y,r.Width,r.Height);}}}
+            else using(var warning=new Pen(Color.FromArgb(255,176,77),2)){foreach(var r in widgets)if(!screen.Contains(r)||areas.Any(z=>z.IntersectsWith(r)))g.DrawRectangle(warning,r.X,r.Y,r.Width,r.Height);}
+        }
         public static bool Supported(string id){return TelemetryValues.Supported(id);}
         protected override void OnPaint(PaintEventArgs e)
         {
@@ -61,6 +71,7 @@ namespace BiasHudStudio
             sx=Width/(float)Math.Max(1,c.Int("Settings","screen_width",1920));sy=Height/(float)Math.Max(1,c.Int("Settings","screen_height",1080));fs=Math.Min(sx,sy);
             bool showDemo=demo(),showExample=Editing||showDemo;string style=c.Get("Settings","bias_hud_style","glass");
             if(Editing){using(var pen=new Pen(Color.FromArgb(72,113,127))){pen.DashStyle=DashStyle.Dash;g.DrawLine(pen,Width/2,0,Width/2,Height);g.DrawLine(pen,0,Height/2,Width,Height/2);}}
+            if(Editing&&c.Int("Settings","bias_safe_zones",1)!=0)DrawReserved(g,ClientRectangle,null);
             foreach(string group in c.Groups()){
                 float x=c.Int(group,"osd_x",0)*sx,y=c.Int(group,"osd_y",0)*sy;
                 float px=Clamp(20*c.Num(group,"osd_font_scale",1)*fs,8,180);
@@ -81,6 +92,7 @@ namespace BiasHudStudio
                     if(Editing){using(var b=new SolidBrush(Accent))g.FillRectangle(b,bounds.Right-12,bounds.Bottom-12,12,12);}
                 }
             }
+            if(Editing&&c.Int("Settings","bias_safe_zones",1)!=0)DrawReserved(g,ClientRectangle,boxes.Values);
             if(showDemo||Editing){using(var f=new Font("Segoe UI Semibold",12))using(var b=new SolidBrush(Accent))g.DrawString(L.T("DEMO / layout preview"),f,b,12,Math.Max(55,Height-35));}
         }
         protected override void OnMouseDown(MouseEventArgs e){base.OnMouseDown(e);if(!Editing||e.Button!=MouseButtons.Left)return;
@@ -96,4 +108,5 @@ namespace BiasHudStudio
         protected override void OnMouseCaptureChanged(EventArgs e){base.OnMouseCaptureChanged(e);if(!Capture)active=null;}
     }
 }
+
 

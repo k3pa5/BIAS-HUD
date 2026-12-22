@@ -72,13 +72,13 @@ The [OTA feed](bias-update.json) is published for 0.8.3.0. The signed manifest a
 
 ### Build and privacy
 
-- For the exact released source, use the [v0.8.3-beta tag](https://github.com/k3pa5/BIAS-HUD/tree/v0.8.3-beta); ongoing changes may be in development branches.
+- For the exact released source, use the [v0.8.3-beta tag](https://github.com/k3pa5/BIAS-HUD/tree/v0.8.3-beta); the main branch now includes the released source and updated CI; future work may be in development branches.
 - On Windows, run `source\build-public.cmd` from the checked-out release source. The build produces `BIAS-HUD-0.8.3-public.exe`; run `source\tests.ps1` for regression checks.
 - Profiles, recordings and diagnostic files stay local. The OTA check contacts GitHub. Public builds omit unlicensed aircraft and cockpit photographs.
 
 ### Documentation & feedback
 
-[Quick start PDF](docs/BIAS-HUD-Quick-Start-and-Overview.pdf) · [Publisher OTA guide](docs/OTA-PUBLISHER.md) · [Security policy](SECURITY.md) · [GitHub Issues](https://github.com/k3pa5/BIAS-HUD/issues)
+[Quick start PDF](docs/BIAS-HUD-Quick-Start-and-Overview.pdf) · [Russian quick start / Русская инструкция](docs/QUICK-START-RU.md) · [Publisher OTA guide](docs/OTA-PUBLISHER.md) · [Security policy](SECURITY.md) · [GitHub Issues](https://github.com/k3pa5/BIAS-HUD/issues)
 
 Please provide the app and Windows versions, display resolution, reproduction steps and affected fields. Redact personal paths, account names and flight logs. Never share private signing keys.
 
@@ -90,7 +90,7 @@ Please provide the app and Windows versions, display resolution, reproduction st
 
 **BIAS HUD 0.8.3 — ClearSpace** — независимый инструмент для настройки телеметрического HUD и анализа собственных вылетов в War Thunder.
 
-[Скачать для Windows (.exe)](https://github.com/k3pa5/BIAS-HUD/releases/download/v0.8.3-beta/BIAS-HUD-0.8.3-public.exe) · [Патчноут на русском](https://github.com/k3pa5/BIAS-HUD/releases/tag/v0.8.3-beta#русская-версия) · [Исходники релиза](https://github.com/k3pa5/BIAS-HUD/tree/v0.8.3-beta)
+[Скачать для Windows (.exe)](https://github.com/k3pa5/BIAS-HUD/releases/download/v0.8.3-beta/BIAS-HUD-0.8.3-public.exe) · [Инструкция на русском](docs/QUICK-START-RU.md) · [Патчноут на русском](https://github.com/k3pa5/BIAS-HUD/releases/tag/v0.8.3-beta#русская-версия) · [Исходники релиза](https://github.com/k3pa5/BIAS-HUD/tree/v0.8.3-beta)
 
 ### Почему BIAS HUD не предназначен для читерства
 

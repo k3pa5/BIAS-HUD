@@ -16,12 +16,19 @@ jobs:
       - name: Non-interactive checks
         shell: powershell
         run: |
-          $exe = (Resolve-Path .\BIAS-HUD-0.8.2-public.exe).Path
+          $ErrorActionPreference = 'Stop'
+          $match = [regex]::Match((Get-Content source/Version.cs -Raw), 'AssemblyVersion\("([0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)"\)')
+          if (-not $match.Success) { throw 'AssemblyVersion not found in source/Version.cs' }
+          $version = [version]$match.Groups[1].Value
+          $exe = (Resolve-Path -LiteralPath ('.\BIAS-HUD-' + $version.ToString(3) + '-public.exe')).Path
+          if ([Reflection.AssemblyName]::GetAssemblyName($exe).Version -ne $version) { throw 'Built executable version does not match source' }
+          Write-Host "Testing $exe ($version)"
           $tests = Join-Path $env:RUNNER_TEMP 'bias-tests'
           New-Item -ItemType Directory -Force $tests | Out-Null
           foreach ($check in @('--motion-test','--ota-test','--flight-test')) {
             $a = @($check)
             if ($check -eq '--flight-test') { $a += ('"' + $tests + '"') }
             $p = Start-Process -FilePath $exe -ArgumentList $a -Wait -PassThru -WindowStyle Hidden
-            if ($p.ExitCode -ne 0) { throw "Failed: $check" }
+            if ($p.ExitCode -ne 0) { throw "Failed: $check (exit $($p.ExitCode))" }
+            Write-Host "PASS: $check"
           }

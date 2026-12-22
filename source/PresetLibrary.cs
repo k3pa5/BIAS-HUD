@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace BiasHudStudio {
     static class PresetLibrary {
-        static readonly string[] Keys={"essential","competitive","pilot","engineering","avionics-green","avionics-amber","avionics-white"};
-        static readonly string[] Names={"Essential","Competitive","Pilot","Engineering","Avionics Green","Avionics Amber","Avionics White"};
-        static readonly string[] Summaries={"Speed, altitude, estimated fuel","Speed, Mach, estimated fuel, G, AoA","Flight instruments and estimated fuel","Flight and available engine indicators","Flight instruments and estimated fuel","Flight instruments and estimated fuel","Flight instruments and estimated fuel"};
+        static readonly string[] Keys={"essential","competitive","pilot","engineering","avionics-green","avionics-amber","avionics-white","diagnostics"};
+        static readonly string[] Names={"Essential","Competitive","Pilot","Engineering","Avionics Green","Avionics Amber","Avionics White","Diagnostics: all indicators"};
+        static readonly string[] Summaries={"Speed, altitude, estimated fuel","Speed, Mach, estimated fuel, G, AoA","Flight instruments and estimated fuel","Flight and available engine indicators","Flight instruments and estimated fuel","Flight instruments and estimated fuel","Flight instruments and estimated fuel","All fields for testing"};
         public static Config Create(string key){
             if(key.StartsWith("avionics-")){var av=Create("pilot");av.Set("Settings","bias_hud_style","avionics");av.Set("Settings","bias_avionics_color",key.Substring(9));av.Set("Ny","bias_bar_direction","radial");string fuel="Fuel remaining, %";av.SetIndicators(av.Indicators().Concat(new[]{fuel}).ToList());av.Set(fuel,"group_id",av.Get("Fuel, m:s","group_id","2"));av.Set(fuel,"in_osd","1");av.Set(fuel,"in_log","1");av.Set(fuel,"precision","0");av.Set(fuel,"bias_bar","1");return av;}
             var c=new Config(Encoding.UTF8.GetBytes("[Settings]\n"));
@@ -23,12 +23,16 @@ namespace BiasHudStudio {
                 foreach(string id in items){ids.Add(id);c.Set(id,"group_id",idx.ToString());c.Set(id,"in_osd","1");c.Set(id,"in_log","1");c.Set(id,"precision",id=="Mach number"?"2":id=="Ny"||id=="AoA, deg"||id=="Climb, m/s"||id.StartsWith("Fuel flow")?"1":"0");c.Set(id,"bias_bar",id=="Fuel, m:s"||id=="Ny"||id=="AoA, deg"||id.StartsWith("throttle ")?"1":"0");}
                 idx++;
             };
-            if(key=="essential"){
-                add(65,75,"1.35",new[]{"IAS, km/h"});add(1540,75,"1.35",new[]{"H, m"});add(65,890,"1.35",new[]{"Fuel, m:s"});
+            if(key=="diagnostics"){
+                c.Set("Settings","bias_adaptive","0");c.Set("Settings","bias_safe_zones","0");
+                var all=TelemetryValues.Catalog.Concat(new[]{"Critical G, %"}).Distinct().ToArray();
+                for(int i=0;i<all.Length;i++){int col=i/11,row=i%11;add(355+col*295,235+row*53,".60",new[]{all[i]});c.Set(all[i],"hide_if_unavailable","0");}
+            }else if(key=="essential"){
+                add(530,115,"1.05",new[]{"IAS, km/h"});add(1340,115,"1.05",new[]{"H, m"});add(65,875,"1.05",new[]{"Fuel, m:s"});
             }else if(key=="competitive"){
-                add(65,75,"1.12",new[]{"IAS, km/h","Mach number"});add(1540,75,"1.12",new[]{"Ny","AoA, deg"});add(65,890,"1.12",new[]{"Fuel, m:s"});
+                add(530,115,"1.05",new[]{"IAS, km/h","Mach number"});add(1340,115,"1.05",new[]{"Ny","AoA, deg"});add(65,875,"1.05",new[]{"Fuel, m:s"});
             }else if(key=="pilot"){
-                add(65,75,"1.17",new[]{"IAS, km/h","Mach number","H, m"});add(1540,75,"1.17",new[]{"Ny","AoA, deg","Climb, m/s"});add(65,890,"1.17",new[]{"Fuel, m:s"});
+                add(530,115,".95",new[]{"IAS, km/h","Mach number","H, m"});add(1340,115,".95",new[]{"Ny","AoA, deg","Climb, m/s"});add(65,875,".95",new[]{"Fuel, m:s"});
             }else if(key=="engineering"){
                 add(65,55,"1.02",new[]{"IAS, km/h","H, m","Fuel, m:s","Mfuel, kg","Fuel flow, kg/s","Fuel remaining, %"});
                 for(int i=1;i<=6;i++){int n=i;add(1290+(i%2==0?285:0),35+((i-1)/2)*350,".65",new[]{"RPM "+n,"throttle "+n+", %","oil temp "+n+", C","water temp "+n+", C","power "+n+", hp","RPM throttle "+n+", %"});}
@@ -72,7 +76,7 @@ namespace BiasHudStudio {
         public static void Test(string dir){
             Directory.CreateDirectory(dir);var fuel=new FuelEstimate();
             var sample=FlightSample.Parse("{\"valid\":true,\"RPM 1\":13628,\"RPM 2\":13628,\"power 1, hp\":0,\"Mfuel, kg\":2000,\"IAS, m/s\":300}",DateTime.UtcNow);
-            foreach(var key in Keys){var c=Create(key);if(c.Indicators().Count!=c.Indicators().Distinct().Count()||!c.Indicators().All(TelemetryValues.Supported))throw new Exception("Preset ids");
+            foreach(var key in Keys){var c=Create(key);if(c.Indicators().Count!=c.Indicators().Distinct().Count()||(key!="diagnostics"&&!c.Indicators().All(TelemetryValues.Supported)))throw new Exception("Preset ids");
                 string file=Path.Combine(dir,key+".cfg");File.WriteAllBytes(file,c.Bytes());if(!new Config(file).Indicators().SequenceEqual(c.Indicators()))throw new Exception("Preset roundtrip");
                 using(var bmp=Preview(key,Studio.NameOf))bmp.Save(Path.Combine(dir,key+".png"));
             }
@@ -84,3 +88,4 @@ namespace BiasHudStudio {
         }
     }
 }
+

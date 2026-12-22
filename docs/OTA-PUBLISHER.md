@@ -1,17 +1,19 @@
-# Publishing future beta updates
+# OTA publication — BIAS HUD
 
-The bundled public key is pinned in the clean-install configuration. The manifest URL is:
-https://raw.githubusercontent.com/k3pa5/BIAS-HUD/main/bias-update.json
+Current production feed: https://raw.githubusercontent.com/k3pa5/BIAS-HUD/main/bias-update.json
 
-1. Keep the existing DPAPI publisher key on the same Windows account; do not commit or share it. The private key is NOT in this package. Back it up securely in a location restricted to its owner. DPAPI protection is account-bound; copying the encrypted file to a different machine/account is not a portable recovery strategy.
-2. Increase all assembly/file/informational versions in source/Version.cs and adjust the output name in build-public.cmd. Build and test the public EXE.
-3. Create a GitHub pre-release tag (e.g. v0.8.1-beta). Upload the final executable and SHA256SUMS.txt. Never replace an already-signed executable in place.
-4. Sign using the retained key under the original Windows account. Example (substitute actual paths and tag):
+**Current public beta:** 0.8.3.0 ClearSpace. Its signed manifest points to the immutable 0.8.3 beta EXE and was verified with the previous 0.8.2 client. End-to-end network checks may still fail on some systems; direct GitHub download is the supported fallback. Do not treat package signature verification as a successful live OTA installation.
 
-    powershell -NoProfile -ExecutionPolicy Bypass -File source/Publish-OTA.ps1 -Exe "BIAS-HUD-0.8.1-public.exe" -DownloadUrl "https://github.com/k3pa5/BIAS-HUD/releases/download/v0.8.1-beta/BIAS-HUD-0.8.1-public.exe" -KeyDirectory "PRIVATE_KEY_DIRECTORY" -OutputDirectory "manifest-staging" -Notes "Release notes"
+## Next release
+1. Retain the existing DPAPI publisher key on the original Windows account. Never commit, upload or share it. A copied DPAPI-encrypted file is not a portable recovery strategy.
+2. Bump the assembly/file/informational versions in source/Version.cs and adjust the output name in both build scripts. Build and verify CI.
+3. Create a new GitHub pre-release, upload the exact executable and SHA256SUMS.txt. Do not replace an already-signed binary in place.
+4. From a normal developer PowerShell in a trusted working directory, review the checked-in source/Publish-OTA.ps1 and run it according to your organization's execution policy. Supply the actual executable path, release download URL, private key directory, output directory and notes. If Windows blocks script execution, do not disable system-wide protections; use an authorized, reviewed script execution method.
+5. Verify the output manifest and the exact binary via the old client's `--ota-manifest-test` option (see Ota.cs). Publish only the validated bias-update.json at the root of main after confirming the new HTTPS release asset is reachable.
+6. Test from an older client: feed reachability, version comparison, user confirmation, download, hash/signature validation and restart. Same-version updates are intentionally not offered.
+7. Never put the private key in GitHub Actions. A lost key requires a new trusted bootstrap installer. The released EXE is not Authenticode-signed.
 
-5. Verify the signed manifest and exact binary using the executable's --ota-manifest-test option (see Ota.cs). Publish the new bias-update.json at the repository root on main after the release asset is publicly reachable.
-6. Use an older beta build to confirm the launch-time check, user-approved download and version/hash checks. A same-version manifest intentionally is not offered as an update.
-7. Do not add a private key to GitHub Actions. CI builds only; release signing stays local. A lost key requires a new trusted bootstrap executable.
+CI builds and verifies; it does not automatically sign OTA updates. The 0.8.3 publisher workflow was a one-time release operation, not a template for future releases.
 
-The original 0.8.0 test build had no bundled feed. Install the public beta manually once to receive future update offers. No silent executable replacement occurs. Do not publish a feed pointing to an inaccessible release asset.
+## Русская памятка
+Сначала новый релиз и проверенный EXE, затем подпись манифеста локальным ключом, затем публикация манифеста. Не изменяйте подписанный файл EXE после публикации. При сетевой ошибке в клиенте скачайте актуальную сборку вручную из Releases и проверьте SHA-256. Не храните ключ в репозитории и не отключайте системные ограничения безопасности.

@@ -361,3 +361,8 @@ Missing samples are excluded from calculations.	Missing samples are excluded fro
 Avionics Green	Avionics Green	Avionics — зелёный	航空仪表 · 绿色	Avionics Grün	Avionics vert	Avionics verde	Avionics verde	Avionics zielony
 Avionics Amber	Avionics Amber	Avionics — янтарный	航空仪表 · 琥珀色	Avionics Bernstein	Avionics ambre	Avionics ámbar	Avionics âmbar	Avionics bursztynowy
 Avionics White	Avionics White	Avionics — белый	航空仪表 · 白色	Avionics Weiß	Avionics blanc	Avionics blanco	Avionics branco	Avionics biały
+Show / hide widget	Show / hide widget	Показать / скрыть	显示 / 隐藏	Ein-/ausblenden	Afficher / masquer	Mostrar / ocultar	Mostrar / ocultar	Pokaż / ukryj
+Reserved game areas	Reserved game areas	Зоны игрового HUD	游戏界面保留区域	Reservierte Spielbereiche	Zones réservées au jeu	Zonas reservadas del juego	Áreas reservadas do jogo	Obszary interfejsu gry
+Smoothing time (seconds × 100)	Smoothing time (seconds × 100)	Сглаживание (× 0,01 с)	平滑时间（× 0.01 秒）	Glättung (× 0,01 s)	Lissage (× 0,01 s)	Suavizado (× 0,01 s)	Suavização (× 0,01 s)	Wygładzanie (× 0,01 s)
+Diagnostics: all indicators	Diagnostics: all indicators	Диагностика: все показатели	诊断：全部指标	Diagnose: alle Anzeigen	Diagnostic : tous les indicateurs	Diagnóstico: todos los indicadores	Diagnóstico: todos os indicadores	Diagnostyka: wszystkie wskaźniki
+All fields for testing	All fields for testing	Все поля для проверки	全部测试字段	Alle Testfelder	Tous les champs de test	Todos los campos de prueba	Todos os campos de teste	Wszystkie pola testowe
