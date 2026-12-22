@@ -25,6 +25,16 @@ namespace BiasHudStudio {
         public static double? Number(string value){double n;if(Double.TryParse(value,NumberStyles.Float,CultureInfo.CurrentCulture,out n)&&!Double.IsNaN(n)&&!Double.IsInfinity(n))return n;var parts=value.TrimStart('~').Split(':');int m,s;if(parts.Length==2&&Int32.TryParse(parts[0],out m)&&Int32.TryParse(parts[1],out s)&&m>=0&&s>=0&&s<60)return m*60.0+s;return null;}
         public static Color AvionicsColor(Config c){switch(c.Get("Settings","bias_avionics_color","green")){case "white":return Color.FromArgb(239,245,248);case "amber":return Color.FromArgb(255,195,100);default:return Color.FromArgb(192,244,171);}}
         static Color BarColor(Config c,string id){string v=c.Get(id,"bias_bar_color","teal");return v=="blue"?Color.FromArgb(95,165,255):v=="amber"?Color.FromArgb(247,181,70):v=="white"?Color.FromArgb(230,239,244):Color.FromArgb(74,226,194);}
+        public static void DrawCentered(Graphics g,Config c,string id,string text,RectangleF bounds,float px,FluidScale motion){
+            float lo=c.Num(id,"bias_bar_min",Min(id)),hi=c.Num(id,"bias_bar_max",Max(id));double? value=Number(text);
+            using(var track=new Pen(Color.FromArgb(64,84,95),Math.Max(1,px*.13f)))g.DrawArc(track,bounds,135,270);
+            if(!value.HasValue||hi<=lo){if(motion!=null)motion.Forget(id);return;}
+            double norm=Clamp((value.Value-lo)/(hi-lo)),zero=lo<0&&hi>0?Clamp(-lo/(hi-lo)):0;
+            if(motion!=null)norm=motion.Step(id,norm,c.Int(id,"bias_bar_smooth",1)!=0);
+            Color col=c.Get("Settings","bias_hud_style","glass")=="avionics"&&c.Get(id,"bias_bar_color","teal")=="teal"?AvionicsColor(c):BarColor(c,id);
+            float sweep=270*(float)Math.Abs(norm-zero);
+            if(sweep>.01f)using(var pen=new Pen(col,Math.Max(1,px*.14f))){pen.StartCap=System.Drawing.Drawing2D.LineCap.Round;pen.EndCap=System.Drawing.Drawing2D.LineCap.Round;g.DrawArc(pen,bounds,135+270*(float)Math.Min(norm,zero),sweep);}
+        }
         public static void Draw(Graphics g,Config c,string id,string text,RectangleF r,float px,FluidScale motion){
             if(c.Int(id,"bias_bar",0)==0){if(motion!=null)motion.Forget(id);return;}double? value=Number(text);
             float lo=c.Num(id,"bias_bar_min",Min(id)),hi=c.Num(id,"bias_bar_max",Max(id));if(hi<=lo||!value.HasValue){if(motion!=null)motion.Forget(id);return;}
@@ -49,3 +59,4 @@ namespace BiasHudStudio {
         }
     }
 }
+

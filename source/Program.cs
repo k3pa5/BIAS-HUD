@@ -157,7 +157,7 @@ namespace BiasHudStudio
 
         public Studio(string testFolder=null)
         {
-            FormBorderStyle=FormBorderStyle.None;Text="BIAS HUD 0.8.2 Avionics Plus";Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath); BackColor=Bg; ForeColor=Color.White; Font=new Font("Segoe UI",10); Size=new Size(1400,850); MinimumSize=new Size(1100,680); StartPosition=FormStartPosition.CenterScreen;
+            FormBorderStyle=FormBorderStyle.None;Text="BIAS HUD 0.8.3 ClearSpace";Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath); BackColor=Bg; ForeColor=Color.White; Font=new Font("Segoe UI",10); Size=new Size(1400,850); MinimumSize=new Size(1100,680); StartPosition=FormStartPosition.CenterScreen;
             var outer=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=1,RowCount=3,Padding=new Padding(20,12,20,12),BackColor=Bg};
             outer.RowStyles.Add(new RowStyle(SizeType.Absolute,150));outer.RowStyles.Add(new RowStyle(SizeType.Percent,100));outer.RowStyles.Add(new RowStyle(SizeType.Absolute,34));
             var tabs=new ContentTabs{Dock=DockStyle.Fill,Font=new Font("Segoe UI",10)};navigation=tabs;
@@ -180,7 +180,7 @@ namespace BiasHudStudio
             left.Controls.Add(Title(L.T("ГРУППЫ")),0,0);StyleCombo(groups,210);groups.Dock=DockStyle.Fill;left.Controls.Add(groups,0,1);
             var groupBtns=Bar();groupBtns.Controls.Add(Btn(L.T("+ Группа"),AddGroup));groupBtns.Controls.Add(Btn("−",RemoveGroup));left.Controls.Add(groupBtns,0,2);
             indicators.Dock=DockStyle.Fill;indicators.BackColor=Field;indicators.ForeColor=Ink;indicators.BorderStyle=BorderStyle.None;indicators.ItemHeight=28;indicators.DrawMode=DrawMode.OwnerDrawFixed;indicators.DrawItem+=DrawIndicator;left.Controls.Add(indicators,0,3);
-            var editBtns=Bar();editBtns.WrapContents=true;editBtns.Controls.Add(Btn(L.T("+ Индикатор"),AddIndicator));editBtns.Controls.Add(Btn(L.T("Удалить"),RemoveIndicator));editBtns.Controls.Add(Btn("↑",()=>MoveIndicator(-1)));editBtns.Controls.Add(Btn("↓",()=>MoveIndicator(1)));left.Controls.Add(editBtns,0,4);main.Controls.Add(left,0,0);left.Visible=false;var catalog=Btn(L.T("Indicator catalog"),()=>{});catalog.Click+=(o,e)=>{catalogOpen=!catalogOpen;main.ColumnStyles[0].Width=catalogOpen?200:0;left.Visible=catalogOpen;canvas.Fit();};toolbar.Controls.Add(catalog);toolbar.Controls.SetChildIndex(catalog,2);toolbar.Controls.Add(Btn(L.T("Preset gallery"),AddGlassPreset));
+            var editBtns=Bar();editBtns.WrapContents=true;editBtns.Controls.Add(Btn(L.T("+ Индикатор"),AddIndicator));editBtns.Controls.Add(Btn(L.T("Удалить"),RemoveIndicator));editBtns.Controls.Add(Btn("↑",()=>MoveIndicator(-1)));editBtns.Controls.Add(Btn("↓",()=>MoveIndicator(1)));left.Controls.Add(editBtns,0,4);main.Controls.Add(left,0,0);left.Visible=false;var catalog=Btn(L.T("Indicator catalog"),()=>{});catalog.Click+=(o,e)=>{catalogOpen=!catalogOpen;main.ColumnStyles[0].Width=catalogOpen?200:0;left.Visible=catalogOpen;canvas.Fit();};toolbar.Controls.Add(catalog);toolbar.Controls.SetChildIndex(catalog,2);toolbar.Controls.Add(Btn(L.T("Preset gallery"),AddGlassPreset));toolbar.Controls.Add(Btn(L.T("+ Индикатор"),AddIndicator));toolbar.Controls.Add(Btn(L.T("Show / hide widget"),ToggleIndicator));toolbar.Controls.Add(Btn(L.T("Удалить"),RemoveIndicator));
             Action fitTools=()=>{if(toolbar.Width<100||!hud.Visible)return;int line=0,rows=1,maxH=0;foreach(Control c in toolbar.Controls){if(!c.Visible)continue;int w=c.Width+c.Margin.Horizontal;maxH=Math.Max(maxH,c.Height+c.Margin.Vertical);if(line>0&&line+w>toolbar.Width-5){rows++;line=0;}line+=w;}int target=60+rows*Math.Max(38,maxH)+8;if(Math.Abs(outer.RowStyles[0].Height-target)>1)outer.RowStyles[0].Height=target;};
             toolbar.SizeChanged+=(o,e)=>fitTools();hud.VisibleChanged+=(o,e)=>fitTools();advancedButton.Click+=(o,e)=>fitTools();toolbar.AutoScroll=false;
             var center=Card();center.RowCount=4;center.RowStyles.Add(new RowStyle(SizeType.Absolute,36));center.RowStyles.Add(new RowStyle(SizeType.Percent,100));center.RowStyles.Add(new RowStyle(SizeType.Absolute,27));center.RowStyles.Add(new RowStyle(SizeType.Absolute,30));
@@ -275,7 +275,7 @@ namespace BiasHudStudio
         Control WindowHeader(){
             var bar=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=4,RowCount=1,Margin=new Padding(0),Padding=new Padding(0),BackColor=Color.FromArgb(22,28,37)};
             bar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));for(int i=0;i<3;i++)bar.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,50));
-            var title=new Label{Dock=DockStyle.Fill,Text="BIAS HUD   0.8.2 PREVIEW",ForeColor=Ink,Font=new Font("Segoe UI Semibold",11),Padding=new Padding(12,0,0,0),TextAlign=ContentAlignment.MiddleLeft};
+            var title=new Label{Dock=DockStyle.Fill,Text="BIAS HUD   0.8.3 PREVIEW",ForeColor=Ink,Font=new Font("Segoe UI Semibold",11),Padding=new Padding(12,0,0,0),TextAlign=ContentAlignment.MiddleLeft};
             title.MouseDown+=(o,e)=>{if(e.Button==MouseButtons.Left&&e.Clicks==1){ReleaseCapture();SendMessage(Handle,0xA1,(IntPtr)2,IntPtr.Zero);}};title.DoubleClick+=(o,e)=>ToggleMax();bar.Controls.Add(title,0,0);
             string[] labels={"−","□","×"};Action[] actions={ ()=>WindowState=FormWindowState.Minimized,ToggleMax,Close };
             for(int i=0;i<3;i++){var a=actions[i];var b=new Button{Text=labels[i],Dock=DockStyle.Fill,Margin=new Padding(0),FlatStyle=FlatStyle.Flat,ForeColor=Ink,BackColor=bar.BackColor,Font=new Font("Segoe UI",13),TabStop=false};b.FlatAppearance.BorderSize=0;b.FlatAppearance.MouseOverBackColor=i==2?Color.FromArgb(150,45,56):Field;b.Click+=(o,e)=>a();bar.Controls.Add(b,i+1,0);}return bar;
@@ -411,12 +411,12 @@ namespace BiasHudStudio
         sealed class IndicatorItem{public string Id,Status;public override string ToString(){return NameOf(Id)+(Status!=null?" · "+L.T(Status):TelemetryValues.Supported(Id)?"":" · "+L.T("Data unavailable"));}}
         void RefreshEditors()
         {
-            updating=true;groups.Items.Clear();indicators.Items.Clear();while(groupFields.Controls.Count>0)groupFields.Controls[0].Dispose();while(indicatorFields.Controls.Count>0)indicatorFields.Controls[0].Dispose();
+            updating=true;groups.BeginUpdate();indicators.BeginUpdate();groupFields.SuspendLayout();indicatorFields.SuspendLayout();groups.Items.Clear();indicators.Items.Clear();while(groupFields.Controls.Count>0)groupFields.Controls[0].Dispose();while(indicatorFields.Controls.Count>0)indicatorFields.Controls[0].Dispose();
             if(cfg!=null){
                 foreach(string id in cfg.Groups()){var item=new GroupItem{Id=id,Name=cfg.Get(id,"name",id)};groups.Items.Add(item);if(id==selectedGroup)groups.SelectedItem=item;}
                 foreach(string id in cfg.Indicators()){var item=new IndicatorItem{Id=id};indicators.Items.Add(item);if(id==selectedIndicator)indicators.SelectedItem=item;}
                 BuildGroup();BuildIndicator();
-            }updating=false;canvas.Invalidate();
+            }groupFields.ResumeLayout(true);indicatorFields.ResumeLayout(true);groups.EndUpdate();indicators.EndUpdate();updating=false;canvas.Invalidate();
         }
         void DrawIndicator(object sender,DrawItemEventArgs e)
         {
@@ -457,7 +457,7 @@ namespace BiasHudStudio
             themeColor.SelectedIndex=Math.Max(0,Array.IndexOf(tones,cfg.Get("Settings","bias_avionics_color","green")));themeColor.Enabled=styleBox.SelectedIndex==3;styleBox.SelectedIndexChanged+=(a,b)=>themeColor.Enabled=styleBox.SelectedIndex==3;
             themeColor.SelectedIndexChanged+=(a,b)=>{if(!updating&&themeColor.SelectedIndex>=0){cfg.Set("Settings","bias_avionics_color",tones[themeColor.SelectedIndex]);Changed();}};groupFields.Controls.Add(themeColor);
             SliderField(groupFields,section,"osd_font_scale",L.T("Widget size"),10,300,100);
-            SliderField(groupFields,"Settings","bias_hud_opacity",L.T("HUD opacity"),20,100,100);Flag(groupFields,"Settings","bias_smooth_values",L.T("Smooth values"),true);Flag(groupFields,"Settings","bias_adaptive",L.T("Adaptive HUD"),true);
+            SliderField(groupFields,"Settings","bias_hud_opacity",L.T("HUD opacity"),20,100,100);Flag(groupFields,"Settings","bias_smooth_values",L.T("Smooth values"),true);SliderField(groupFields,"Settings","bias_smoothing_seconds",L.T("Smoothing time (seconds × 100)"),4,40,13);Flag(groupFields,"Settings","bias_adaptive",L.T("Adaptive HUD"),true);Flag(groupFields,"Settings","bias_safe_zones",L.T("Reserved game areas"),true);
             var expand=Btn((inspectorAdvanced?"−  ":"+  ")+L.T("Advanced settings"),()=>{inspectorAdvanced=!inspectorAdvanced;BeginInvoke((Action)RefreshEditors);});expand.Width=230;groupFields.Controls.Add(expand);
             if(!inspectorAdvanced)return;
             Heading(groupFields,L.T("Group settings"));
@@ -578,6 +578,7 @@ namespace BiasHudStudio
                 var button=Btn(L.T("Добавить выбранный"),()=>{if(list.SelectedItem!=null){string id=((IndicatorItem)list.SelectedItem).Id;var names=cfg.Indicators();names.Add(id);cfg.SetIndicators(names);cfg.Set(id,"in_osd","1");cfg.Set(id,"in_log","1");cfg.Set(id,"group_id",selectedGroup.Substring(5));cfg.Set(id,"hide_if_unavailable","0");foreach(string key in new[]{"name_color","value_color","units_color"})cfg.Set(id,key,"0");selectedIndicator=id;Changed();RefreshEditors();d.Close();}},true);button.Dock=DockStyle.Bottom;d.Controls.Add(list);d.Controls.Add(details);d.Controls.Add(button);d.Controls.Add(only);d.Controls.Add(search);d.Controls.Add(label);d.ShowDialog(this);
             }
         }
+        void ToggleIndicator(){if(cfg==null||selectedIndicator==null)return;cfg.Set(selectedIndicator,"in_osd",cfg.Int(selectedIndicator,"in_osd",1)==0?"1":"0");Changed();RefreshEditors();}
         void RemoveIndicator(){if(cfg==null||selectedIndicator==null)return;if(MessageBox.Show(this,L.T("Удалить ")+NameOf(selectedIndicator)+L.T(" из профиля?"),"BIAS HUD",MessageBoxButtons.YesNo)!=DialogResult.Yes)return;var names=cfg.Indicators();names.Remove(selectedIndicator);cfg.SetIndicators(names);cfg.RemoveSection(selectedIndicator);selectedIndicator=names.FirstOrDefault();Changed();RefreshEditors();}
         void MoveIndicator(int delta){if(cfg==null||selectedIndicator==null)return;var names=cfg.Indicators();int i=names.IndexOf(selectedIndicator),j=i+delta;if(i<0||j<0||j>=names.Count)return;names.RemoveAt(i);names.Insert(j,selectedIndicator);cfg.SetIndicators(names);Changed();RefreshEditors();}
 
@@ -609,7 +610,7 @@ namespace BiasHudStudio
                 using(var brush=new LinearGradientBrush(screen,Color.FromArgb(33,48,62),Color.FromArgb(14,22,32),90))g.FillRectangle(brush,screen);
                 if(owner.usePreviewPhoto&&owner.cockpitPhoto!=null){var gsPhoto=g.Save();g.SetClip(screen);Studio.DrawCover(g,owner.cockpitPhoto,screen);using(var dark=new SolidBrush(Color.FromArgb(92,9,14,20)))g.FillRectangle(dark,screen);g.Restore(gsPhoto);}if(owner.snap.Checked||owner.cockpitPhoto==null||!owner.usePreviewPhoto)using(var pen=new Pen(Color.FromArgb(45,65,84))){for(int i=1;i<8;i++){float x=screen.X+i*screen.Width/8;g.DrawLine(pen,x,screen.Y,x,screen.Bottom);}for(int i=1;i<5;i++){float y=screen.Y+i*screen.Height/5;g.DrawLine(pen,screen.X,y,screen.Right,y);}g.DrawRectangle(pen,screen.X,screen.Y,screen.Width,screen.Height);}
                 var palette=c.Get("Settings","colors","DBFFFFFF|A8FFFFFF").Split('|');var names=c.Indicators();
-                var gs=g.Save();g.SetClip(screen);
+                var gs=g.Save();g.SetClip(screen);if(c.Int("Settings","bias_safe_zones",1)!=0)HudWindow.DrawReserved(g,screen,null);
                 foreach(string group in c.Groups()){
                     float x=screen.X+c.Int(group,"osd_x",0)*scale,y=screen.Y+c.Int(group,"osd_y",0)*scale;
                     int columns=Math.Max(1,Math.Min(16,c.Int(group,"num_columns",1)));
@@ -640,7 +641,7 @@ namespace BiasHudStudio
                             FluidScale.Draw(g,c,id,c.Int(id,"bias_bar_smooth",1)!=0?values.Render(c,id,6,owner.CurrentHud(),owner.fuel,owner.demo.Checked):TelemetryValues.Render(id,6,owner.CurrentHud(),owner.fuel,owner.demo.Checked),hit,font,c.Int("Settings","bias_smooth_values",1)!=0?null:fluid);if((fluid.Active||values.Active)&&!fluidTimer.Enabled)fluidTimer.Start();
                         }
                     }
-                }if(values.Active&&!fluidTimer.Enabled)fluidTimer.Start();g.Restore(gs);
+                }if(c.Int("Settings","bias_safe_zones",1)!=0)HudWindow.DrawReserved(g,screen,boxes.Values);if(values.Active&&!fluidTimer.Enabled)fluidTimer.Start();g.Restore(gs);
             }
             protected override void OnMouseDown(MouseEventArgs e)
             {
@@ -699,4 +700,5 @@ namespace BiasHudStudio
         }
     }
 }
+
 

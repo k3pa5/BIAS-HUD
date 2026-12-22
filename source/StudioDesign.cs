@@ -29,7 +29,7 @@ namespace BiasHudStudio {
         void BuildNavigation(TabControl tabs) {
             var rail=Stack(3,RailBg,new Padding(10,16,10,10));rail.RowStyles.Add(new RowStyle(SizeType.Absolute,76));rail.RowStyles.Add(new RowStyle(SizeType.Percent,100));rail.RowStyles.Add(new RowStyle(SizeType.Absolute,44));
             var brand=Stack(2,RailBg,new Padding(9,0,0,4));brand.RowStyles.Add(new RowStyle(SizeType.Absolute,36));brand.RowStyles.Add(new RowStyle(SizeType.Absolute,24));
-            brand.Controls.Add(DesignLabel("BIAS HUD",20,Accent,true),0,0);brand.Controls.Add(DesignLabel("0.8.2  PREVIEW",9,Muted,true),0,1);rail.Controls.Add(brand,0,0);
+            brand.Controls.Add(DesignLabel("BIAS HUD",20,Accent,true),0,0);brand.Controls.Add(DesignLabel("0.8.3  PREVIEW",9,Muted,true),0,1);rail.Controls.Add(brand,0,0);
             var menu=new FlowLayoutPanel{Dock=DockStyle.Fill,Margin=new Padding(0),Padding=new Padding(0),WrapContents=false,FlowDirection=FlowDirection.TopDown,AutoScroll=true,BackColor=RailBg};
             var nav=new Dictionary<TabPage,NavButton>();int i=0;
             foreach(TabPage page in tabs.TabPages){int k=i++;var target=page;var b=new NavButton(page.Text,Glyphs[Math.Min(k,Glyphs.Length-1)]){Width=196,Height=46,Margin=new Padding(0,k==6?18:2,0,2)};b.Click+=(s,e)=>tabs.SelectedTab=target;menu.Controls.Add(b);nav[page]=b;}
@@ -127,3 +127,4 @@ namespace BiasHudStudio {
         }
     }
 }
+

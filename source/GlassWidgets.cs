@@ -40,7 +40,7 @@ namespace BiasHudStudio {
             using(var fmt=(StringFormat)StringFormat.GenericTypographic.Clone()){
                 fmt.FormatFlags|=StringFormatFlags.NoWrap;
                 foreach(var e in entries){cardW=Math.Max(cardW,g.MeasureString(Caption(e.Item1,label),nameFont,Int32.MaxValue,fmt).Width+pad*4);cardW=Math.Max(cardW,g.MeasureString("~999:59",valueFont,Int32.MaxValue,fmt).Width+pad*4);cardW=Math.Max(cardW,g.MeasureString(e.Item2,valueFont,Int32.MaxValue,fmt).Width+g.MeasureString(Units(e.Item1),unitFont,Int32.MaxValue,fmt).Width+pad*4);}
-                if(entries.Any(e=>c.Int(e.Item1,"bias_bar",0)!=0&&FluidScale.Orientation(c,e.Item1)=="radial"))cardW+=px*2.2f;
+                if(entries.Any(e=>c.Int(e.Item1,"bias_bar",0)!=0&&FluidScale.Orientation(c,e.Item1)=="radial")){cardH=Math.Max(cardH,px*4.8f);cardW=Math.Max(cardW,px*8f);}
                 var bounds=new RectangleF(x,y,cols*cardW+Math.Max(0,cols-1)*gap,head+Math.Max(cardH,(float)Math.Ceiling(entries.Count/(double)cols)*(cardH+gap)-gap));
                 if(title)using(var b=new SolidBrush(Accent))g.DrawString(c.Get(group,"name",group),nameFont,b,x,y,fmt);
                 for(int i=0;i<entries.Count;i++){
@@ -57,6 +57,16 @@ namespace BiasHudStudio {
                     }
                     if(!avionics&&(c.Int(e.Item1,"bias_bar",0)==0||FluidScale.Orientation(c,e.Item1)=="horizontal"))using(var a=new SolidBrush(Accent))g.FillRectangle(a,r.X+pad*.65f,r.Y+pad*.7f,Math.Max(1.5f,px*.10f),r.Height-pad*1.4f);
                     g.Restore(state);
+                    if(c.Int(e.Item1,"bias_bar",0)!=0&&FluidScale.Orientation(c,e.Item1)=="radial"){
+                        float center=r.X+r.Width/2, d=Math.Min(r.Height-px*.65f,r.Width-px), left=center-d/2, top=r.Y+px*.30f;
+                        FluidScale.DrawCentered(g,c,e.Item1,raw==null?e.Item2:raw(e.Item1),new RectangleF(left,top,d,d),px,motion);
+                        float vw=g.MeasureString(e.Item2,valueFont,Int32.MaxValue,fmt).Width,uw=g.MeasureString(Units(e.Item1),unitFont,Int32.MaxValue,fmt).Width;
+                        float vx=center-(vw+uw+px*.12f)/2,vy=top+d*.38f;
+                        DrawInk(g,e.Item2,valueFont,avionics?tone:Slot(c,e.Item1,"value_color",Color.White),vx,vy,fmt,avionics);
+                        DrawInk(g,Units(e.Item1),unitFont,avionics?tone:Slot(c,e.Item1,"units_color",Color.LightGray),vx+vw+px*.12f,vy+px*.40f,fmt,avionics);
+                        if(c.Int(e.Item1,"bias_show_label",1)!=0){string caption=Caption(e.Item1,label);float cw=g.MeasureString(caption,nameFont,Int32.MaxValue,fmt).Width;DrawInk(g,caption,nameFont,avionics?tone:Slot(c,e.Item1,"name_color",Color.LightGray),center-cw/2,r.Bottom-px*.71f,fmt,avionics);}
+                        continue;
+                    }
                     float tx=r.X+pad*1.65f,ty=r.Y+pad*.35f;
                     if(c.Int(e.Item1,"bias_show_label",1)!=0)DrawInk(g,Caption(e.Item1,label),nameFont,avionics?tone:Slot(c,e.Item1,"name_color",Color.LightGray),tx,ty,fmt,avionics);
                     ty+=c.Int(e.Item1,"bias_show_label",1)!=0?px*.65f:px*.35f;DrawInk(g,e.Item2,valueFont,avionics?tone:Slot(c,e.Item1,"value_color",Color.White),tx,ty,fmt,avionics);
@@ -74,6 +84,7 @@ namespace BiasHudStudio {
     sealed class DarkComboBox:ComboBox {
         static readonly Color Field=Color.FromArgb(31,43,54),Ink=Color.FromArgb(227,235,239),Accent=Color.FromArgb(74,226,194);
         public DarkComboBox(){FlatStyle=FlatStyle.Flat;BackColor=Field;ForeColor=Ink;DropDownStyle=ComboBoxStyle.DropDownList;SelectedIndexChanged+=(s,e)=>Invalidate();GotFocus+=(s,e)=>Invalidate();LostFocus+=(s,e)=>Invalidate();}
+        protected override void OnMouseWheel(MouseEventArgs e){if(DroppedDown)base.OnMouseWheel(e);else {var handled=e as HandledMouseEventArgs;if(handled!=null)handled.Handled=true;Control p=Parent;while(p!=null&&!(p is InspectorScroll))p=p.Parent;if(p is InspectorScroll)((InspectorScroll)p).ScrollWheel(e.Delta);}}
         void PaintClosed(Graphics g){
             g.SmoothingMode=SmoothingMode.AntiAlias;using(var bg=new SolidBrush(Field))g.FillRectangle(bg,0,0,Width,Height);
             using(var p=GlassWidgets.Round(new RectangleF(.5f,.5f,Width-1,Height-1),5))using(var border=new Pen(Focused?Accent:Color.FromArgb(68,82,94)))g.DrawPath(border,p);
@@ -81,6 +92,7 @@ namespace BiasHudStudio {
             using(var pen=new Pen(Focused?Accent:Ink,1.5f)){float x=Width-15,y=Height/2f;g.DrawLines(pen,new[]{new PointF(x-4,y-2),new PointF(x,y+2),new PointF(x+4,y-2)});}
         }
         protected override void WndProc(ref Message m){
+            if(m.Msg==0x20A&&!DroppedDown){int delta=unchecked((short)((m.WParam.ToInt64()>>16)&0xffff));OnMouseWheel(new HandledMouseEventArgs(MouseButtons.None,0,0,0,delta));m.Result=IntPtr.Zero;return;}
             if((m.Msg==0x318||m.Msg==0x317)&&m.WParam!=IntPtr.Zero&&Width>8&&Height>8){using(var g=Graphics.FromHdc(m.WParam))PaintClosed(g);m.Result=IntPtr.Zero;return;}
             base.WndProc(ref m);
             if(m.Msg==0xF&&IsHandleCreated&&Width>8&&Height>8){using(var g=Graphics.FromHwnd(Handle))PaintClosed(g);}
@@ -115,10 +127,11 @@ namespace BiasHudStudio {
             body.SizeChanged+=(s,e)=>Reflow();Resize+=(s,e)=>Reflow();
             body.ControlAdded+=(s,e)=>Wire(e.Control);Wire(first);if(second!=null)Wire(second);
         }
-        void Wire(Control c){c.MouseWheel+=(s,e)=>ScrollBy(-e.Delta/2);c.ControlAdded+=(s,e)=>Wire(e.Control);foreach(Control child in c.Controls)Wire(child);}
+        void Wire(Control c){if(c is DarkComboBox)return;c.MouseWheel+=(s,e)=>ScrollBy(-e.Delta/2);c.ControlAdded+=(s,e)=>Wire(e.Control);foreach(Control child in c.Controls)Wire(child);}
         protected override void OnMouseWheel(MouseEventArgs e){base.OnMouseWheel(e);ScrollBy(-e.Delta/2);}
         int MaxOffset{get{return Math.Max(0,body.Height-ClientSize.Height);}}
         void Reflow(){if(layout||rail==null)return;layout=true;offset=Math.Max(0,Math.Min(MaxOffset,offset));body.Location=new Point(0,-offset);rail.Visible=MaxOffset>0;rail.Invalidate();layout=false;}
+        public void ScrollWheel(int delta){ScrollBy(-delta/2);}
         void ScrollBy(int d){offset=Math.Max(0,Math.Min(MaxOffset,offset+d));Reflow();}
         sealed class ScrollRail:Control{
             readonly InspectorScroll host;public ScrollRail(InspectorScroll h){host=h;DoubleBuffered=true;Cursor=Cursors.Hand;}
@@ -164,3 +177,4 @@ namespace BiasHudStudio {
         protected override void OnGotFocus(EventArgs e){base.OnGotFocus(e);Invalidate();}protected override void OnLostFocus(EventArgs e){base.OnLostFocus(e);Invalidate();}
     }
 }
+
