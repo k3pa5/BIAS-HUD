@@ -21,7 +21,7 @@ Independent, customizable telemetry HUD and post-flight review studio for War Th
 
 </div>
 
-> **Public beta:** BIAS HUD is under active development. Expect missing telemetry, estimates and occasional bugs. Screenshots below illustrate the earlier beta interface and may differ from 0.8.3.
+> **Public beta:** BIAS HUD is under active development. Expect missing telemetry, estimates and occasional bugs. Screenshots below were captured from the released 0.8.3 build using a demo profile and sample flight data.
 
 ## Why it is not designed as a cheat
 
@@ -39,7 +39,7 @@ BIAS HUD is not officially approved, certified or endorsed by Gaijin. Its design
 
 ## ClearSpace · 0.8.3 beta
 
-![Dashboard, earlier public beta](assets/dashboard.png)
+![ClearSpace 0.8.3 Dashboard](assets/dashboard.png)
 
 | HUD Studio | Telemetry & display | Analytics |
 | --- | --- | --- |
@@ -47,9 +47,9 @@ BIAS HUD is not officially approved, certified or endorsed by Gaijin. Its design
 | Approximate reserved game-interface areas and overlap warnings during editing. | All-indicator diagnostic preset with unavailable values shown explicitly. | Post-flight review and export of available session data. |
 | Profiles, mouse-based layout editing, demo and monitor selection. | Improved editor scrolling and refresh handling. | Unknown outcomes remain unknown; demo records are marked. |
 
-![HUD Studio, earlier beta sample values](assets/hud-studio.png)
+![ClearSpace 0.8.3 HUD Studio — demo profile and reserved-area warnings](assets/hud-studio.png)
 
-![Flight Replay, earlier beta demo data](assets/flight-replay.png)
+![ClearSpace 0.8.3 Flight Replay — demo data](assets/flight-replay.png)
 
 ### Installation
 
