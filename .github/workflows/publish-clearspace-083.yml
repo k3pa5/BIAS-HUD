@@ -1,0 +1,51 @@
+name: Publish ClearSpace 0.8.3 beta
+on:
+  push:
+    branches: ['build/0.8.3-clearspace']
+    paths: ['.github/workflows/publish-clearspace-083.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: publish-clearspace-083
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: k3pa5/BIAS-HUD
+    steps:
+      - name: Verify tested build and download exact artifact
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $run = gh api repos/k3pa5/BIAS-HUD/actions/runs/51107557301 | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $run.conclusion -ne 'success' -or $run.head_sha -ne '9f0b284f2a1d9a403c4a280d372917c884f22244') { throw 'Unexpected build result' }
+          gh run download 51107557301 --name BIAS-HUD-0.8.3-ClearSpace-Windows --dir release
+          if ($LASTEXITCODE -ne 0) { throw 'Artifact download failed' }
+          $exe = 'release/BIAS-HUD-0.8.3-public.exe'
+          if ([Reflection.AssemblyName]::GetAssemblyName((Resolve-Path $exe).Path).Version.ToString() -ne '0.8.3.0') { throw 'Wrong version' }
+          $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  BIAS-HUD-0.8.3-public.exe" | Set-Content release/SHA256SUMS.txt -Encoding ascii
+      - name: Publish prerelease without changing the existing OTA feed
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          @'
+          # ClearSpace 0.8.3 Beta
+
+          - Add, remove, and toggle HUD widgets directly in the editor.
+          - All-indicator diagnostic preset with unavailable values shown explicitly.
+          - Suggested reserved game-interface areas and overlap warnings during editing.
+          - Radial scales around numeric values in Glass and Avionics.
+          - Adjustable display smoothing, improved editor scrolling and refresh handling.
+
+          Windows compilation and the automated regression suite passed. Live-game testing remains ongoing; some telemetry fields may be unavailable, duplicated, or require further validation. Reserved areas are approximate, not live game UI detection. Automatic replay result import is not included.
+
+          Extract or download the EXE, close the previous version including its tray process, and launch the new executable. Back up profiles first. The signed OTA manifest is published separately after publisher-key verification.
+          '@ | Set-Content release/notes.md -Encoding utf8
+          gh release create v0.8.3-beta release/BIAS-HUD-0.8.3-public.exe release/SHA256SUMS.txt --target 9f0b284f2a1d9a403c4a280d372917c884f22244 --title 'BIAS HUD 0.8.3 — ClearSpace' --prerelease --notes-file release/notes.md
+          if ($LASTEXITCODE -ne 0) { throw 'Release creation failed' }
+          gh release view v0.8.3-beta --json url,isPrerelease,isDraft,assets,tagName
+          if ($LASTEXITCODE -ne 0) { throw 'Release verification failed' }
