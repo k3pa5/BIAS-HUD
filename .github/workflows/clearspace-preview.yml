@@ -1,0 +1,23 @@
+name: ClearSpace Windows preview
+on:
+  push:
+    branches: ['build/0.8.3-clearspace']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        shell: cmd
+        run: source\build-public.cmd
+      - name: Test
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File source/tests.ps1
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: BIAS-HUD-0.8.3-ClearSpace-Windows
+          path: BIAS-HUD-0.8.3-public.exe
+          if-no-files-found: error
